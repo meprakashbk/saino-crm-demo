@@ -1,0 +1,933 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Saino Events Studio · Simple version (design demo)</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23043927'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='40' text-anchor='middle' fill='%23e0c88a'%3ES%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Jost:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#f7f1e3;--deep:#efe6d0;--card:#fffaf0;--ink:#043927;--muted:#3d5a4e;--gold:#a8873f;--goldt:#7a5c14;--line:#dccfae;--field:#a8987a;--danger:#a3271a;--ok:#1d6b3f;--warn:#8a6410;--hi:#fff1cf}
+*{box-sizing:border-box}
+html{font-size:18px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.55 Jost,system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.12;margin:0}
+h1{font-size:2.15rem}
+h2{font-size:1.6rem}
+h3{font:600 1.1rem/1.35 Jost,system-ui,sans-serif;margin:0}
+p{margin:0}
+a{color:inherit}
+button{font-family:inherit}
+.i{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.i.s{width:20px;height:20px}
+.i.l{width:28px;height:28px}
+:focus-visible{outline:3px solid var(--goldt);outline-offset:2px}
+.skip{position:absolute;left:-999px;top:8px}
+.skip:focus{left:12px;z-index:99;background:var(--card);padding:10px 14px;border-radius:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* frame */
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px;background:rgba(247,241,227,.96);border-bottom:1px solid var(--line)}
+.brand{font:600 1.45rem/1 "Cormorant Garamond",Georgia,serif;white-space:nowrap}
+.topr{display:flex;align-items:center;gap:8px}
+.pill{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border-radius:999px;background:var(--deep);font:500 16px Jost,sans-serif;white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:22px 16px 130px}
+main:focus{outline:none}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;gap:2px;background:var(--card);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+.nav button{flex:1 1 auto;min-width:0;padding:4px 2px!important;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:62px;border:0;border-radius:12px;background:none;color:var(--muted);font:500 16px/1.1 Jost,sans-serif;cursor:pointer;position:relative;padding:4px 0}
+.nav button span{white-space:nowrap}
+.nav button[aria-current=page]{background:var(--deep);color:var(--ink);font-weight:600}
+.nav .cnt{position:absolute;top:2px;left:calc(50% + 6px);min-width:24px;height:24px;padding:0 6px;border-radius:12px;background:var(--danger);color:#fff;font:600 16px/24px Jost,sans-serif}
+@media(min-width:900px){
+  .nav{top:0;bottom:0;right:auto;width:232px;flex-direction:column;gap:4px;border-top:0;border-right:1px solid var(--line);padding:22px 12px}
+  .nav::before{content:"Saino Events";font:600 1.6rem/1 "Cormorant Garamond",Georgia,serif;color:var(--ink);padding:4px 14px 22px}
+  .nav button{flex:none;flex-direction:row;justify-content:flex-start;gap:14px;min-height:56px;padding:0 14px!important;font-size:18px}
+  .nav .cnt{position:static;margin-left:auto}
+  .wrap{margin-left:232px}
+  .top .brand{visibility:hidden}
+  #toast{left:232px!important;bottom:28px!important}
+}
+
+/* building blocks */
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.stack>*+*{margin-top:16px}
+.list{display:grid;gap:12px}
+.muted{color:var(--muted)}
+.small{font-size:16px}
+.lead{font-size:1.25rem;font-weight:500;margin-top:6px}
+.eyebrow{font:600 16px Jost,sans-serif;color:var(--goldt);margin-bottom:4px}
+.sect{margin-top:30px}
+.sect>h2{margin-bottom:12px}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.between{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 20px;border:2px solid var(--ink);border-radius:12px;background:var(--card);color:var(--ink);font:600 18px/1.2 Jost,sans-serif;text-decoration:none;cursor:pointer;text-align:center}
+.btn:hover{background:var(--deep)}
+.btn.pri{background:var(--ink);color:#fffaf0}
+.btn.pri:hover{background:#0b4a35}
+.btn.wide{width:100%}
+.btn.sm{min-height:48px;padding:0 16px;font-size:17px}
+.btn.red{border-color:var(--danger);color:var(--danger)}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.link{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;color:var(--goldt);font:500 17px Jost,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:1px 11px;border:1.5px solid currentColor;border-radius:999px;font:600 16px/1.6 Jost,sans-serif;white-space:nowrap}
+.b-red{color:var(--danger)}.b-ok{color:var(--ok)}.b-warn{color:var(--warn)}.b-ink{color:var(--ink)}.b-mut{color:var(--muted)}
+.head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.helpbtn{flex:none;display:grid;place-items:center;width:50px;height:50px;border:1.5px solid var(--line);border-radius:50%;background:var(--card);color:var(--ink);cursor:pointer}
+.helpbtn[aria-expanded=true]{background:var(--ink);color:#fffaf0}
+.help{margin-top:12px;padding:12px 14px;border-left:5px solid var(--gold);border-radius:10px;background:var(--hi)}
+.back{display:inline-flex;align-items:center;gap:6px;min-height:48px;margin:-6px 0 8px -4px;padding:0 6px;border:0;background:none;color:var(--ink);font:600 18px Jost,sans-serif;cursor:pointer}
+.note{padding:12px 14px;border-radius:12px;background:var(--deep)}
+.err{margin-top:8px;color:var(--danger);font-weight:600}
+
+/* today tasks */
+.task{border-left:7px solid var(--gold)}
+.task.late{border-left-color:var(--danger)}
+.task .why{margin-top:4px;color:var(--muted)}
+.task .btn{margin-top:14px;width:100%}
+.task .later{margin-top:4px;column-gap:22px;row-gap:0}
+@media(min-width:600px){.task .btn{width:auto;min-width:260px}}
+
+/* booking rows */
+.item{display:block;width:100%;padding:16px 18px;border:1px solid var(--line);border-radius:16px;background:var(--card);color:inherit;font:inherit;text-align:left;cursor:pointer}
+.item:hover{border-color:var(--gold)}
+.item .meta{margin-top:2px;color:var(--muted)}
+.item .nx{margin-top:8px;font-weight:500}
+.item .nx b{color:var(--goldt)}
+
+/* checklist */
+.check{margin:0;padding:0;list-style:none}
+.check>li{display:grid;grid-template-columns:38px 1fr;gap:12px;align-items:start;padding:11px 0;border-bottom:1px solid var(--line)}
+.check>li:last-child{border-bottom:0}
+.dot{display:grid;place-items:center;width:34px;height:34px;border:2px solid var(--field);border-radius:50%;color:var(--muted);font:600 16px Jost,sans-serif}
+.check .st{font-weight:600}
+.check .sub{color:var(--muted)}
+.check>li.done .dot{border-color:var(--ok);background:var(--ok);color:#fff}
+.check>li.done .st{font-weight:500}
+.check>li.next{margin:6px -10px;padding:14px 10px;border:2px solid var(--gold);border-radius:14px;background:var(--hi)}
+.check>li.next .dot{border-color:var(--goldt);background:var(--goldt);color:#fff}
+.check .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.check .acts .btn{flex:1 1 220px}
+.nexttag{display:inline-block;margin-left:6px;color:var(--goldt);font-weight:600}
+
+/* contact */
+.contact{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.contact .btn{flex-direction:column;gap:4px;min-height:72px;padding:6px;font-size:17px}
+.contact .btn.off{border-color:var(--line);color:var(--muted);cursor:default;background:var(--card)}
+.contact .wa svg{color:var(--ok)}
+.clink{display:inline-flex;align-items:center;gap:6px;min-height:44px;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+
+dl.kv{display:grid;grid-template-columns:minmax(120px,36%) 1fr;gap:10px 14px;margin:0}
+dl.kv dt{color:var(--muted)}
+dl.kv dd{margin:0;overflow-wrap:anywhere}
+
+/* forms */
+.field+.field{margin-top:18px}
+label.f,.f{display:block;margin-bottom:6px;font-weight:600}
+.hint{margin-top:4px;color:var(--muted);font-size:16px}
+input,select,textarea{width:100%;min-height:54px;padding:10px 14px;border:2px solid var(--field);border-radius:12px;background:#fff;color:var(--ink);font:400 18px Jost,sans-serif}
+textarea{min-height:150px;line-height:1.5;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--ink);outline:3px solid rgba(122,92,20,.35);outline-offset:1px}
+.choice{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.choice label{display:flex;align-items:center;gap:12px;min-height:56px;padding:0 14px;border:2px solid var(--field);border-radius:12px;background:#fff;font-weight:500;cursor:pointer}
+.choice input{width:24px;height:24px;min-height:0;margin:0;accent-color:var(--ink);flex:none}
+.choice label:has(input:checked){border-color:var(--ink);background:var(--deep);font-weight:600}
+.seg{display:inline-flex;border:2px solid var(--ink);border-radius:12px;overflow:hidden}
+.seg button{min-height:50px;padding:0 20px;border:0;background:var(--card);color:var(--ink);font:600 18px Jost,sans-serif;cursor:pointer}
+.seg button+button{border-left:2px solid var(--ink)}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fffaf0}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px}
+.chips button{flex:none;min-height:46px;padding:0 16px;border:1.5px solid var(--field);border-radius:999px;background:var(--card);color:var(--ink);font:500 17px Jost,sans-serif;cursor:pointer}
+.chips button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:#fffaf0}
+.search{position:relative}
+.search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--muted)}
+.search input{padding-left:48px}
+.qrow{display:grid;grid-template-columns:1fr 90px 50px;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.qrow input{text-align:center}
+.xbtn{display:grid;place-items:center;width:50px;height:50px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);cursor:pointer}
+.tick{display:flex;align-items:center;gap:10px;min-height:50px;font-weight:500;cursor:pointer}
+.tick input{width:26px;height:26px;min-height:0;margin:0;accent-color:var(--ok)}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:12px}
+.stat b{display:block;font-size:1.7rem;font-weight:600;line-height:1.2}
+.stat.red b{color:var(--danger)}
+.bars>div{display:grid;grid-template-columns:minmax(110px,34%) 1fr;gap:12px;align-items:center;padding:6px 0}
+.bar{height:16px;overflow:hidden;border-radius:8px;background:var(--deep)}
+.bar i{display:block;height:100%;background:var(--ok)}
+.prow{padding:16px 0;border-bottom:1px solid var(--line)}
+.prow:last-child{border-bottom:0}
+.prow .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.prow .acts .btn{flex:1 1 200px}
+.srow{padding:14px 0;border-bottom:1px solid var(--line)}
+.srow:last-child{border-bottom:0}
+.free{font-size:1.25rem;font-weight:600}
+.free.short{color:var(--danger)}
+
+/* calendar */
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.cal .dh{padding:4px 0;text-align:center;color:var(--muted);font-size:16px;font-weight:600}
+.cal button{position:relative;height:50px;min-width:0;padding:0;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:500 17px Jost,sans-serif;cursor:pointer}
+.cal button.has::after{content:"";position:absolute;left:50%;bottom:5px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:var(--goldt)}
+.cal button.today{border:2.5px solid var(--ink)}
+.cal button[aria-pressed=true]{background:var(--ink);color:#fffaf0}
+.cal button[aria-pressed=true]::after{background:#e0c88a}
+.cal span.blank{height:50px}
+
+/* overlay sheet */
+#layer{position:fixed;inset:0;z-index:50;display:none}
+#layer.on{display:block}
+.backdrop{position:absolute;inset:0;background:rgba(2,31,21,.5)}
+.sheet{position:absolute;left:0;right:0;bottom:0;max-height:94vh;overflow:auto;padding:18px 18px calc(26px + env(safe-area-inset-bottom));border-radius:22px 22px 0 0;background:var(--bg);box-shadow:0 -12px 40px rgba(0,0,0,.25)}
+@media(min-width:700px){.sheet{left:50%;right:auto;top:50%;bottom:auto;width:min(640px,92vw);max-height:90vh;border-radius:22px;transform:translate(-50%,-50%)}}
+.sheet h2:focus,h1:focus{outline:none}
+@media(max-width:430px){.pill{display:none}.brand{font-size:1.3rem}}
+.shead{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:16px}
+.acts2{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.acts2 .btn{flex:1 1 200px}
+.msgbox{padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:#fff;white-space:pre-wrap}
+
+#toast{position:fixed;left:0;right:0;margin:0 auto;width:fit-content;bottom:96px;z-index:70;display:none;align-items:center;gap:14px;max-width:min(580px,calc(100vw - 24px));padding:12px 16px;border-radius:14px;background:var(--ink);color:#fffaf0;font-size:17px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+#toast.on{display:flex}
+#toast button{flex:none;min-height:46px;padding:0 16px;border:0;border-radius:10px;background:#fffaf0;color:var(--ink);font:600 17px Jost,sans-serif;cursor:pointer}
+
+/* customer's quote page */
+#client{position:fixed;inset:0;z-index:60;display:none;overflow:auto;background:var(--deep)}
+#client.on{display:block}
+.cbar{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;background:var(--ink);color:#fffaf0;font-size:16px}
+.cbar button{flex:none;min-height:46px;padding:0 16px;border:0;border-radius:10px;background:#fffaf0;color:var(--ink);font:600 17px Jost,sans-serif;cursor:pointer}
+.cpage{max-width:620px;margin:24px auto;padding:0 16px 40px}
+.cpage .card{padding:26px 22px}
+.qline{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.qtotal{display:flex;justify-content:space-between;align-items:baseline;padding-top:14px;font:600 1.5rem "Cormorant Garamond",Georgia,serif}
+
+@media print{.nav,.top,.noprint,#toast{display:none!important}.wrap{margin:0}main{padding:0;max-width:none}body{background:#fff}.card{border-color:#bbb}}
+@media(prefers-reduced-motion:no-preference){.sheet{animation:up .18s ease-out}@keyframes up{from{opacity:.4;transform:translateY(24px)}}@media(min-width:700px){.sheet{animation:none}}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M21.5 20a6.5 6.5 0 0 0-4-6"/></symbol>
+<symbol id="i-pound" viewBox="0 0 24 24"><path d="M17 6.5A4 4 0 0 0 9.5 8v12M6 13h8M6 20h12"/></symbol>
+<symbol id="i-box" viewBox="0 0 24 24"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 20l1.4-4A8 8 0 1 1 8.2 19z"/><path d="M9 10h6M9 13h4"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+<symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14"/><path d="M12 17.5h.01"/></symbol>
+<symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="i-print" viewBox="0 0 24 24"><path d="M7 9V3h10v6M7 17H4v-7h16v7h-3"/><rect x="7" y="14" width="10" height="7"/></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+<nav class="nav" id="nav" aria-label="Main menu"></nav>
+<div class="wrap">
+  <header class="top">
+    <span class="brand">Saino Events</span>
+    <div class="topr">
+      <span class="pill" id="rolepill">Owner view</span>
+      <button class="btn sm" type="button" data-a="demo" aria-label="Demo controls">
+        <svg class="i s" aria-hidden="true"><use href="#i-sliders"/></svg>Demo</button>
+    </div>
+  </header>
+  <main id="main" tabindex="-1"></main>
+</div>
+<div id="layer" role="dialog" aria-modal="true" aria-labelledby="sh-t"></div>
+<div id="client" role="dialog" aria-modal="true" aria-label="The customer's quote page"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+'use strict';
+/* ---------- basics ---------- */
+const KEY='saino-crm-v3-simple', T0='2026-11-24';
+const $=s=>document.querySelector(s);
+const esc=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ico=(n,c)=>'<svg class="i '+(c||'')+'" aria-hidden="true"><use href="#i-'+n+'"/></svg>';
+const WD=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],WDL=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const MO=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],MOL=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const D=s=>{const p=String(s).split('-').map(Number);return new Date(p[0],p[1]-1,p[2],12)};
+const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const addDays=(s,n)=>{const d=D(s);d.setDate(d.getDate()+n);return ymd(d)};
+const days=(a,b)=>Math.round((D(b)-D(a))/864e5);
+const fmt=s=>{if(!s)return '';const d=D(s);return WD[d.getDay()]+' '+d.getDate()+' '+MO[d.getMonth()]+(d.getFullYear()!==D(S.today).getFullYear()?' '+d.getFullYear():'')};
+const fmtLong=s=>{const d=D(s);return WDL[d.getDay()]+' '+d.getDate()+' '+MOL[d.getMonth()]+' '+d.getFullYear()};
+const rel=s=>{const n=days(S.today,s);return n===0?'today':n===1?'tomorrow':n===-1?'yesterday':n>0?'in '+n+' days':(-n)+' days ago'};
+const money=n=>'£'+(+n||0).toLocaleString('en-GB',{minimumFractionDigits:(+n%1?2:0),maximumFractionDigits:2});
+const greetN=c=>c.name.replace(/ [A-Z]\.$/,'');
+const srcW=s=>({'Website form':'the website form','Phone call':'phone','Referral':'a referral'}[s]||s);
+
+/* ---------- sample data (all invented for the demo) ---------- */
+const ITEMS0=[['i1','Gold chaise sofa',6],['i2','Gold throne chair',14],['i3','Chiavari chair, white',220],['i4','Flower wall panel',40],['i5','Round arch frame',6],['i6','Starlight backdrop',6,1],['i7','Draping set, white',14],['i8','Red carpet runner',8],['i9','White aisle runner',8],['i10','Gold pillar, pair',10],['i11','Balloon arch frame',6],['i12','Neon sign',5],['i13','Centrepiece vase',60],['i14','LED candle set',30]];
+function seed(){
+  const c=[['c1','Aarati and Binod G.','07700 900101','aarati.sample@example.com'],['c2','Sunita R.','07700 900102','sunita.sample@example.com'],['c3','Priya and Daniel M.','07700 900103','priya.sample@example.com'],['c4','Kiran T.','07700 900104','kiran.sample@example.com'],['c5','Haddad family','07700 900105','haddad.sample@example.com'],['c6','Sample Logistics Ltd','07700 900106','events.sample@example.com'],['c7','Rita S.','07700 900107','rita.sample@example.com'],['c8','Joseph and Mary K.','07700 900108','joseph.sample@example.com'],['c9','Tenzin L.','07700 900109','tenzin.sample@example.com'],['c10','Dipesh and Anita','07700 900110','dipesh.sample@example.com'],['c11','Sample Consulting Ltd','07700 900111','office.sample@example.com'],['c12','Hannah and Josh','07700 900112','hannah.sample@example.com'],['c13','Maya and Arjun','07700 900113','maya.sample@example.com']].map(([id,name,phone,email])=>({id,name,phone,email}));
+  const B=o=>Object.assign({flex:false,venue:'',replied:null,meet:null,quote:null,pays:[],review:null,lost:false,form:null,notes:'',pack:{},issue:'',snooze:{},setup:'',log:[]},o);
+  const Q=(items,price,sent,acc)=>({items,price,sent,valid:14,accepted:acc||null,msg:''});
+  const M=(date,time,how,held)=>({date,time,how,held});
+  const P=(amt,method,date)=>({amt,method,date});
+  const packAll=(items,missing)=>{const p={};Object.keys(items).forEach(k=>p[k]={out:true,back:k!==missing});return p};
+  const mayaItems={i1:1,i3:170,i4:16,i8:1,i13:17};
+  const b=[
+    B({id:'b1',cid:'c1',type:'Nepali wedding',date:'2027-02-13',venue:'Hall, Farnborough',guests:220,src:'Website form',rec:'2026-09-28',replied:'2026-09-28',meet:M('2026-10-02','11:00','At the venue',true),quote:Q({i2:2,i3:200,i4:20,i7:10},4200,'2026-10-05','2026-10-08'),pays:[P(1000,'Bank transfer','2026-10-09')]}),
+    B({id:'b2',cid:'c2',type:'Nepali wedding',date:'2026-12-19',venue:'Hall, Aldershot',guests:180,src:'WhatsApp',rec:'2026-11-10',replied:'2026-11-10',meet:M('2026-11-14','15:00','Video call',true),quote:Q({i1:1,i3:180,i6:1,i13:18},3200,'2026-11-20')}),
+    B({id:'b3',cid:'c3',type:'Wedding',date:'2027-03-06',venue:'Manor house, Hook',guests:120,src:'Referral',rec:'2026-11-18',replied:'2026-11-18',meet:M('2026-11-27','11:00','At the venue',false)}),
+    B({id:'b4',cid:'c4',type:'Birthday',date:'2026-12-05',venue:'Community hall, Camberley',guests:90,src:'Facebook',rec:'2026-10-20',replied:'2026-10-20',meet:M('2026-10-25','18:00','Phone call',true),quote:Q({i11:1,i12:1,i14:10},650,'2026-10-27','2026-10-29'),pays:[P(200,'Cash','2026-10-30')]}),
+    B({id:'b5',cid:'c5',type:'Themed event',date:'2026-12-12',venue:'Community hall, Farnham',guests:150,src:'WhatsApp',rec:'2026-10-15',replied:'2026-10-15',meet:M('2026-10-19','19:00','Video call',true),quote:Q({i6:2,i7:6,i12:2},900,'2026-10-21','2026-10-23'),pays:[P(300,'Online payment','2026-10-24')]}),
+    B({id:'b6',cid:'c6',type:'Corporate event',date:'2026-12-11',venue:'Hotel suite, Fleet',guests:140,src:'Website form',rec:'2026-11-05',replied:'2026-11-05',meet:M('2026-11-12','10:00','Video call',true),quote:Q({i4:10,i10:4,i14:14},2800,'2026-11-17')}),
+    B({id:'b7',cid:'c7',type:'Birthday',date:'2026-12-20',guests:80,src:'WhatsApp',rec:'2026-11-24',notes:'Asked about balloon arches and a neon sign.'}),
+    B({id:'b8',cid:'c8',type:'Wedding',date:'2027-04-17',flex:true,guests:200,src:'Website form',rec:'2026-11-23',form:{contactBy:'Email',partner:'Mary',booked:'Not yet',guestsBand:'100 to 200',services:['Full-service decoration','Floral arrangements'],budget:'£5,000 to £10,000',style:'Soft pinks and greenery',vision:'We have not chosen a venue yet. Could you suggest halls that work well with your decor?',meetHow:'Phone call',meetDay:'2026-11-26',meetTime:'Evening',heard:'Google'}}),
+    B({id:'b9',cid:'c9',type:'Nepali wedding',date:'2026-11-28',venue:'Hall, Aldershot',guests:160,src:'Referral',rec:'2026-10-01',replied:'2026-10-01',meet:M('2026-10-06','16:00','At the venue',true),quote:Q({i2:2,i3:160,i5:1,i9:1,i13:16},3100,'2026-10-08','2026-10-10'),pays:[P(1500,'Bank transfer','2026-10-12')],setup:'Fri 27 Nov from 18:00 (venue to confirm)'}),
+    B({id:'b10',cid:'c12',type:'Wedding',date:'2027-05-22',venue:'Barn venue, Alton',guests:110,src:'Instagram',rec:'2026-11-12',replied:'2026-11-12',meet:M('2026-11-21','14:00','At our office',true),notes:'Loved the flower wall and gold chaise sofa. Wants white draping.'}),
+    B({id:'b11',cid:'c13',type:'Wedding',date:'2026-11-22',venue:'Hall, Aldershot',guests:170,src:'Website form',rec:'2026-08-10',replied:'2026-08-10',meet:M('2026-08-15','12:00','At the venue',true),quote:Q(mayaItems,3500,'2026-08-18','2026-08-20'),pays:[P(2000,'Bank transfer','2026-08-22')],pack:packAll(mayaItems,'i13'),issue:'1 centrepiece vase did not come back.'}),
+    B({id:'b12',cid:'c10',type:'Wedding',date:'2026-10-31',venue:'Barn venue, Alton',guests:130,src:'Facebook',rec:'2026-08-02',replied:'2026-08-02',meet:M('2026-08-08','12:00','At the venue',true),quote:Q({i4:12,i7:8,i9:1},2600,'2026-08-10','2026-08-12'),pays:[P(1000,'Bank transfer','2026-08-13'),P(1600,'Bank transfer','2026-10-24')],review:{sent:'2026-11-03',received:null}}),
+    B({id:'b13',cid:'c2',type:'Birthday',date:'2026-06-12',venue:'Hall, Aldershot',guests:60,src:'WhatsApp',rec:'2026-05-20',replied:'2026-05-20',meet:M('2026-05-25','17:00','Phone call',true),quote:Q({i11:1,i14:6},450,'2026-05-27','2026-05-28'),pays:[P(450,'Cash','2026-06-05')],review:{sent:'2026-06-15',received:'2026-06-18'}}),
+    B({id:'b14',cid:'c11',type:'Corporate event',date:'2027-01-23',venue:'Hotel suite, Fleet',guests:90,src:'Website form',rec:'2026-11-20',replied:'2026-11-21',meet:M('2026-12-03','14:00','Video call',false)})
+  ];
+  return {v:1,today:T0,role:'owner',c,b,items:ITEMS0.map(([id,n,own,rep])=>({id,n,own,rep:rep||0})),nextId:20};
+}
+let S;
+try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
+if(!S||S.v!==1)S=seed();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+/* ---------- helpers ---------- */
+const cust=id=>S.c.find(c=>c.id===id)||{name:'Unknown',phone:'',email:''};
+const bk=id=>S.b.find(b=>b.id===id);
+const item=id=>S.items.find(i=>i.id===id)||{n:'Item',own:0,rep:0};
+const isOwner=()=>S.role==='owner';
+const paidOf=b=>b.pays.reduce((a,p)=>a+(+p.amt||0),0);
+const accepted=b=>!!(b.quote&&b.quote.accepted);
+const dueOf=b=>addDays(b.date,-7);
+const leftOf=b=>accepted(b)?Math.max(0,b.quote.price-paidOf(b)):0;
+const log=(b,t)=>b.log.unshift({d:S.today,t});
+function stage(b){
+  if(b.lost)return 'lost';
+  if(accepted(b))return days(b.date,S.today)>0?'done':'booked';
+  if(b.quote&&b.quote.sent)return 'waiting';
+  if(b.meet)return 'meeting';
+  return 'new';
+}
+const STAGE={new:['New enquiry','b-red'],meeting:['Meeting booked','b-warn'],waiting:['Waiting for a yes','b-warn'],booked:['Booked','b-ok'],done:['Event done','b-mut'],lost:['Not going ahead','b-mut']};
+const stageBadge=b=>{const s=STAGE[stage(b)];return '<span class="badge '+s[1]+'">'+s[0]+'</span>'};
+function moneyWords(b){
+  if(!accepted(b))return '';
+  const left=leftOf(b);if(left<=0)return 'Paid in full';
+  if(!paidOf(b))return 'Deposit not paid yet';
+  const dd=days(S.today,dueOf(b));
+  return dd<0?'Balance overdue (was due '+fmt(dueOf(b))+')':'Balance due '+fmt(dueOf(b));
+}
+function usedOn(date,id){let n=0;S.b.forEach(b=>{if(!b.lost&&accepted(b)&&b.date===date&&b.quote.items[id])n+=+b.quote.items[id]});return n}
+
+/* the booking checklist */
+function steps(b){
+  const acc=accepted(b),paid=paidOf(b),price=b.quote?b.quote.price:0,past=days(b.date,S.today)>0;
+  const m=b.meet;
+  return [
+    {k:'reply',t:'Reply to the customer',done:!!b.replied,sub:b.replied?'Replied '+fmt(b.replied):'Came in '+rel(b.rec)+' through '+srcW(b.src)},
+    {k:'meet',t:'Meeting',done:!!(m&&m.held),sub:m?(m.held?'Held on '+fmt(m.date):'Booked for '+fmt(m.date)+' at '+m.time+' · '+m.how):'Not booked yet'},
+    {k:'quote',t:'Send the quote',done:!!(b.quote&&b.quote.sent),sub:b.quote&&b.quote.sent?'Sent '+fmt(b.quote.sent):''},
+    {k:'yes',t:'Customer says yes',done:acc,sub:acc?'Said yes on '+fmt(b.quote.accepted):''},
+    {k:'dep',t:'Deposit paid',done:acc&&paid>0,sub:acc&&paid>0&&isOwner()?money(b.pays[0].amt)+' (sample) on '+fmt(b.pays[0].date):''},
+    {k:'bal',t:'Balance paid',done:acc&&price>0&&paid>=price,sub:acc&&isOwner()&&paid>0&&paid<price?money(price-paid)+' (sample) left · due '+fmt(dueOf(b)):''},
+    {k:'event',t:'Event day',done:acc&&past,sub:fmt(b.date)+(past?'':' ('+rel(b.date)+')')},
+    {k:'rev',t:'Google review',done:!!(b.review&&b.review.received),sub:b.review?(b.review.received?'Review received':'Asked on '+fmt(b.review.sent)):''}
+  ];
+}
+function nextStep(b){return b.lost?null:steps(b).find(s=>!s.done&&(isOwner()||(s.k!=='dep'&&s.k!=='bal')))||null}
+function nextWords(b){
+  if(b.lost)return 'Not going ahead';
+  const n=nextStep(b);if(!n)return 'All done';
+  const map={reply:'Reply to them',meet:b.meet?'Meeting '+fmt(b.meet.date):'Book a meeting',quote:'Send the quote',yes:'Waiting for them to say yes',dep:'Deposit to come',bal:'Balance to come',event:'Event '+fmt(b.date),rev:b.review?'Waiting for a Google review':'Review request after the event'};
+  return map[n.k];
+}
+
+/* today's tasks */
+function tasksOf(b){
+  if(b.lost)return [];
+  const out=[],nm=cust(b.cid).name,own=isOwner(),acc=accepted(b);
+  const T=o=>out.push(Object.assign({bid:b.id},o));
+  if(!b.replied)T({k:'reply',urg:days(b.rec,S.today)>=1?2:1,t:'Reply to '+nm,why:b.type+' on '+fmt(b.date)+(b.flex?' (date flexible)':'')+' · came in '+rel(b.rec)+' through '+srcW(b.src)+(b.form&&b.form.contactBy?'. They asked for a reply by '+b.form.contactBy.toLowerCase()+'.':''),btn:'Write a reply',a:'compose',kind:'reply'});
+  else if(!b.meet)T({k:'meet',urg:1,t:'Book a meeting with '+nm,why:b.type+' on '+fmt(b.date),btn:'Book a meeting',a:'meet'});
+  else if(!b.meet.held){const d=days(S.today,b.meet.date);
+    if(d<0)T({k:'held',urg:2,t:'Did the meeting with '+nm+' happen?',why:'It was booked for '+fmt(b.meet.date)+' at '+b.meet.time+'.',btn:'Yes, it happened',a:'held'});
+    else if(d<=1)T({k:'held',urg:1,t:'Meeting with '+nm+' '+rel(b.meet.date)+' at '+b.meet.time,why:b.meet.how+'. Press the button after the meeting.',btn:'The meeting is done',a:'held'});}
+  else if(!b.quote||!b.quote.sent)T({k:'quote',urg:1,t:'Send the quote to '+nm,why:'The meeting is done. Build the quote and send it.',btn:'Prepare the quote',a:'quote'});
+  else if(!acc){const w=days(b.quote.sent,S.today);if(w>=3)T({k:'chk',urg:w>=7?2:1,t:'Check in with '+nm+' about the quote',why:'Sent '+w+' days ago. No answer yet.',btn:'Send a reminder',a:'compose',kind:'qrem'})}
+  if(acc){
+    const left=leftOf(b),e=days(S.today,b.date);
+    if(own&&!paidOf(b))T({k:'dep',urg:1,t:'Record the deposit from '+nm,why:'They said yes on '+fmt(b.quote.accepted)+'. Record it when the money arrives.',btn:'Record a payment',a:'pay'});
+    else if(own&&left>0){const dd=days(S.today,dueOf(b));if(dd<=7)T({k:'bal',urg:dd<0?2:1,t:'Ask '+nm+' for the balance',why:money(left)+' (sample) '+(dd<0?'was due '+fmt(dueOf(b)):'is due '+fmt(dueOf(b))),btn:'Ask for the balance',a:'compose',kind:'bal'})}
+    if(e>=0&&e<=5)T({k:'ready',urg:1,t:'Get ready for '+nm+"'s event",why:b.type+' '+rel(b.date)+' · '+(b.venue||'venue not set'),btn:'Open the event-day sheet',a:'day'});
+    if(e<0&&b.review&&b.review.sent&&!b.review.received&&days(b.review.sent,S.today)>=14)T({k:'rev',urg:0,t:'No Google review from '+nm+' yet',why:'Asked '+days(b.review.sent,S.today)+' days ago. A gentle reminder can help.',btn:'Send a reminder',a:'compose',kind:'revrem'});
+  }
+  if(b.issue)T({k:'issue',urg:1,t:'Something is missing after '+nm+"'s event",why:b.issue,btn:'Open the packing list',a:'day'});
+  return out.filter(t=>!(b.snooze[t.k]&&S.today<b.snooze[t.k]));
+}
+function allTasks(){return S.b.flatMap(tasksOf).sort((a,b)=>b.urg-a.urg)}
+
+/* automatic steps when the demo clock moves */
+function tick(){
+  S.b.forEach(b=>{
+    if(b.lost||!accepted(b))return;
+    if(days(b.date,S.today)>=3&&!b.review){b.review={sent:addDays(b.date,3),received:null};log(b,'Google review request sent automatically')}
+  });
+}
+
+/* ---------- message templates ---------- */
+const KIND={
+  reply:{title:'Reply',btn:'Send the reply'},
+  qrem:{title:'Reminder about the quote',btn:'Send the reminder'},
+  bal:{title:'Ask for the balance',btn:'Send the request'},
+  rev:{title:'Ask for a Google review',btn:'Send the request'},
+  revrem:{title:'Reminder about the review',btn:'Send the reminder'}
+};
+function template(b,kind){
+  const c=cust(b.cid),g=greetN(c),ev=b.type.toLowerCase()+' on '+fmt(b.date);
+  if(kind==='reply')return 'Hello '+g+', thank you for getting in touch with Saino Events about your '+ev+'. We would love to help. When is a good time for a quick chat?\n\nSajjan and Deepan, Saino Events';
+  if(kind==='qrem')return 'Hello '+g+', I hope you are well. I just wanted to check you received our quote for your '+ev+'. Please let us know if you have any questions or would like any changes.\n\nSaino Events';
+  if(kind==='bal')return 'Hello '+g+', thank you again for choosing Saino Events. The remaining balance for your '+ev+' is '+money(leftOf(b))+'. Payment details: [bank or online payment details from Sajjan and Deepan]. Please message us if you have any questions.\n\nSaino Events';
+  if(kind==='rev')return 'Hello '+g+', thank you for choosing Saino Events for your '+b.type.toLowerCase()+'. If you were happy with us, we would be very grateful for a short Google review: [Google review link]\n\nSaino Events';
+  return 'Hello '+g+', we hope you are well. If you have a moment, a short Google review would mean a lot to our small team: [Google review link]\n\nThank you, Saino Events';
+}
+function prefCh(b){if(b.form&&b.form.contactBy==='Email')return 'Email';return b.src==='Website form'?'Email':'WhatsApp'}
+
+/* ---------- contact links ---------- */
+const intlNo=p=>{let d=String(p||'').replace(/[^\d+]/g,'');if(d.replace(/\D/g,'').length<7)return '';if(d.charAt(0)==='+')return d.slice(1).replace(/\D/g,'');d=d.replace(/\D/g,'');if(d.slice(0,2)==='00')return d.slice(2);if(d.charAt(0)==='0')return '44'+d.slice(1);return d};
+function contactButtons(c){
+  const n=intlNo(c.phone),em=c.email&&c.email.indexOf('@')>0?c.email:'';
+  const off=(icon,t)=>'<span class="btn off" aria-disabled="true">'+ico(icon)+t+'</span>';
+  return '<div class="contact">'+
+   (n?'<a class="btn" href="tel:+'+n+'" aria-label="Call '+esc(c.name)+' on '+esc(c.phone)+'">'+ico('phone')+'Call</a>':off('phone','No phone'))+
+   (n?'<a class="btn wa" href="https://wa.me/'+n+'?text='+encodeURIComponent('Hello '+greetN(c)+', ')+'" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp '+esc(c.name)+' (opens WhatsApp)">'+ico('chat')+'WhatsApp</a>':off('chat','No phone'))+
+   (em?'<a class="btn" href="mailto:'+encodeURIComponent(em).replace(/%40/g,'@')+'" aria-label="Email '+esc(c.name)+'">'+ico('mail')+'Email</a>':off('mail','No email'))+
+   '</div>';
+}
+
+/* ---------- screens ---------- */
+let route='today',rid='',helpOpen={},showAll=false,bf='all',bq='',bview='list',calM='',calSel='',cq='',stockDate='',dateCheck='';
+const HELP={
+  today:'This is your to-do list. Each card says what needs doing and has one big button to do it. When a job is done, its card disappears by itself.',
+  bookings:'Every enquiry and booking. Tap one to see its checklist and what to do next.',
+  booking:'The checklist shows how far this booking has got. The highlighted step is what to do next. Steps tick themselves when something happens, for example when the customer says yes.',
+  customers:'Everyone who has contacted you. Tap a name to call, WhatsApp or email them.',
+  customer:'Contact details and every booking for this customer.',
+  money:'Who has paid and who still owes money. Only Sajjan and Deepan can see this screen.',
+  reports:'How the business is doing. Only Sajjan and Deepan can see this screen.',
+  stock:'Pick a date to see which decor is free that day. Items being repaired are not counted as free.',
+  day:'Use this on the day. Tick each item when it goes into the van, and again when it comes back.'
+};
+function head(key,title,sub){
+  const open=!!helpOpen[key];
+  return '<div class="head"><div><h1 id="pg-t" tabindex="-1">'+title+'</h1>'+(sub?'<p class="lead">'+sub+'</p>':'')+'</div>'+
+   '<button class="helpbtn noprint" type="button" data-a="help" data-k="'+key+'" aria-expanded="'+open+'" aria-label="What is this screen for?">'+ico('help')+'</button></div>'+
+   (open?'<p class="help">'+HELP[key]+'</p>':'');
+}
+const backBtn=(to,label)=>'<button class="back noprint" type="button" data-go="'+to+'">'+ico('back')+(label||'Back')+'</button>';
+
+function vToday(){
+  const h=new Date().getHours(),hi=h<12?'Good morning':h<18?'Good afternoon':'Good evening';
+  const ts=allTasks(),n=ts.length,shown=showAll?ts:ts.slice(0,5);
+  let out='<p class="eyebrow">'+fmtLong(S.today)+'</p>'+head('today',hi,n?'You have '+n+' thing'+(n>1?'s':'')+' to do.':'Nothing needs you today. Well done.');
+  out+='<div class="list" style="margin-top:18px">'+shown.map((t,i)=>{
+    return '<div class="card task'+(t.urg>=2?' late':'')+'"><div class="between"><h3>'+esc(t.t)+'</h3>'+(t.urg>=2?'<span class="badge b-red">Late</span>':'')+'</div>'+
+     '<p class="why">'+esc(t.why)+'</p>'+
+     '<button class="btn pri" type="button" data-a="'+t.a+'" data-id="'+t.bid+'"'+(t.kind?' data-k="'+t.kind+'"':'')+'>'+esc(t.btn)+'</button>'+
+     '<div class="row later"><button class="link" type="button" data-go="booking/'+t.bid+'">Open the booking</button><button class="link" type="button" data-a="snooze" data-id="'+t.bid+'" data-k="'+t.k+'">Remind me in 2 days</button></div></div>';
+  }).join('')+'</div>';
+  if(n>5)out+='<button class="btn wide" style="margin-top:12px" type="button" data-a="showall">'+(showAll?'Show fewer':'Show '+(n-5)+' more')+'</button>';
+  out+='<div class="row" style="margin-top:18px"><button class="btn" type="button" data-a="new">'+ico('plus')+'Add a new enquiry</button></div>';
+  // coming up
+  const up=[];
+  S.b.forEach(b=>{if(b.lost)return;const c=cust(b.cid).name;
+    if(accepted(b)){const d=days(S.today,b.date);if(d>=0&&d<=7)up.push({d:b.date,t:c+': '+b.type,s:(b.venue||'Venue not set')+' · '+b.guests+' guests',id:b.id})}
+    if(b.meet&&!b.meet.held){const d=days(S.today,b.meet.date);if(d>=0&&d<=7)up.push({d:b.meet.date,t:'Meeting with '+c,s:b.meet.time+' · '+b.meet.how,id:b.id})}});
+  up.sort((a,b)=>a.d<b.d?-1:1);
+  out+='<section class="sect"><h2>Coming up this week</h2>'+(up.length?'<div class="list">'+up.map(u=>'<button class="item" type="button" data-go="booking/'+u.id+'"><h3>'+esc(u.t)+'</h3><p class="meta">'+fmt(u.d)+' ('+rel(u.d)+') · '+esc(u.s)+'</p></button>').join('')+'</div>':'<p class="muted">Nothing in the next 7 days.</p>')+'</section>';
+  // date check
+  out+='<section class="sect card"><h2 style="margin-bottom:8px">Is a date free?</h2><label class="f" for="dchk">Pick a date</label><input id="dchk" type="date" value="'+esc(dateCheck)+'"><div id="dchk-r" aria-live="polite">'+dateResult()+'</div></section>';
+  return out;
+}
+function dateResult(){
+  if(!dateCheck)return '<p class="hint">For example, when a customer asks “Are you free on that day?”</p>';
+  const on=S.b.filter(b=>!b.lost&&b.date===dateCheck&&(accepted(b)||(b.quote&&b.quote.sent)));
+  if(!on.length)return '<p style="margin-top:12px"><span class="badge b-ok">Free</span> No events booked on '+fmt(dateCheck)+'.</p>';
+  return '<p style="margin-top:12px"><span class="badge b-warn">'+on.length+' already</span> On '+fmt(dateCheck)+':</p><ul>'+on.map(b=>'<li>'+esc(cust(b.cid).name)+', '+esc(b.type)+' ('+(accepted(b)?'booked':'quote sent')+')</li>').join('')+'</ul><button class="btn sm" type="button" data-a="stockon" data-k="'+dateCheck+'">See which decor is free that day</button>';
+}
+
+function bookingRow(b){
+  return '<button class="item" type="button" data-go="booking/'+b.id+'"><div class="between"><h3>'+esc(cust(b.cid).name)+'</h3>'+stageBadge(b)+'</div>'+
+   '<p class="meta">'+esc(b.type)+' · '+fmt(b.date)+' · '+esc(b.venue||'Venue not set')+'</p>'+
+   '<p class="nx"><b>Next:</b> '+esc(nextWords(b))+'</p></button>';
+}
+const FILT=[['all','All'],['new','New'],['meeting','Meeting'],['waiting','Waiting for a yes'],['booked','Booked'],['done','Done']];
+function bookingList(){
+  const q=bq.trim().toLowerCase();
+  let r=S.b.filter(b=>(bf==='all'?stage(b)!=='lost':stage(b)===bf)&&(!q||(cust(b.cid).name+' '+b.type+' '+b.venue).toLowerCase().includes(q)));
+  const up=r.filter(b=>stage(b)!=='done').sort((a,b)=>a.date<b.date?-1:1),dn=r.filter(b=>stage(b)==='done').sort((a,b)=>a.date>b.date?-1:1);
+  r=up.concat(dn);
+  return r.length?'<p class="muted small" style="margin:0 0 8px">'+r.length+' shown</p><div class="list">'+r.map(bookingRow).join('')+'</div>':'<p class="note">Nothing here. Try another filter or search.</p>';
+}
+function vBookings(){
+  let out=head('bookings','Bookings','Enquiries and events in one place.');
+  out+='<div class="row" style="margin-top:16px;justify-content:space-between"><div class="seg" role="group" aria-label="Show as"><button type="button" data-a="bview" data-k="list" aria-pressed="'+(bview==='list')+'">List</button><button type="button" data-a="bview" data-k="cal" aria-pressed="'+(bview==='cal')+'">Calendar</button></div>'+
+    '<button class="btn pri" type="button" data-a="new">'+ico('plus')+'New enquiry</button></div>';
+  if(bview==='list'){
+    out+='<div class="search" style="margin-top:16px">'+ico('search')+'<label class="sr" for="bq">Search bookings</label><input id="bq" type="search" placeholder="Search by name or venue" value="'+esc(bq)+'"></div>';
+    out+='<div class="chips" role="group" aria-label="Filter" style="margin-top:12px">'+FILT.map(f=>{const n=f[0]==='all'?S.b.filter(b=>!b.lost).length:S.b.filter(b=>stage(b)===f[0]).length;return '<button type="button" data-a="bf" data-k="'+f[0]+'" aria-pressed="'+(bf===f[0])+'">'+f[1]+' ('+n+')</button>'}).join('')+'</div>';
+    out+='<div id="blist" style="margin-top:10px">'+bookingList()+'</div>';
+  } else out+=calendar();
+  return out;
+}
+function calendar(){
+  if(!calM)calM=S.today.slice(0,7);if(!calSel)calSel=S.today;
+  const [y,m]=calM.split('-').map(Number),first=new Date(y,m-1,1,12),len=new Date(y,m,0).getDate(),off=(first.getDay()+6)%7;
+  const onDay=d=>{const r=[];S.b.forEach(b=>{if(b.lost)return;if(b.date===d&&(accepted(b)||b.quote))r.push({b,t:cust(b.cid).name+': '+b.type,s:accepted(b)?'Booked':'Quote sent, not confirmed'});if(b.meet&&!b.meet.held&&b.meet.date===d)r.push({b,t:'Meeting with '+cust(b.cid).name,s:b.meet.time+' · '+b.meet.how})});return r};
+  let g='<div class="cal" role="grid" aria-label="'+MOL[m-1]+' '+y+'">'+['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(d=>'<span class="dh">'+d+'</span>').join('');
+  for(let i=0;i<off;i++)g+='<span class="blank"></span>';
+  for(let d=1;d<=len;d++){const ds=calM+'-'+String(d).padStart(2,'0'),has=onDay(ds).length;
+    g+='<button type="button" data-a="calday" data-k="'+ds+'" class="'+(has?'has ':'')+(ds===S.today?'today':'')+'" aria-pressed="'+(ds===calSel)+'" aria-label="'+fmt(ds)+(has?', '+has+' thing'+(has>1?'s':''):'')+'">'+d+'</button>'}
+  g+='</div>';
+  const list=onDay(calSel);
+  return '<div class="card" style="margin-top:16px"><div class="between" style="align-items:center;margin-bottom:12px"><button class="xbtn" type="button" data-a="calm" data-k="-1" aria-label="Previous month">'+ico('back')+'</button><h2>'+MOL[m-1]+' '+y+'</h2><button class="xbtn" type="button" data-a="calm" data-k="1" aria-label="Next month">'+ico('chev')+'</button></div>'+g+
+   '<p class="hint" style="margin-top:10px">A dot means something is on. Tap a day to see it.</p></div>'+
+   '<section class="sect"><h2>'+fmtLong(calSel)+'</h2>'+(list.length?'<div class="list">'+list.map(x=>'<button class="item" type="button" data-go="booking/'+x.b.id+'"><h3>'+esc(x.t)+'</h3><p class="meta">'+esc(x.s)+'</p></button>').join('')+'</div>':'<p class="muted">Nothing on this day.</p>')+'</section>';
+}
+
+function nextActions(b,k){
+  const own=isOwner(),nm=esc(cust(b.cid).name);
+  const B=(a,t,pri,extra)=>'<button class="btn'+(pri?' pri':'')+'" type="button" data-a="'+a+'" data-id="'+b.id+'"'+(extra||'')+'>'+t+'</button>';
+  if(k==='reply')return '<p class="small">Write back to them. The reply is ready for you to check.</p><div class="acts">'+B('compose','Write a reply',1,' data-k="reply"')+'</div><button class="link" type="button" data-a="replied" data-id="'+b.id+'">I already replied by phone</button>';
+  if(k==='meet'){
+    if(!b.meet)return '<div class="acts">'+B('meet','Book a meeting',1)+'</div>';
+    return '<p class="small">Press the button once the meeting has happened.</p><div class="acts">'+B('held','The meeting is done',1)+B('meet','Change the meeting')+'</div>';
+  }
+  if(k==='quote')return '<p class="small">Choose the decor you agreed and type the price. It is sent as a link they can accept.</p><div class="acts">'+B('quote','Prepare the quote',1)+'</div>';
+  if(k==='yes'){const exp=addDays(b.quote.sent,b.quote.valid);
+    return '<p class="small">The quote is valid until '+fmt(exp)+'. This ticks itself when they accept online.</p><div class="acts">'+B('compose','Send a reminder',1,' data-k="qrem"')+B('client','See what they see')+'</div><button class="link" type="button" data-a="saidyes" data-id="'+b.id+'">They said yes by phone</button>';}
+  if(k==='dep'||k==='bal'){
+    if(!own)return '<p class="small">Sajjan or Deepan record payments. This ticks itself when they do.</p>';
+    if(k==='dep')return '<p class="small">Record the deposit when the money arrives.</p><div class="acts">'+B('pay','Record a payment',1)+'</div>';
+    return '<div class="acts">'+B('compose','Ask for the balance',1,' data-k="bal"')+B('pay','Record a payment')+'</div>';
+  }
+  if(k==='event')return '<p class="small">Everything for the day is on the event-day sheet.</p><div class="acts">'+B('day','Open the event-day sheet',1)+'</div>';
+  if(k==='rev'){
+    if(!b.review)return '<p class="small">A review request goes out by itself on '+fmt(addDays(b.date,3))+' (3 days after the event).</p><div class="acts">'+B('compose','Send it now',0,' data-k="rev"')+'</div>';
+    return '<p class="small">Tick this when you see their review on Google.</p><div class="acts">'+B('gotreview','They left a review',1)+B('compose','Send a reminder',0,' data-k="revrem"')+'</div>';
+  }
+  return '';
+}
+function vBooking(b){
+  if(!b)return backBtn('bookings','Bookings')+'<p class="note">This booking could not be found.</p>';
+  const c=cust(b.cid),own=isOwner(),st=steps(b),nx=nextStep(b);
+  let out=backBtn('bookings','Bookings')+head('booking',esc(c.name),esc(b.type)+' · '+fmt(b.date)+(b.flex?' (flexible)':''));
+  out+='<div class="row" style="margin-top:10px">'+stageBadge(b)+(own&&accepted(b)?'<span class="badge b-ink">'+esc(moneyWords(b))+'</span>':'')+'</div>';
+  out+='<div style="margin-top:18px">'+contactButtons(c)+'</div>';
+  if(b.lost)out+='<div class="card sect"><h2>Not going ahead</h2><p class="muted" style="margin-top:6px">This enquiry was closed. You can bring it back if they get in touch again.</p><div class="acts2"><button class="btn" type="button" data-a="unlost" data-id="'+b.id+'">Bring it back</button></div></div>';
+  else out+='<section class="card sect" aria-labelledby="nx-t"><h2 id="nx-t">What happens next</h2><ol class="check" style="margin-top:10px">'+st.map((s,i)=>{
+      const isN=nx&&s.k===nx.k;
+      return '<li class="'+(s.done?'done':'')+(isN?' next':'')+'"><span class="dot" aria-hidden="true">'+(s.done?ico('check','s'):i+1)+'</span><div><p class="st">'+s.t+(s.done?'<span class="sr"> (done)</span>':'')+(isN?'<span class="nexttag">← Do this next</span>':'')+'</p>'+(s.sub?'<p class="sub">'+esc(s.sub)+'</p>':'')+(isN?nextActions(b,s.k):'')+'</div></li>';
+    }).join('')+'</ol>'+(nx?'':'<p class="note" style="margin-top:10px">Everything is done for this booking.</p>')+'</section>';
+  // details
+  out+='<section class="card sect"><div class="between"><h2>Event details</h2><button class="btn sm" type="button" data-a="edit" data-id="'+b.id+'">Change</button></div><dl class="kv" style="margin-top:12px">'+
+    '<dt>Event</dt><dd>'+esc(b.type)+'</dd><dt>Date</dt><dd>'+fmtLong(b.date)+(b.flex?' (flexible)':'')+'</dd><dt>Venue</dt><dd>'+esc(b.venue||'Not chosen yet')+'</dd><dt>Guests</dt><dd>About '+esc(b.guests)+'</dd>'+
+    (b.setup?'<dt>Set-up</dt><dd>'+esc(b.setup)+'</dd>':'')+'<dt>Came in by</dt><dd>'+esc(b.src)+' · '+fmt(b.rec)+'</dd></dl>'+
+    (accepted(b)?'<div class="acts2"><button class="btn" type="button" data-a="day" data-id="'+b.id+'">'+ico('print')+'Event-day sheet</button></div>':'')+'</section>';
+  if(b.form){const f=b.form;
+    out+='<section class="card sect"><h2>What they told us on the website form</h2>'+(f.vision?'<p class="msgbox" style="margin-top:12px">“'+esc(f.vision)+'”</p>':'')+'<dl class="kv" style="margin-top:12px">'+
+     [['Reply by',f.contactBy],['Partner or co-host',f.partner],['Venue booked?',f.booked],['Guests',f.guestsBand],['Budget they gave',f.budget],['Style or colours',f.style],['Inspiration',f.insp],['Meeting they asked for',f.meetHow?(f.meetHow+(f.meetDay?', '+fmt(f.meetDay):'')+(f.meetTime?', '+f.meetTime.toLowerCase():'')):''],['Interested in',(f.services||[]).join(', ')],['Heard about us',f.heard]].filter(x=>x[1]).map(x=>'<dt>'+x[0]+'</dt><dd>'+esc(x[1])+'</dd>').join('')+'</dl></section>';}
+  if(b.quote&&b.quote.sent){
+    out+='<section class="card sect"><h2>The quote</h2><div style="margin-top:8px">'+Object.keys(b.quote.items).map(k=>'<div class="qline"><span>'+esc(item(k).n)+'</span><span>× '+b.quote.items[k]+'</span></div>').join('')+'</div>'+
+     '<div class="qtotal"><span>Total</span><span>'+money(b.quote.price)+'</span></div><p class="hint">Sample price, typed in for the demo.</p><div class="acts2"><button class="btn" type="button" data-a="client" data-id="'+b.id+'">See what the customer sees</button></div></section>';
+  }
+  if(own&&accepted(b)){
+    out+='<section class="card sect"><div class="between"><h2>Payments</h2><button class="btn sm pri" type="button" data-a="pay" data-id="'+b.id+'">Record a payment</button></div><dl class="kv" style="margin-top:12px"><dt>Total</dt><dd>'+money(b.quote.price)+'</dd><dt>Paid</dt><dd>'+money(paidOf(b))+'</dd><dt>Left to pay</dt><dd><b>'+money(leftOf(b))+'</b></dd></dl>'+
+     (b.pays.length?'<h3 style="margin-top:16px">Money received</h3><ul>'+b.pays.map(p=>'<li>'+money(p.amt)+' · '+esc(p.method)+' · '+fmt(p.date)+'</li>').join('')+'</ul>':'')+'<p class="hint">Sample amounts for the demo.</p></section>';
+  }
+  out+='<section class="card sect"><h2>Notes</h2><label class="sr" for="notes">Notes</label><textarea id="notes" data-id="'+b.id+'" placeholder="Anything the team should know" style="margin-top:10px">'+esc(b.notes)+'</textarea><p class="hint">Saved as you type.</p></section>';
+  if(b.log.length)out+='<section class="sect"><h2>History</h2><ul class="muted">'+b.log.slice(0,8).map(l=>'<li>'+fmt(l.d)+': '+esc(l.t)+'</li>').join('')+'</ul></section>';
+  if(!b.lost&&!accepted(b))out+='<p class="sect"><button class="link" type="button" data-a="lost" data-id="'+b.id+'">The customer is not going ahead</button></p>';
+  return out;
+}
+
+function vCustomers(){
+  let out=head('customers','Customers','Everyone who has been in touch.');
+  out+='<div class="search" style="margin-top:16px">'+ico('search')+'<label class="sr" for="cq">Search customers</label><input id="cq" type="search" placeholder="Search by name, phone or email" value="'+esc(cq)+'"></div><div id="clist" style="margin-top:14px">'+custList()+'</div>';
+  return out;
+}
+function custList(){
+  const q=cq.trim().toLowerCase().replace(/\s/g,'');
+  const r=S.c.filter(c=>!q||(c.name+c.email+c.phone).toLowerCase().replace(/\s/g,'').includes(q)).sort((a,b)=>a.name.localeCompare(b.name));
+  return r.length?'<div class="list">'+r.map(c=>{const n=S.b.filter(b=>b.cid===c.id).length;return '<button class="item" type="button" data-go="customer/'+c.id+'"><h3>'+esc(c.name)+'</h3><p class="meta">'+esc(c.phone||'No phone')+' · '+n+' booking'+(n!==1?'s':'')+'</p></button>'}).join('')+'</div>':'<p class="note">No one matches. Check the spelling, or add them as a new enquiry.</p>';
+}
+function vCustomer(c){
+  if(!c)return backBtn('customers','Customers')+'<p class="note">Not found.</p>';
+  const bs=S.b.filter(b=>b.cid===c.id).sort((a,b)=>a.date>b.date?-1:1);
+  return backBtn('customers','Customers')+head('customer',esc(c.name),'')+'<div style="margin-top:18px">'+contactButtons(c)+'</div>'+
+   '<section class="card sect"><div class="between"><h2>Contact details</h2><button class="btn sm" type="button" data-a="cedit" data-id="'+c.id+'">Change</button></div><dl class="kv" style="margin-top:12px"><dt>Phone</dt><dd>'+esc(c.phone||'Not added')+'</dd><dt>Email</dt><dd>'+esc(c.email||'Not added')+'</dd></dl></section>'+
+   '<section class="sect"><h2>Bookings</h2><div class="list">'+bs.map(bookingRow).join('')+'</div></section>';
+}
+
+function ownerOnly(){return '<div class="card" style="margin-top:20px"><h2>Owners only</h2><p style="margin-top:8px">Money and reports are only shown to Sajjan and Deepan. Switch to “Owner view” in Demo controls to see this screen.</p></div>'}
+function moneyTabs(cur){return '<div class="seg" role="group" aria-label="Owners area" style="margin-top:16px"><button type="button" data-go="money" aria-pressed="'+(cur==='money')+'">Payments</button><button type="button" data-go="reports" aria-pressed="'+(cur==='reports')+'">Reports</button></div>'}
+function vMoney(){
+  let out=head('money','Money','Who has paid and who still owes.');
+  if(!isOwner())return out+ownerOnly();
+  const acc=S.b.filter(b=>!b.lost&&accepted(b));
+  const toGet=acc.reduce((a,b)=>a+leftOf(b),0),late=acc.filter(b=>leftOf(b)>0&&days(S.today,dueOf(b))<0),lateSum=late.reduce((a,b)=>a+leftOf(b),0),got=acc.reduce((a,b)=>a+paidOf(b),0);
+  out+=moneyTabs('money')+'<p class="note" style="margin-top:16px">All amounts are sample figures for the demo.</p>';
+  out+='<div class="stats" style="margin-top:14px"><div class="card stat"><b>'+money(toGet)+'</b>still to collect</div><div class="card stat'+(lateSum?' red':'')+'"><b>'+money(lateSum)+'</b>overdue ('+late.length+')</div><div class="card stat"><b>'+money(got)+'</b>received so far</div></div>';
+  const owe=acc.filter(b=>leftOf(b)>0).sort((a,b)=>dueOf(a)<dueOf(b)?-1:1),paid=acc.filter(b=>leftOf(b)<=0).sort((a,b)=>a.date>b.date?-1:1);
+  out+='<section class="sect"><h2>Still to pay</h2><div class="card" style="padding-top:2px;padding-bottom:2px">'+(owe.length?owe.map(b=>{const dd=days(S.today,dueOf(b));
+    return '<div class="prow"><div class="between"><div><h3>'+esc(cust(b.cid).name)+'</h3><p class="muted">'+esc(b.type)+' · '+fmt(b.date)+'</p></div><span class="badge '+(dd<0?'b-red':'b-warn')+'">'+(dd<0?'Overdue':'Due '+fmt(dueOf(b)))+'</span></div>'+
+    '<p style="margin-top:6px"><b>'+money(leftOf(b))+'</b> left of '+money(b.quote.price)+'</p><div class="acts"><button class="btn pri" type="button" data-a="compose" data-k="bal" data-id="'+b.id+'">Ask for the balance</button><button class="btn" type="button" data-a="pay" data-id="'+b.id+'">Record a payment</button></div></div>'}).join(''):'<p class="prow">Everyone has paid. Nice.</p>')+'</div></section>';
+  out+='<section class="sect"><h2>Paid in full</h2><div class="list">'+paid.map(b=>'<button class="item" type="button" data-go="booking/'+b.id+'"><div class="between"><h3>'+esc(cust(b.cid).name)+'</h3><span class="badge b-ok">Paid</span></div><p class="meta">'+esc(b.type)+' · '+fmt(b.date)+' · '+money(b.quote.price)+'</p></button>').join('')+'</div></section>';
+  return out;
+}
+function vReports(){
+  let out=head('reports','Reports','How the business is doing.');
+  if(!isOwner())return out+ownerOnly();
+  const all=S.b,acc=all.filter(accepted),rate=all.length?Math.round(acc.length/all.length*100):0;
+  const src={};all.forEach(b=>{src[b.src]=src[b.src]||{n:0,y:0};src[b.src].n++;if(accepted(b))src[b.src].y++});
+  const max=Math.max(1,...Object.values(src).map(s=>s.n));
+  const months=[];for(let i=0;i<6;i++){const d=D(S.today);d.setDate(1);d.setMonth(d.getMonth()+i);const key=ymd(d).slice(0,7);months.push({l:MOL[d.getMonth()]+' '+d.getFullYear(),n:acc.filter(b=>b.date.slice(0,7)===key).length})}
+  const mm=Math.max(1,...months.map(m=>m.n));
+  const asked=all.filter(b=>b.review).length,got=all.filter(b=>b.review&&b.review.received).length;
+  out+=moneyTabs('reports')+'<p class="note" style="margin-top:16px">Sample numbers for the demo.</p>';
+  out+='<div class="stats" style="margin-top:14px"><div class="card stat"><b>'+all.length+'</b>enquiries</div><div class="card stat"><b>'+acc.length+'</b>became bookings</div><div class="card stat"><b>'+rate+'%</b>said yes</div></div>';
+  out+='<section class="card sect"><h2>Where enquiries come from</h2><div class="bars" style="margin-top:12px">'+Object.keys(src).sort((a,b)=>src[b].n-src[a].n).map(k=>'<div><span>'+esc(k)+'<br><span class="muted small">'+src[k].n+' enquiries, '+src[k].y+' booked</span></span><span class="bar" role="img" aria-label="'+src[k].n+' enquiries"><i style="width:'+(src[k].n/max*100)+'%"></i></span></div>').join('')+'</div></section>';
+  out+='<section class="card sect"><h2>Busy months ahead</h2><div class="bars" style="margin-top:12px">'+months.map(m=>'<div><span>'+m.l+'<br><span class="muted small">'+m.n+' booked</span></span><span class="bar" role="img" aria-label="'+m.n+' booked"><i style="width:'+(m.n/mm*100)+'%"></i></span></div>').join('')+'</div></section>';
+  out+='<section class="card sect"><h2>Google reviews</h2><p style="margin-top:8px">Asked '+asked+' customers. '+got+' left a review.</p></section>';
+  return out;
+}
+
+function vStock(){
+  const d=stockDate||S.today,on=S.b.filter(b=>!b.lost&&accepted(b)&&b.date===d);
+  let out=head('stock','Stock','What is free on a day.');
+  out+='<div class="card" style="margin-top:16px"><label class="f" for="sd">Check a date</label><input id="sd" type="date" value="'+esc(d)+'"><p style="margin-top:10px">'+fmtLong(d)+': '+(on.length?on.map(b=>esc(cust(b.cid).name)+' ('+esc(b.type)+')').join(', '):'no events booked')+'</p></div>';
+  out+='<div class="row" style="margin-top:14px"><button class="btn" type="button" data-a="sitem">'+ico('plus')+'Add an item</button></div>';
+  out+='<div class="card" style="margin-top:14px;padding-top:2px;padding-bottom:2px">'+S.items.map(it=>{
+    const used=usedOn(d,it.id),free=it.own-it.rep-used;
+    return '<div class="srow"><div class="between"><div><h3>'+esc(it.n)+'</h3><p class="muted">You own '+it.own+(used?' · '+used+' booked that day':'')+(it.rep?' · '+it.rep+' being repaired':'')+'</p></div><div style="text-align:right"><p class="free'+(free<0?' short':'')+'">'+(free<0?'Short by '+(-free):free+' free')+'</p><button class="link" type="button" data-a="sitem" data-id="'+it.id+'" aria-label="Change '+esc(it.n)+'">Change</button></div></div></div>';
+  }).join('')+'</div>';
+  return out;
+}
+
+function vDay(b){
+  if(!b)return backBtn('today','Today')+'<p class="note">Not found.</p>';
+  const c=cust(b.cid),items=b.quote?Object.keys(b.quote.items):[];
+  const n=intlNo(c.phone);
+  let out=backBtn('booking/'+b.id,'Back to the booking')+head('day','Event-day sheet',esc(c.name)+' · '+esc(b.type));
+  out+='<section class="card sect"><dl class="kv"><dt>Date</dt><dd>'+fmtLong(b.date)+'</dd><dt>Venue</dt><dd>'+esc(b.venue||'Not set')+'</dd><dt>Guests</dt><dd>About '+esc(b.guests)+'</dd><dt>Set-up</dt><dd>'+esc(b.setup||'Not set yet')+'</dd><dt>Customer</dt><dd>'+esc(c.name)+'<br>'+(n?'<a class="clink" href="tel:+'+n+'">'+ico('phone','s')+esc(c.phone)+'</a>':'')+'</dd></dl>'+(b.notes?'<p class="note" style="margin-top:14px">'+esc(b.notes)+'</p>':'')+'</section>';
+  out+='<section class="card sect"><h2>Packing list</h2><p class="hint">Tick “In the van” when you load it. Tick “Back” when it returns.</p>'+(items.length?items.map(k=>{const p=b.pack[k]||{};
+    return '<div class="srow"><h3>'+esc(item(k).n)+' × '+b.quote.items[k]+'</h3><div class="row" style="gap:22px"><label class="tick"><input type="checkbox" data-pack="out" data-id="'+b.id+'" data-k="'+k+'"'+(p.out?' checked':'')+'>In the van</label><label class="tick"><input type="checkbox" data-pack="back" data-id="'+b.id+'" data-k="'+k+'"'+(p.back?' checked':'')+'>Back</label></div></div>'}).join(''):'<p class="muted" style="margin-top:8px">No decor on this booking yet.</p>')+
+   '<div class="field" style="margin-top:16px"><label class="f" for="issue">Anything missing or damaged?</label><input id="issue" data-id="'+b.id+'" value="'+esc(b.issue)+'" placeholder="For example: 1 vase broken"><p class="hint">Leave empty when everything is fine.</p></div></section>';
+  out+='<div class="acts2 noprint"><button class="btn" type="button" data-a="print">'+ico('print')+'Print this sheet</button></div>';
+  return out;
+}
+
+/* ---------- sheets (pop-up panels) ---------- */
+let sheet=null,opener=null,draft=null;
+function openSheet(k,id,extra){if(!sheet)opener=document.activeElement;sheet=Object.assign({k,id},extra||{});draft=null;drawSheet(true)}
+function closeSheet(){sheet=null;draft=null;$('#layer').classList.remove('on');$('#layer').innerHTML='';document.body.style.overflow='';if(opener&&document.contains(opener))opener.focus();opener=null}
+function shell(title,eyebrow,body){return '<div class="backdrop" data-a="close"></div><div class="sheet"><div class="shead"><div>'+(eyebrow?'<p class="eyebrow">'+eyebrow+'</p>':'')+'<h2 id="sh-t" tabindex="-1">'+title+'</h2></div><button class="xbtn" type="button" data-a="close" aria-label="Close">'+ico('x')+'</button></div>'+body+'</div>'}
+function drawSheet(focus){
+  if(!sheet)return;const L=$('#layer'),b=bk(sheet.id);let h='';
+  const k=sheet.k;
+  if(k==='compose')h=sCompose(b);
+  else if(k==='meet')h=sMeet(b);
+  else if(k==='quote')h=sQuote(b);
+  else if(k==='pay')h=sPay(b);
+  else if(k==='new')h=sNew();
+  else if(k==='edit')h=sEdit(b);
+  else if(k==='cedit')h=sCedit(S.c.find(c=>c.id===sheet.id));
+  else if(k==='sitem')h=sItem(S.items.find(i=>i.id===sheet.id));
+  else if(k==='lost')h=shell('Close this enquiry?','',' <p>Mark '+esc(cust(b.cid).name)+' as not going ahead? It leaves your lists. You can bring it back later.</p><div class="acts2"><button class="btn pri" type="button" data-a="dolost" data-id="'+b.id+'">Yes, close it</button><button class="btn" type="button" data-a="close">No, keep it</button></div>');
+  else if(k==='demo')h=sDemo();
+  else if(k==='mailweb')h=shell('Write the email in your browser','Email','<p>No email app opened on this device. Choose where to write to '+esc(sheet.em)+'.</p><div class="acts2"><a class="btn pri" href="'+esc(gmailUrl(sheet.em))+'" target="_blank" rel="noopener noreferrer">Open Gmail</a><a class="btn" href="'+esc(outlookUrl(sheet.em))+'" target="_blank" rel="noopener noreferrer">Open Outlook.com</a></div><div class="acts2"><button class="btn" type="button" data-a="close">Close</button></div>');
+  L.innerHTML=h;L.classList.add('on');document.body.style.overflow='hidden';
+  if(focus){const t=L.querySelector('#sh-t');if(t)t.focus()}
+}
+function sCompose(b){
+  const c=cust(b.cid),kind=sheet.kind;
+  if(!draft)draft={ch:prefCh(b),msg:template(b,kind),confirm:false};
+  if(draft.confirm)return shell('Send this '+(draft.ch==='WhatsApp'?'WhatsApp':'email')+' to '+esc(c.name)+'?','Check before sending','<p class="msgbox">'+esc(draft.msg)+'</p><p class="hint" style="margin-top:10px">To: '+esc(draft.ch==='WhatsApp'?c.phone:c.email)+'</p><div class="acts2"><button class="btn pri" type="button" data-a="dosend">'+ico('check')+'Yes, send it</button><button class="btn" type="button" data-a="unconfirm">Go back and change it</button></div><p class="hint" style="margin-top:12px">Demo: nothing is really sent.</p>');
+  return shell(KIND[kind].title,esc(c.name),
+   '<p class="f">Send by</p><div class="choice" role="radiogroup" aria-label="Send by"><label><input type="radio" name="ch" value="WhatsApp"'+(draft.ch==='WhatsApp'?' checked':'')+'>'+ico('chat')+'WhatsApp</label><label><input type="radio" name="ch" value="Email"'+(draft.ch==='Email'?' checked':'')+'>'+ico('mail')+'Email</label></div>'+
+   '<div class="field" style="margin-top:18px"><label class="f" for="msg">Message (you can change it)</label><textarea id="msg">'+esc(draft.msg)+'</textarea>'+(kind==='bal'||kind==='rev'||kind==='revrem'?'<p class="hint">Words in [square brackets] are filled in from Saino’s own details in the real system.</p>':'')+'</div>'+
+   '<div class="acts2"><button class="btn pri" type="button" data-a="confirmsend">'+KIND[kind].btn+'</button><button class="btn" type="button" data-a="close">Cancel</button></div>');
+}
+function sMeet(b){
+  const c=cust(b.cid),f=b.form||{},m=b.meet;
+  const TM={Morning:'10:00',Afternoon:'14:00',Evening:'18:00',Weekend:'11:00'};
+  const date=m?m.date:(f.meetDay&&days(S.today,f.meetDay)>=0?f.meetDay:addDays(S.today,1)),time=m?m.time:(TM[f.meetTime]||'11:00'),how=m?m.how:(f.meetHow||'Phone call');
+  const pre=!m&&f.meetHow?'<p class="note" style="margin-bottom:16px">'+esc(greetN(c))+' asked for a '+esc(f.meetHow.toLowerCase())+(f.meetDay?' on '+fmt(f.meetDay):'')+(f.meetTime?', '+esc(f.meetTime.toLowerCase()):'')+'. It is filled in below.</p>':'';
+  return shell(m?'Change the meeting':'Book a meeting',esc(c.name),pre+
+   '<p class="f">How will you meet?</p><div class="choice">'+['Phone call','Video call','At the venue','At our office'].map(x=>'<label><input type="radio" name="how" value="'+x+'"'+(x===how?' checked':'')+'>'+x+'</label>').join('')+'</div>'+
+   '<div class="field" style="margin-top:18px"><label class="f" for="md">Date</label><input id="md" type="date" value="'+date+'"></div><div class="field"><label class="f" for="mt">Time</label><input id="mt" type="time" value="'+time+'"></div><p class="err" id="merr" hidden></p>'+
+   '<div class="acts2"><button class="btn pri" type="button" data-a="savemeet" data-id="'+b.id+'">Save the meeting</button><button class="btn" type="button" data-a="close">Cancel</button></div>');
+}
+function sQuote(b){
+  const c=cust(b.cid);
+  if(!draft)draft={items:{},price:'',valid:14,msg:'Thank you for meeting us. Here is our quote for your '+b.type.toLowerCase()+'. Please read it and accept it online if you are happy.',err:'',confirm:false};
+  if(draft.confirm)return shell('Send the quote to '+esc(c.name)+'?','Check before sending','<p>They will get an email with a link to the quote. They can accept it online.</p><div class="card" style="margin-top:12px">'+Object.keys(draft.items).map(k=>'<div class="qline"><span>'+esc(item(k).n)+'</span><span>× '+draft.items[k]+'</span></div>').join('')+'<div class="qtotal"><span>Total</span><span>'+money(draft.price)+'</span></div></div><div class="acts2"><button class="btn pri" type="button" data-a="dosendquote" data-id="'+b.id+'">'+ico('check')+'Yes, send it</button><button class="btn" type="button" data-a="unconfirm">Go back and change it</button></div><p class="hint" style="margin-top:12px">Demo: nothing is really sent.</p>');
+  const ks=Object.keys(draft.items);
+  return shell('Prepare the quote',esc(c.name)+' · '+esc(b.type)+' · '+fmt(b.date),
+   (b.notes?'<p class="note" style="margin-bottom:16px"><b>Your notes:</b> '+esc(b.notes)+'</p>':'')+
+   '<p class="f">Decor included</p>'+(ks.length?ks.map(k=>'<div class="qrow"><span>'+esc(item(k).n)+'</span><label class="sr" for="qq-'+k+'">How many '+esc(item(k).n)+'</label><input id="qq-'+k+'" type="number" min="1" inputmode="numeric" data-qty="'+k+'" value="'+draft.items[k]+'"><button class="xbtn" type="button" data-a="qdel" data-k="'+k+'" aria-label="Remove '+esc(item(k).n)+'">'+ico('x','s')+'</button></div>').join(''):'<p class="muted">Nothing added yet.</p>')+
+   '<label class="sr" for="qadd">Add an item</label><select id="qadd" style="margin-top:12px"><option value="">+ Add an item…</option>'+S.items.filter(i=>!draft.items[i.id]).map(i=>'<option value="'+i.id+'">'+esc(i.n)+'</option>').join('')+'</select>'+
+   '<div class="field" style="margin-top:18px"><label class="f" for="qp">Agreed price (£)</label><input id="qp" type="number" min="0" inputmode="decimal" placeholder="Type the total you agreed" value="'+esc(draft.price)+'"><p class="hint">You type the price. The system never suggests one.</p></div>'+
+   '<div class="field"><label class="f" for="qv">The quote is valid for</label><select id="qv">'+[7,14,30].map(v=>'<option value="'+v+'"'+(+draft.valid===v?' selected':'')+'>'+v+' days</option>').join('')+'</select></div>'+
+   '<div class="field"><label class="f" for="qm">Message to the customer</label><textarea id="qm">'+esc(draft.msg)+'</textarea></div>'+
+   (draft.err?'<p class="err" role="alert">'+esc(draft.err)+'</p>':'')+
+   '<div class="acts2"><button class="btn pri" type="button" data-a="confirmquote" data-id="'+b.id+'">'+ico('mail')+'Send the quote</button><button class="btn" type="button" data-a="preview" data-id="'+b.id+'">See what they will see</button></div>');
+}
+function sPay(b){
+  const c=cust(b.cid),left=leftOf(b);
+  return shell('Record a payment',esc(c.name)+' · '+money(left)+' left (sample)',
+   '<div class="field"><label class="f" for="pa">Amount received (£)</label><input id="pa" type="number" min="0" inputmode="decimal" value=""></div>'+
+   '<div class="field"><p class="f">How did they pay?</p><div class="choice">'+['Bank transfer','Cash','Online payment'].map((x,i)=>'<label><input type="radio" name="pm" value="'+x+'"'+(i===0?' checked':'')+'>'+x+'</label>').join('')+'</div></div>'+
+   '<div class="field"><label class="f" for="pd">Date received</label><input id="pd" type="date" value="'+S.today+'"></div><p class="err" id="perr" hidden></p>'+
+   '<div class="acts2"><button class="btn pri" type="button" data-a="savepay" data-id="'+b.id+'">Save the payment</button><button class="btn" type="button" data-a="close">Cancel</button></div>');
+}
+const TYPES=['Wedding','Nepali wedding','Birthday','Anniversary','Baby shower','Christmas party','Corporate event','Themed event','Something else'];
+const SRCS=['WhatsApp','Phone call','Website form','Facebook','Instagram','Email','Referral','Other'];
+function sNew(){
+  return shell('Add a new enquiry','New',
+   '<div class="field"><label class="f" for="nn">Their name *</label><input id="nn" autocomplete="off"></div>'+
+   '<div class="field"><label class="f" for="np">Phone or WhatsApp</label><input id="np" type="tel" inputmode="tel"></div>'+
+   '<div class="field"><label class="f" for="ne">Email</label><input id="ne" type="email" inputmode="email"></div>'+
+   '<div class="field"><label class="f" for="ns">How did they get in touch?</label><select id="ns">'+SRCS.map(s=>'<option>'+s+'</option>').join('')+'</select></div>'+
+   '<div class="field"><label class="f" for="nt">Type of event</label><select id="nt">'+TYPES.map(s=>'<option>'+s+'</option>').join('')+'</select></div>'+
+   '<div class="field"><label class="f" for="nd">Event date *</label><input id="nd" type="date"></div>'+
+   '<div class="field"><label class="f" for="nv">Venue or area</label><input id="nv"></div>'+
+   '<div class="field"><label class="f" for="ng">Guests (about)</label><input id="ng" type="number" min="0" inputmode="numeric"></div>'+
+   '<div class="field"><label class="f" for="nx">Notes</label><textarea id="nx" placeholder="What did they ask for?"></textarea></div><p class="err" id="nerr" hidden></p>'+
+   '<div class="acts2"><button class="btn pri" type="button" data-a="savenew">Save the enquiry</button><button class="btn" type="button" data-a="close">Cancel</button></div>');
+}
+function sEdit(b){
+  return shell('Change event details',esc(cust(b.cid).name),
+   '<div class="field"><label class="f" for="et">Type of event</label><select id="et">'+TYPES.map(s=>'<option'+(s===b.type?' selected':'')+'>'+s+'</option>').join('')+'</select></div>'+
+   '<div class="field"><label class="f" for="ed">Event date</label><input id="ed" type="date" value="'+b.date+'"></div>'+
+   '<div class="field"><label class="f" for="ev">Venue</label><input id="ev" value="'+esc(b.venue)+'"></div>'+
+   '<div class="field"><label class="f" for="eg">Guests (about)</label><input id="eg" type="number" min="0" value="'+esc(b.guests)+'"></div>'+
+   '<div class="field"><label class="f" for="es">Set-up time</label><input id="es" value="'+esc(b.setup)+'" placeholder="For example: Fri from 18:00"></div>'+
+   '<div class="acts2"><button class="btn pri" type="button" data-a="saveedit" data-id="'+b.id+'">Save</button><button class="btn" type="button" data-a="close">Cancel</button></div>');
+}
+function sCedit(c){
+  return shell('Change contact details','',
+   '<div class="field"><label class="f" for="cn">Name</label><input id="cn" value="'+esc(c.name)+'"></div><div class="field"><label class="f" for="cp">Phone or WhatsApp</label><input id="cp" type="tel" value="'+esc(c.phone)+'"></div><div class="field"><label class="f" for="ce">Email</label><input id="ce" type="email" value="'+esc(c.email)+'"></div><p class="err" id="cerr" hidden></p>'+
+   '<div class="acts2"><button class="btn pri" type="button" data-a="savecust" data-id="'+c.id+'">Save</button><button class="btn" type="button" data-a="close">Cancel</button></div>');
+}
+function sItem(it){
+  return shell(it?'Change '+esc(it.n):'Add an item','Stock',
+   '<div class="field"><label class="f" for="in">Name</label><input id="in" value="'+esc(it?it.n:'')+'"></div><div class="field"><label class="f" for="io">How many do you own?</label><input id="io" type="number" min="0" value="'+(it?it.own:'')+'"></div><div class="field"><label class="f" for="ir">How many are being repaired?</label><input id="ir" type="number" min="0" value="'+(it?it.rep:0)+'"><p class="hint">These are not counted as free.</p></div><p class="err" id="ierr" hidden></p>'+
+   '<div class="acts2"><button class="btn pri" type="button" data-a="saveitem"'+(it?' data-id="'+it.id+'"':'')+'>Save</button><button class="btn" type="button" data-a="close">Cancel</button></div>');
+}
+function sDemo(){
+  return shell('Demo controls','Only for the demo',
+   '<h3>Who is using it?</h3><p class="hint">Staff do not see money or reports.</p><div class="seg" role="group" aria-label="Viewing as" style="margin-top:8px"><button type="button" data-a="role" data-k="staff" aria-pressed="'+(S.role==='staff')+'">Staff</button><button type="button" data-a="role" data-k="owner" aria-pressed="'+(S.role==='owner')+'">Owner</button></div>'+
+   '<h3 style="margin-top:22px">Pretend today is</h3><p style="font-size:1.2rem;font-weight:600">'+fmtLong(S.today)+'</p><p class="hint">Move forward to see events finish and review requests go out by themselves.</p><div class="row" style="margin-top:8px"><button class="btn sm" type="button" data-a="clock" data-k="1">+1 day</button><button class="btn sm" type="button" data-a="clock" data-k="7">+7 days</button></div>'+
+   '<h3 style="margin-top:22px">Website form</h3><p class="hint">See what happens when a customer fills in the form on the Saino website.</p><button class="btn sm" style="margin-top:8px" type="button" data-a="simform">Pretend a website enquiry arrives</button>'+
+   '<h3 style="margin-top:22px">Start again</h3><p class="hint">Puts back the sample data and the date '+fmt(T0)+' 2026.</p>'+(sheet.ask?'<div class="note" style="margin-top:8px"><p>Start again? Everything changed in this demo is cleared.</p><div class="row" style="margin-top:10px"><button class="btn sm pri" type="button" data-a="reset">Yes, start again</button><button class="btn sm" type="button" data-a="resetno">Cancel</button></div></div>':'<button class="btn sm" style="margin-top:8px" type="button" data-a="resetask">Start again</button>')+
+   '<div class="acts2"><button class="btn" type="button" data-a="close">Done</button></div>');
+}
+
+/* ---------- the customer's quote page ---------- */
+let clientB=null,clientPreview=false;
+function openClient(b,preview){clientB=b;clientPreview=!!preview;if(!opener)opener=document.activeElement;drawClient();$('#client').classList.add('on');document.body.style.overflow='hidden';const t=$('#cl-t');if(t)t.focus()}
+function closeClient(){$('#client').classList.remove('on');$('#client').innerHTML='';clientB=null;if(!sheet)document.body.style.overflow='';if(sheet)drawSheet(true);else if(opener&&document.contains(opener)){opener.focus();opener=null}}
+function drawClient(){
+  const b=clientB,c=cust(b.cid),q=clientPreview?{items:draft.items,price:draft.price,valid:draft.valid,msg:draft.msg,sent:S.today}:b.quote;
+  const acc=!clientPreview&&b.quote.accepted;
+  $('#client').innerHTML='<div class="cbar"><span>Demo: this is the page '+esc(greetN(c))+' opens from the link'+(clientPreview?' (preview)':'')+'.</span><button type="button" data-a="closeclient">Back to Saino Studio</button></div>'+
+   '<div class="cpage"><div class="card"><p class="eyebrow">Saino Events · Wedding and event decor</p><h1 id="cl-t" tabindex="-1">Quote for '+esc(c.name)+'</h1><p class="muted" style="margin-top:6px">'+esc(b.type)+' · '+fmtLong(b.date)+(b.venue?' · '+esc(b.venue):'')+'</p>'+
+   (q.msg?'<p style="margin-top:16px">'+esc(q.msg)+'</p>':'')+'<div style="margin-top:16px">'+Object.keys(q.items).map(k=>'<div class="qline"><span>'+esc(item(k).n)+'</span><span>× '+q.items[k]+'</span></div>').join('')+'</div>'+
+   '<div class="qtotal"><span>Total</span><span>'+money(q.price)+'</span></div><p class="hint">Valid until '+fmt(addDays(q.sent,+q.valid))+'. Terms and payment details come from Sajjan and Deepan.</p>'+
+   (acc?'<p class="note" style="margin-top:18px">'+ico('check')+' You accepted this quote on '+fmt(b.quote.accepted)+'. Thank you! We will be in touch to plan the day.</p>':
+    '<div class="acts2"><button class="btn pri" type="button" data-a="accept"'+(clientPreview?' disabled title="This is a preview"':'')+'>'+ico('check')+'Accept this quote</button><button class="btn" type="button" data-a="ask"'+(clientPreview?' disabled':'')+'>Ask a question</button></div><p class="hint" style="margin-top:10px">Pressing accept confirms your booking with Saino Events.</p>')+
+   '</div></div>';
+}
+
+/* ---------- undo + toast ---------- */
+let toastTimer=null,undoFn=null;
+function toast(msg,undo){
+  const t=$('#toast');undoFn=undo||null;
+  t.innerHTML='<span>'+esc(msg)+'</span>'+(undo?'<button type="button" data-a="undo">Undo</button>':'');
+  t.classList.add('on');clearTimeout(toastTimer);toastTimer=setTimeout(()=>{t.classList.remove('on');undoFn=null},undo?9000:4500);
+}
+function act(msg,fn){
+  const snap=JSON.stringify(S);fn();save();render();
+  toast(msg,()=>{S=JSON.parse(snap);save();render();toast('Undone. It is back as it was.')});
+}
+
+/* ---------- render ---------- */
+const NAV=[['today','Today','home'],['bookings','Bookings','cal'],['customers','Customers','users'],['money','Money','pound',1],['stock','Stock','box']];
+const TOP={today:'today',bookings:'bookings',booking:'bookings',customers:'customers',customer:'customers',money:'money',reports:'money',stock:'stock',day:'bookings'};
+function readHash(){const h=(location.hash||'#today').slice(1).split('/');route=h[0]||'today';rid=h[1]||'';if(!TOP[route])route='today'}
+let lastKey='';
+function render(){
+  readHash();
+  const m=$('#main'),key=route+'/'+rid;
+  let h='';
+  if(route==='today')h=vToday();
+  else if(route==='bookings')h=vBookings();
+  else if(route==='booking')h=vBooking(bk(rid));
+  else if(route==='customers')h=vCustomers();
+  else if(route==='customer')h=vCustomer(S.c.find(c=>c.id===rid));
+  else if(route==='money')h=vMoney();
+  else if(route==='reports')h=vReports();
+  else if(route==='stock')h=vStock();
+  else if(route==='day')h=vDay(bk(rid));
+  // keep typing focus inside text boxes when the screen redraws
+  const ae=document.activeElement,aid=ae&&m.contains(ae)&&ae.id&&(ae.tagName==='TEXTAREA'||ae.tagName==='INPUT')?ae.id:null,sel=aid&&ae.selectionStart!=null?[ae.selectionStart,ae.selectionEnd]:null;
+  m.innerHTML=h;
+  const tn=allTasks().length,cur=TOP[route];
+  $('#nav').innerHTML=NAV.filter(n=>!n[3]||isOwner()).map(n=>'<button type="button" data-go="'+n[0]+'"'+(cur===n[0]?' aria-current="page"':'')+'>'+ico(n[2],'l')+'<span>'+n[1]+'</span>'+(n[0]==='today'&&tn?'<b class="cnt" aria-label="'+tn+' to do">'+tn+'</b>':'')+'</button>').join('');
+  $('#rolepill').textContent=isOwner()?'Owner view':'Staff view';
+  document.title=({today:'Today',bookings:'Bookings',booking:'Booking',customers:'Customers',customer:'Customer',money:'Money',reports:'Reports',stock:'Stock',day:'Event-day sheet'}[route])+' · Saino Events Studio (demo)';
+  if(key!==lastKey){lastKey=key;window.scrollTo(0,0);const t=$('#pg-t');if(t&&!sheet)t.focus({preventScroll:true})}
+  else if(aid){const el=document.getElementById(aid);if(el){el.focus({preventScroll:true});if(sel)try{el.setSelectionRange(sel[0],sel[1])}catch(e){}}}
+  if(sheet)drawSheet(false);
+}
+const go=to=>{if(location.hash==='#'+to)render();else location.hash=to};
+window.addEventListener('hashchange',()=>{if(sheet)closeSheet();render()});
+
+/* ---------- email fallback (no email app on the device) ---------- */
+const gmailUrl=em=>'https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(em);
+const outlookUrl=em=>'https://outlook.live.com/mail/0/deeplink/compose?to='+encodeURIComponent(em);
+document.addEventListener('click',e=>{
+  const ml=e.target.closest('a[href^="mailto:"]');if(!ml)return;
+  const em=decodeURIComponent(ml.getAttribute('href').slice(7));let left=false;const mark=()=>{left=true};
+  window.addEventListener('blur',mark,{once:true});document.addEventListener('visibilitychange',mark,{once:true});
+  try{navigator.clipboard.writeText(em).catch(()=>{})}catch(x){}
+  toast('Opening your email app for '+em+'…');
+  setTimeout(()=>{window.removeEventListener('blur',mark);document.removeEventListener('visibilitychange',mark);if(left||document.hidden)return;
+    const w=window.open(gmailUrl(em),'_blank');
+    if(w){try{w.opener=null}catch(x){}toast('No email app opened, so Gmail opened in a new tab. The address is also copied.')}
+    else openSheet('mailweb','',{em})},1500);
+});
+
+/* ---------- clicks ---------- */
+document.addEventListener('click',e=>{
+  const g=e.target.closest('[data-go]');
+  if(g&&!e.target.closest('[data-a]')){e.preventDefault();if(sheet)closeSheet();if($('#client').classList.contains('on'))closeClient();showAll=false;go(g.dataset.go);return}
+  const el=e.target.closest('[data-a]');if(!el)return;
+  const a=el.dataset.a,id=el.dataset.id,k=el.dataset.k,b=id?bk(id):null;
+  if(a==='close')return closeSheet();
+  if(a==='help'){helpOpen[k]=!helpOpen[k];return render()}
+  if(a==='showall'){showAll=!showAll;return render()}
+  if(a==='demo')return openSheet('demo','');
+  if(a==='new')return openSheet('new','');
+  if(a==='compose')return openSheet('compose',id,{kind:k});
+  if(a==='meet'||a==='pay'||a==='edit'||a==='cedit'||a==='sitem'||a==='lost')return openSheet(a,id||'');
+  if(a==='quote')return openSheet('quote',id);
+  if(a==='day'){if(sheet)closeSheet();return go('day/'+id)}
+  if(a==='print')return window.print();
+  if(a==='client')return openClient(b,false);
+  if(a==='preview'){readQuote();if(!Object.keys(draft.items).length||!(+draft.price>0)){draft.err='Add at least one item and type the agreed price first.';return drawSheet(false)}return openClient(b,true)}
+  if(a==='closeclient')return closeClient();
+  if(a==='undo'){const f=undoFn;undoFn=null;$('#toast').classList.remove('on');if(f)f();return}
+  if(a==='bview'){bview=k;return render()}
+  if(a==='bf'){bf=k;return render()}
+  if(a==='calday'){calSel=k;return render()}
+  if(a==='calm'){const [y,m]=calM.split('-').map(Number),d=new Date(y,m-1+(+k),1,12);calM=ymd(d).slice(0,7);calSel=calM+'-01';return render()}
+  if(a==='stockon'){stockDate=k;return go('stock')}
+  if(a==='snooze'){const bb=b;return act('Okay. This will come back in 2 days.',()=>{bb.snooze[k]=addDays(S.today,2)})}
+  if(a==='replied')return act('Marked as replied.',()=>{b.replied=S.today;log(b,'Replied by phone')});
+  if(a==='held')return act('Meeting marked as done. Next: send the quote.',()=>{b.meet.held=true;if(days(S.today,b.meet.date)>0)b.meet.date=S.today;log(b,'Meeting held')});
+  if(a==='saidyes')return act(cust(b.cid).name+' is now booked.',()=>{b.quote.accepted=S.today;log(b,'Customer said yes by phone')});
+  if(a==='gotreview')return act('Review marked as received. Thank you!',()=>{b.review.received=S.today;log(b,'Google review received')});
+  if(a==='unlost')return act('Brought back.',()=>{b.lost=false;log(b,'Brought back')});
+  if(a==='dolost'){closeSheet();return act('Closed. You can bring it back from the booking.',()=>{b.lost=true;log(b,'Marked as not going ahead')})}
+  if(a==='confirmsend'){readCompose();if(!draft.msg.trim()){return}draft.confirm=true;return drawSheet(true)}
+  if(a==='unconfirm'){draft.confirm=false;return drawSheet(true)}
+  if(a==='dosend'){const bb=bk(sheet.id),kind=sheet.kind,ch=draft.ch,nm=cust(bb.cid).name;closeSheet();
+    return act('Sent to '+nm+' by '+ch+'. (Demo: nothing was really sent.)',()=>{
+      if(kind==='reply')bb.replied=S.today;
+      if(kind==='qrem')bb.snooze.chk=addDays(S.today,3);
+      if(kind==='bal')bb.snooze.bal=addDays(S.today,3);
+      if(kind==='rev')bb.review={sent:S.today,received:null};
+      if(kind==='revrem')bb.snooze.rev=addDays(S.today,14);
+      log(bb,KIND[kind].title+' sent by '+ch)})}
+  if(a==='savemeet'){const how=($('input[name=how]:checked')||{}).value,d=$('#md').value,t=$('#mt').value,er=$('#merr');
+    if(!d||!t){er.hidden=false;er.textContent='Please choose a date and a time.';return}
+    closeSheet();return act('Meeting saved for '+fmt(d)+' at '+t+'.',()=>{b.meet={date:d,time:t,how,held:false};if(!b.replied)b.replied=S.today;log(b,'Meeting booked: '+fmt(d)+' at '+t+', '+how)})}
+  if(a==='qdel'){readQuote();delete draft.items[k];return drawSheet(false)}
+  if(a==='confirmquote'){readQuote();if(!Object.keys(draft.items).length){draft.err='Add at least one decor item.';return drawSheet(false)}if(!(+draft.price>0)){draft.err='Type the agreed price.';return drawSheet(false)}draft.err='';draft.confirm=true;return drawSheet(true)}
+  if(a==='dosendquote'){const q={items:Object.assign({},draft.items),price:+draft.price,sent:S.today,valid:+draft.valid,accepted:null,msg:draft.msg},nm=cust(b.cid).name;closeSheet();
+    return act('Quote sent to '+nm+'. It ticks itself when they accept. (Demo: nothing was really sent.)',()=>{b.quote=q;log(b,'Quote sent: '+money(q.price))})}
+  if(a==='accept'){const bb=clientB;const snap=JSON.stringify(S);bb.quote.accepted=S.today;log(bb,'Customer accepted the quote online');save();drawClient();render();
+    toast('Accepted. '+cust(bb.cid).name+' is now booked.',()=>{S=JSON.parse(snap);save();clientB=bk(bb.id);drawClient();render()});return}
+  if(a==='ask')return toast('In the real system this opens a message to Saino Events.');
+  if(a==='savepay'){const amt=+$('#pa').value,er=$('#perr');if(!(amt>0)){er.hidden=false;er.textContent='Type the amount you received.';return}
+    const pm=($('input[name=pm]:checked')||{}).value,pd=$('#pd').value||S.today;closeSheet();
+    return act('Payment of '+money(amt)+' saved.',()=>{b.pays.push({amt,method:pm,date:pd});log(b,'Payment recorded: '+money(amt)+', '+pm)})}
+  if(a==='savenew'){const nm=$('#nn').value.trim(),d=$('#nd').value,er=$('#nerr');
+    if(!nm||!d){er.hidden=false;er.textContent='Please add their name and the event date.';return}
+    const cid='c'+(S.nextId++),bid='b'+(S.nextId++);
+    const c={id:cid,name:nm,phone:$('#np').value.trim(),email:$('#ne').value.trim()};
+    const nb={id:bid,cid,type:$('#nt').value,date:d,flex:false,venue:$('#nv').value.trim(),guests:+$('#ng').value||0,src:$('#ns').value,rec:S.today,replied:null,meet:null,quote:null,pays:[],review:null,lost:false,form:null,notes:$('#nx').value.trim(),pack:{},issue:'',snooze:{},setup:'',log:[{d:S.today,t:'Enquiry added'}]};
+    closeSheet();S.c.push(c);S.b.push(nb);save();go('booking/'+bid);toast('Enquiry saved. Next: reply to '+nm+'.');return}
+  if(a==='saveedit'){const nb={type:$('#et').value,date:$('#ed').value||b.date,venue:$('#ev').value.trim(),guests:+$('#eg').value||0,setup:$('#es').value.trim()};closeSheet();return act('Event details saved.',()=>Object.assign(b,nb))}
+  if(a==='savecust'){const c=S.c.find(x=>x.id===id),n=$('#cn').value.trim(),er=$('#cerr');if(!n){er.hidden=false;er.textContent='The name cannot be empty.';return}
+    const nv={name:n,phone:$('#cp').value.trim(),email:$('#ce').value.trim()};closeSheet();return act('Contact details saved.',()=>Object.assign(c,nv))}
+  if(a==='saveitem'){const n=$('#in').value.trim(),own=parseInt($('#io').value,10),rep=parseInt($('#ir').value,10)||0,er=$('#ierr');
+    if(!n||!(own>=0)){er.hidden=false;er.textContent='Add a name and how many you own.';return}
+    if(rep>own){er.hidden=false;er.textContent='You cannot repair more than you own.';return}
+    closeSheet();return act(id?'Stock item saved.':'Item added to stock.',()=>{if(id)Object.assign(S.items.find(i=>i.id===id),{n,own,rep});else S.items.push({id:'i'+(S.nextId++),n,own,rep})})}
+  if(a==='role'){S.role=k;save();if(!isOwner()&&(route==='money'||route==='reports'))location.hash='today';render();return toast(k==='owner'?'Now showing the owner view.':'Now showing the staff view. Money and reports are hidden.')}
+  if(a==='clock'){S.today=addDays(S.today,+k);tick();save();render();return toast('The demo date is now '+fmtLong(S.today)+'.')}
+  if(a==='simform'){simForm();return}
+  if(a==='resetask'){sheet.ask=true;return drawSheet(false)}
+  if(a==='resetno'){sheet.ask=false;return drawSheet(false)}
+  if(a==='reset'){S=seed();save();closeSheet();bf='all';bq='';cq='';stockDate='';dateCheck='';calM='';calSel='';showAll=false;helpOpen={};location.hash='today';render();return toast('The demo is back to the start.')}
+});
+function readCompose(){if(!draft)return;const ch=$('input[name=ch]:checked');if(ch)draft.ch=ch.value;const m=$('#msg');if(m)draft.msg=m.value}
+function readQuote(){if(!draft)return;document.querySelectorAll('[data-qty]').forEach(i=>{draft.items[i.dataset.qty]=Math.max(1,parseInt(i.value,10)||1)});const p=$('#qp');if(p)draft.price=p.value;const v=$('#qv');if(v)draft.valid=v.value;const m=$('#qm');if(m)draft.msg=m.value}
+function simForm(){
+  const cid='c'+(S.nextId++),bid='b'+(S.nextId++);
+  S.c.push({id:cid,name:'Anita G.',phone:'07700 900115',email:'anita.sample@example.com'});
+  S.b.push({id:bid,cid,type:'Nepali wedding',date:addDays(S.today,200),flex:false,venue:'',guests:150,src:'Website form',rec:S.today,replied:null,meet:null,quote:null,pays:[],review:null,lost:false,notes:'',pack:{},issue:'',snooze:{},setup:'',
+    form:{contactBy:'WhatsApp',partner:'Roshan',booked:'Need help finding one',guestsBand:'100 to 200',services:['Full-service decoration','Lighting and drapery','Props and custom backdrops'],budget:'£5,000 to £10,000',style:'Ivory, gold and marigold orange',vision:'We are planning a Nepali wedding with a Mehendi night the evening before. We are worried the hall will look bare, and how early you can set up.',meetHow:'Video call',meetDay:addDays(S.today,4),meetTime:'Evening',heard:'Instagram'},
+    log:[{d:S.today,t:'Came in from the website form. Instant reply sent; Sajjan and Deepan notified.'}]});
+  save();closeSheet();go('booking/'+bid);
+  toast('New website enquiry from Anita G. An instant reply went to her and both founders were told. (Demo: nothing was really sent.)');
+}
+
+/* ---------- typing ---------- */
+let notesT=null;
+document.addEventListener('input',e=>{
+  const t=e.target;
+  if(t.id==='bq'){bq=t.value;$('#blist').innerHTML=bookingList();return}
+  if(t.id==='cq'){cq=t.value;$('#clist').innerHTML=custList();return}
+  if(t.id==='notes'){const b=bk(t.dataset.id);b.notes=t.value;clearTimeout(notesT);notesT=setTimeout(save,300);return}
+  if(t.id==='issue'){const b=bk(t.dataset.id);b.issue=t.value.trim();save();return}
+  if(t.id==='msg'&&draft){draft.msg=t.value;return}
+});
+document.addEventListener('change',e=>{
+  const t=e.target;
+  if(t.id==='dchk'){dateCheck=t.value;$('#dchk-r').innerHTML=dateResult();return}
+  if(t.id==='sd'){stockDate=t.value;return render()}
+  if(t.id==='qadd'&&t.value){readQuote();draft.items[t.value]=1;draft.err='';drawSheet(false);const nq=$('#qadd');if(nq)nq.focus();return}
+  if(t.name==='ch'&&draft){draft.ch=t.value;return}
+  if(t.dataset&&t.dataset.pack){const b=bk(t.dataset.id),k=t.dataset.k;b.pack[k]=b.pack[k]||{};b.pack[k][t.dataset.pack]=t.checked;save();return}
+  if(t.id==='issue'){render()}
+});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){if($('#client').classList.contains('on'))return closeClient();if(sheet)return closeSheet()}
+  if(e.key==='Tab'&&sheet){const f=[...$('#layer').querySelectorAll('button,a[href],input,select,textarea,[tabindex]:not([tabindex="-1"])')].filter(x=>!x.disabled&&x.offsetParent!==null);if(!f.length)return;const first=f[0],last=f[f.length-1];
+    if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}
+});
+
+tick();save();render();
+</script>
+</body>
+</html>
