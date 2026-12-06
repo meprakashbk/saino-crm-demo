@@ -1,0 +1,1133 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Saino Events Studio · Calm design (design demo)</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23043927'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='40' text-anchor='middle' fill='%23e0c88a'%3ES%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Jost:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#f7f1e3;--side:#efe6d0;--card:#fffaf0;--fill:#f2ead6;--line:rgba(4,57,39,.16);--line2:rgba(4,57,39,.28);--ink:#043927;--m1:#3d5a4e;--gold:#a8873f;--goldt:#7a5c14;--ok:#1d6b3f;--warn:#8a6410;--danger:#a3271a;--hi:#fff1cf;
+--ok-s:rgba(29,107,63,.11);--gold-s:rgba(168,135,63,.18);--warn-s:rgba(138,100,16,.13);--danger-s:rgba(163,39,26,.10);--ink-s:rgba(4,57,39,.09)}
+*{box-sizing:border-box}
+html{font-size:17px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.5 Jost,system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.12;margin:0}
+h1{font-size:2.1rem}
+h2{font-size:1.45rem}
+h3{font:600 1.05rem/1.35 Jost,system-ui,sans-serif;margin:0}
+p{margin:0}
+a{color:inherit}
+button{font-family:inherit}
+.i{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.i.s{width:18px;height:18px}
+.i.l{width:26px;height:26px}
+:focus-visible{outline:3px solid var(--goldt);outline-offset:2px}
+.skip{position:absolute;left:-999px;top:8px}
+.skip:focus{left:12px;z-index:99;background:var(--card);padding:10px 14px;border-radius:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+h1:focus,h2:focus{outline:none}
+
+/* ---------- frame ---------- */
+.app{min-height:100vh}
+.side{display:none}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;min-height:62px;padding:8px 14px;background:rgba(247,241,227,.96);border-bottom:1px solid var(--line)}
+.crumbs{display:flex;align-items:center;gap:6px;min-width:0;flex:1;font-weight:600;font-size:1.05rem}
+.crumbs .c1{color:var(--m1);font-weight:500;background:none;border:0;padding:0;font:500 1.05rem Jost,sans-serif;cursor:pointer;text-decoration:none;white-space:nowrap}
+.crumbs .c2{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.topr{display:flex;align-items:center;gap:8px}
+.ibtn{position:relative;display:grid;place-items:center;width:46px;height:46px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);cursor:pointer}
+.ibtn:hover{background:var(--fill)}
+.ibtn .dot{position:absolute;top:8px;right:9px;width:10px;height:10px;border-radius:50%;background:var(--danger);border:2px solid var(--card)}
+.srch{display:none}
+@media(max-width:599px){.top .btn span{display:none}.top .btn{width:46px;padding:0!important}.top .avbtn{display:none}}
+main{max-width:1180px;margin:0 auto;padding:20px 14px 120px}
+main:focus{outline:none}
+.bnav{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;background:var(--card);border-top:1px solid var(--line);padding:4px 2px calc(4px + env(safe-area-inset-bottom))}
+.bnav button{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:62px;padding:4px 2px;border:0;border-radius:10px;background:none;color:var(--m1);font:500 16px/1.1 Jost,sans-serif;cursor:pointer;position:relative;white-space:nowrap}
+.bnav button[aria-current=page]{background:var(--ink-s);color:var(--ink);font-weight:600}
+.cnt{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;padding:0 7px;border-radius:12px;background:var(--danger);color:#fff;font:600 16px/1 Jost,sans-serif}
+.bnav .cnt{position:absolute;top:2px;left:calc(50% + 4px)}
+.avbtn{display:grid;place-items:center;width:46px;height:46px;border:0;border-radius:50%;background:var(--ink);color:#fffaf0;font:600 16px Jost,sans-serif;cursor:pointer}
+
+@media(min-width:1000px){
+  .side{position:fixed;inset:0 auto 0 0;z-index:30;width:240px;display:flex;flex-direction:column;gap:2px;padding:14px 12px;background:var(--side);border-right:1px solid var(--line);overflow:auto}
+  .col{margin-left:240px}
+  .bnav{display:none}
+  main{padding:26px 28px 60px}
+  .top{padding:8px 28px}
+  .srch{display:flex;align-items:center;gap:10px;min-width:260px;height:46px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--m1);font:400 16px Jost,sans-serif;cursor:pointer}
+  .srch kbd{margin-left:auto;padding:1px 7px;border:1px solid var(--line);border-radius:5px;background:var(--fill);font:500 14px Jost,monospace;color:var(--m1)}
+  .ibtn.sm-only{display:none}
+  #toast{left:260px!important;bottom:24px!important}
+}
+.ws{display:flex;align-items:center;gap:10px;padding:6px 8px 14px}
+.ws .logo{display:grid;place-items:center;width:36px;height:36px;border-radius:9px;background:var(--ink);color:#e0c88a;font:600 1.3rem "Cormorant Garamond",serif}
+.ws b{font:600 1.35rem/1 "Cormorant Garamond",Georgia,serif}
+.sg{margin:16px 8px 4px;color:var(--m1);font:600 16px Jost,sans-serif;letter-spacing:.02em}
+.sn{display:flex;align-items:center;gap:12px;width:100%;min-height:46px;padding:0 10px;border:0;border-radius:9px;background:none;color:var(--ink);font:500 1rem Jost,sans-serif;text-align:left;cursor:pointer}
+.sn:hover{background:rgba(4,57,39,.06)}
+.sn[aria-current=page]{background:var(--card);box-shadow:0 0 0 1px var(--line);font-weight:600}
+.sn .cnt{margin-left:auto}
+.sn.ev{min-height:50px;font-weight:500}
+.sn.ev small{display:block;color:var(--m1);font:400 16px/1.2 Jost,sans-serif}
+.sp{flex:1}
+.tile{display:grid;place-items:center;width:34px;height:34px;border-radius:8px;flex:none}
+.tile.ok{background:var(--ok-s);color:var(--ok)}.tile.gold{background:var(--gold-s);color:var(--goldt)}.tile.warn{background:var(--warn-s);color:var(--warn)}.tile.danger{background:var(--danger-s);color:var(--danger)}.tile.ink{background:var(--ink-s);color:var(--ink)}
+.sdot{width:10px;height:10px;border-radius:50%;margin-left:auto;flex:none}
+.sdot.ok{background:var(--ok)}.sdot.warn{background:var(--warn)}.sdot.gold{background:var(--gold)}.sdot.danger{background:var(--danger)}.sdot.mut{background:#8a9a92}
+
+/* ---------- blocks ---------- */
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px}
+.pad{padding:18px}
+.stack>*+*{margin-top:16px}
+.list{display:grid;gap:10px}
+.muted{color:var(--m1)}
+.small{font-size:16px}
+.eyebrow{font:600 16px Jost,sans-serif;color:var(--goldt)}
+.sect{margin-top:28px}
+.sect>h2,.sect>.between>h2{margin-bottom:12px}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.between{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:50px;padding:0 18px;border:1.5px solid var(--ink);border-radius:10px;background:var(--card);color:var(--ink);font:600 1rem/1.2 Jost,sans-serif;text-decoration:none;text-align:center;cursor:pointer}
+.btn:hover{background:var(--fill)}
+.btn.pri{background:var(--ink);color:#fffaf0}
+.btn.pri:hover{background:#0b4a35}
+.btn.wide{width:100%}
+.btn.sm{min-height:46px;padding:0 14px}
+.btn.quiet{border-color:var(--line2)}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.link{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;color:var(--goldt);font:500 1rem Jost,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer;text-align:left}
+.pill{display:inline-flex;align-items:center;gap:7px;padding:1px 11px 1px 9px;border:1px solid var(--line2);border-radius:999px;background:var(--card);font:500 16px/1.6 Jost,sans-serif;white-space:nowrap}
+.pill i{width:9px;height:9px;border-radius:50%;flex:none}
+.pill i.ok{background:var(--ok)}.pill i.warn{background:var(--warn)}.pill i.gold{background:var(--gold)}.pill i.danger{background:var(--danger)}.pill i.mut{background:#8a9a92}
+.tag{display:inline-flex;align-items:center;padding:0 10px;border-radius:999px;font:600 16px/1.6 Jost,sans-serif;white-space:nowrap}
+.tag.red{background:var(--danger-s);color:var(--danger)}.tag.ok{background:var(--ok-s);color:var(--ok)}.tag.warn{background:var(--warn-s);color:var(--warn)}.tag.mut{background:var(--ink-s);color:var(--m1)}
+.head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.head .acts{display:flex;gap:8px;flex-wrap:wrap}
+.help{margin-top:12px;padding:12px 14px;border-left:4px solid var(--gold);border-radius:8px;background:var(--hi)}
+.note{padding:12px 14px;border-radius:10px;background:var(--fill)}
+.err{margin-top:8px;color:var(--danger);font-weight:600}
+.lead{margin-top:4px;color:var(--m1);font-size:1.05rem}
+
+/* greeting + kpis */
+.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;margin-top:18px;overflow:hidden;border:1px solid var(--line);border-radius:12px;background:var(--line)}
+.kpi{display:block;width:100%;padding:14px 16px;border:0;background:var(--card);color:inherit;font:inherit;text-align:left;cursor:pointer}
+.kpi:hover{background:var(--fill)}
+.kpi .l{display:flex;align-items:center;gap:8px;color:var(--m1);font-size:16px}
+.kpi b{display:block;margin-top:4px;font:600 2rem/1.1 Jost,sans-serif}
+.kpi .s{font-size:16px;color:var(--m1)}
+.kpi .s.red{color:var(--danger)}.kpi .s.ok{color:var(--ok)}.kpi .s.warn{color:var(--warn)}
+@media(min-width:900px){.kpis{grid-template-columns:repeat(4,1fr)}}
+.dash{display:grid;gap:20px;margin-top:20px}
+@media(min-width:1000px){.dash{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}}
+.cardh{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:14px 16px;border-bottom:1px solid var(--line)}
+.cardh h2{font-size:1.3rem}
+.tabs{display:inline-flex;padding:3px;border-radius:9px;background:var(--fill);gap:2px;max-width:100%;overflow-x:auto}
+.tabs button{min-height:42px;padding:0 13px;border:0;border-radius:7px;background:none;color:var(--m1);font:500 16px Jost,sans-serif;cursor:pointer;white-space:nowrap}
+.tabs button[aria-selected=true]{background:var(--card);color:var(--ink);font-weight:600;box-shadow:0 0 0 1px var(--line)}
+.jrow{display:grid;grid-template-columns:28px 1fr;gap:10px 12px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.jrow:last-child{border-bottom:0}
+.ring{width:22px;height:22px;margin-top:3px;border:2px solid var(--line2);border-radius:50%}
+.ring.late{border-color:var(--danger)}.ring.ok{border-color:var(--ok)}
+.jrow h3{font-weight:600}
+.jrow .why{margin-top:2px;color:var(--m1)}
+.jrow .jact{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center}
+.jrow .jact .btn{flex:1 1 100%}
+@media(min-width:600px){.jrow{grid-template-columns:28px 1fr auto}.jrow .jact{grid-column:auto;justify-content:flex-end}.jrow .jact .btn{flex:none}}
+.empty{padding:22px 16px;color:var(--m1)}
+.ptable{width:100%}
+.prow{display:grid;grid-template-columns:1fr;gap:6px;padding:14px 16px;border-bottom:1px solid var(--line);width:100%;background:none;border-left:0;border-right:0;border-top:0;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.prow:last-child{border-bottom:0}
+.prow:hover{background:var(--fill)}
+.prow .nm{display:flex;align-items:center;gap:12px;min-width:0}
+.prow .nm h3{overflow:hidden;text-overflow:ellipsis}
+.prow .nm p{color:var(--m1);font-size:16px}
+.prg{display:flex;align-items:center;gap:10px}
+.bar{flex:1;height:10px;overflow:hidden;border-radius:5px;background:var(--ink-s)}
+.bar i{display:block;height:100%;border-radius:5px;background:var(--ok)}
+@media(min-width:760px){.prow{grid-template-columns:minmax(0,1.6fr) 150px 150px 90px 86px;align-items:center;gap:14px}.phead{display:grid;grid-template-columns:minmax(0,1.6fr) 150px 150px 90px 86px;gap:14px;padding:10px 16px;border-bottom:1px solid var(--line);color:var(--m1);font-size:16px}}
+.phead{display:none}
+@media(min-width:760px){.phead{display:grid}}
+.dg{padding:12px 16px 6px;color:var(--m1);font-weight:600}
+.drow{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:6px 16px;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.drow:hover{background:var(--fill)}
+.drow .d{flex:1;min-width:0}
+.drow .d small{display:block;color:var(--m1);font:400 16px/1.3 Jost,sans-serif}
+.arow{display:flex;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.arow:last-child{border-bottom:0}
+.arow p{flex:1}
+.arow small{color:var(--m1);font-size:16px;white-space:nowrap}
+.av{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;border:2px solid var(--card);font:600 16px/1 Jost,sans-serif;flex:none;margin-left:-8px}
+.av:first-child{margin-left:0}
+.av.c0{background:#d6e8dc;color:var(--ok)}.av.c1{background:#efe2bd;color:var(--goldt)}.av.c2{background:#f1dfc4;color:var(--warn)}.av.c3{background:#f1d6d0;color:var(--danger)}.av.c4{background:#d9e0dc;color:var(--ink)}
+.avs{display:inline-flex;align-items:center}
+.avs .more{margin-left:-8px;display:inline-grid;place-items:center;min-width:30px;height:30px;padding:0 6px;border-radius:15px;border:2px solid var(--card);background:var(--ink-s);font:600 16px Jost,sans-serif}
+
+/* events: board, list */
+.seg{display:inline-flex;border:1.5px solid var(--ink);border-radius:10px;overflow:hidden}
+.seg button{min-height:46px;padding:0 16px;border:0;background:var(--card);color:var(--ink);font:600 1rem Jost,sans-serif;cursor:pointer}
+.seg button+button{border-left:1.5px solid var(--ink)}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fffaf0}
+.board{display:grid;grid-auto-flow:column;grid-auto-columns:86%;gap:12px;margin-top:14px;padding-bottom:10px;overflow-x:auto;scroll-snap-type:x mandatory}
+@media(min-width:700px){.board{grid-auto-columns:minmax(262px,1fr);scroll-snap-type:none}}
+.bcol{scroll-snap-align:start;padding:10px;border-radius:12px;background:var(--fill)}
+.bch{display:flex;align-items:center;gap:8px;padding:2px 4px 10px;font-weight:600}
+.bch .n{margin-left:auto;color:var(--m1);font-weight:500}
+.ecard{display:block;width:100%;margin-bottom:8px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:inherit;font:inherit;text-align:left;cursor:pointer}
+.ecard:hover{border-color:var(--gold)}
+.ecard .m{color:var(--m1);font-size:16px;margin-top:2px}
+.ecard .f{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px}
+.ecard .f span{font-size:16px;color:var(--m1)}
+.bhint{margin-top:6px;color:var(--m1);font-size:16px}
+.item{display:block;width:100%;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:inherit;font:inherit;text-align:left;cursor:pointer}
+.item:hover{border-color:var(--gold)}
+.item .meta{margin-top:2px;color:var(--m1)}
+.item .nx{margin-top:8px;font-weight:500}
+.item .nx b{color:var(--goldt)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px}
+.chips button{flex:none;min-height:44px;padding:0 15px;border:1px solid var(--line2);border-radius:999px;background:var(--card);color:var(--ink);font:500 1rem Jost,sans-serif;cursor:pointer}
+.chips button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:#fffaf0}
+.search{position:relative}
+.search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--m1)}
+.search input{padding-left:46px}
+
+/* event page */
+.etabs{display:flex;gap:6px;margin-top:16px;overflow-x:auto;padding-bottom:4px;border-bottom:1px solid var(--line)}
+.etabs button{flex:none;min-height:48px;padding:0 14px;border:0;border-bottom:3px solid transparent;background:none;color:var(--m1);font:500 1rem Jost,sans-serif;cursor:pointer}
+.etabs button[aria-selected=true]{border-bottom-color:var(--ink);color:var(--ink);font-weight:600}
+.egrid{display:grid;gap:18px;margin-top:18px}
+@media(min-width:1000px){.egrid{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}}
+.contact{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.contact .btn{flex-direction:column;gap:3px;min-height:66px;padding:6px;font-size:16px}
+.contact .btn.off{border-color:var(--line);color:var(--m1);cursor:default;background:var(--card)}
+.contact .wa svg{color:var(--ok)}
+.check{margin:0;padding:0;list-style:none}
+.check>li{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start;padding:10px 0;border-bottom:1px solid var(--line)}
+.check>li.ph{display:block;padding:14px 0 4px;border:0;color:var(--m1);font:600 16px Jost,sans-serif}
+.check>li:last-child{border-bottom:0}
+.dotn{display:grid;place-items:center;width:30px;height:30px;border:2px solid var(--line2);border-radius:50%;color:var(--m1);font:600 16px Jost,sans-serif}
+.check .st{font-weight:600}
+.check .sub{color:var(--m1)}
+.check>li.done .dotn{border-color:var(--ok);background:var(--ok);color:#fff}
+.check>li.done .st{font-weight:500}
+.check>li.next{margin:6px -10px;padding:14px 10px;border:1.5px solid var(--gold);border-radius:12px;background:var(--hi)}
+.check>li.next .dotn{border-color:var(--goldt);background:var(--goldt);color:#fff}
+.check .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.check .acts .btn{flex:1 1 200px}
+.nexttag{margin-left:6px;color:var(--goldt);font-weight:600}
+dl.kv{display:grid;grid-template-columns:minmax(110px,36%) 1fr;gap:9px 14px;margin:0}
+dl.kv dt{color:var(--m1)}
+dl.kv dd{margin:0;overflow-wrap:anywhere}
+.msgbox{padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:#fff;white-space:pre-wrap}
+.srow{padding:14px 0;border-bottom:1px solid var(--line)}
+.srow:last-child{border-bottom:0}
+.free{font-size:1.2rem;font-weight:600}
+.free.short{color:var(--danger)}
+.irow{display:grid;grid-template-columns:1fr 84px 48px;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.irow:last-of-type{border-bottom:0}
+.irow input{text-align:center}
+.irow .w{grid-column:1/-1;margin-top:-4px;font-size:16px}
+.xbtn{display:grid;place-items:center;width:46px;height:46px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);cursor:pointer}
+.tick{display:flex;align-items:center;gap:10px;min-height:48px;font-weight:500;cursor:pointer}
+.tick input{width:24px;height:24px;min-height:0;margin:0;accent-color:var(--ok)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.stat{padding:16px}
+.stat b{display:block;font-size:1.7rem;font-weight:600;line-height:1.2}
+.stat.red b{color:var(--danger)}
+.bars>div{display:grid;grid-template-columns:minmax(120px,34%) 1fr;gap:12px;align-items:center;padding:7px 0}
+
+/* forms */
+.field+.field{margin-top:16px}
+label.f,.f{display:block;margin-bottom:6px;font-weight:600}
+.hint{margin-top:4px;color:var(--m1);font-size:16px}
+input,select,textarea{width:100%;min-height:50px;padding:9px 13px;border:1.5px solid #a8987a;border-radius:10px;background:#fff;color:var(--ink);font:400 1rem Jost,sans-serif}
+textarea{min-height:130px;line-height:1.5;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--ink);outline:3px solid rgba(122,92,20,.3);outline-offset:1px}
+.choice{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.choice label{display:flex;align-items:center;gap:11px;min-height:52px;padding:0 13px;border:1.5px solid #a8987a;border-radius:10px;background:#fff;font-weight:500;cursor:pointer}
+.choice input{width:22px;height:22px;min-height:0;margin:0;accent-color:var(--ink);flex:none}
+.choice label:has(input:checked){border-color:var(--ink);background:var(--fill);font-weight:600}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.cal .dh{padding:4px 0;text-align:center;color:var(--m1);font-size:16px;font-weight:600}
+.cal button{position:relative;height:52px;min-width:0;padding:0;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink);font:500 1rem Jost,sans-serif;cursor:pointer}
+.cal button.has::after{content:"";position:absolute;left:50%;bottom:6px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:var(--goldt)}
+.cal button.today{border:2px solid var(--ink)}
+.cal button[aria-pressed=true]{background:var(--ink);color:#fffaf0}
+.cal button[aria-pressed=true]::after{background:#e0c88a}
+.cal span.blank{height:52px}
+
+/* overlay */
+#layer{position:fixed;inset:0;z-index:50;display:none}
+#layer.on{display:block}
+.backdrop{position:absolute;inset:0;background:rgba(2,31,21,.45)}
+.sheet{position:absolute;left:0;right:0;bottom:0;max-height:94vh;overflow:auto;padding:18px 18px calc(24px + env(safe-area-inset-bottom));border-radius:20px 20px 0 0;background:var(--bg);box-shadow:0 -12px 40px rgba(0,0,0,.22)}
+@media(min-width:700px){.sheet{left:50%;right:auto;top:50%;bottom:auto;width:min(640px,92vw);max-height:90vh;border-radius:16px;transform:translate(-50%,-50%)}}
+.shead{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:14px}
+.acts2{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.acts2 .btn{flex:1 1 200px}
+.menu{display:grid;gap:8px}
+.menu .btn{justify-content:flex-start}
+#toast{position:fixed;left:0;right:0;bottom:84px;margin:0 auto;width:fit-content;max-width:min(580px,calc(100vw - 24px));z-index:70;display:none;align-items:center;gap:14px;padding:12px 16px;border-radius:12px;background:var(--ink);color:#fffaf0;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+#toast.on{display:flex}
+#toast button{flex:none;min-height:44px;padding:0 15px;border:0;border-radius:9px;background:#fffaf0;color:var(--ink);font:600 1rem Jost,sans-serif;cursor:pointer}
+#client{position:fixed;inset:0;z-index:60;display:none;overflow:auto;background:var(--side)}
+#client.on{display:block}
+.cbar{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;background:var(--ink);color:#fffaf0}
+.cbar button{flex:none;min-height:46px;padding:0 15px;border:0;border-radius:9px;background:#fffaf0;color:var(--ink);font:600 1rem Jost,sans-serif;cursor:pointer}
+.cpage{max-width:640px;margin:22px auto;padding:0 14px 40px}
+.cpage .card{padding:24px 20px}
+.qline{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}
+.qtotal{display:flex;justify-content:space-between;align-items:baseline;padding-top:14px;font:600 1.5rem "Cormorant Garamond",Georgia,serif}
+@media print{.side,.bnav,.top,.noprint,#toast{display:none!important}.col{margin:0}main{padding:0;max-width:none}body{background:#fff}.card{border-color:#bbb}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+<symbol id="i-inbox" viewBox="0 0 24 24"><path d="M3 13l3-8h12l3 8v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M3 13h5l1 3h6l1-3h5"/></symbol>
+<symbol id="i-board" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M15 4v10"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M21.5 20a6.5 6.5 0 0 0-4-6"/></symbol>
+<symbol id="i-crew" viewBox="0 0 24 24"><circle cx="12" cy="7" r="3.5"/><path d="M5 21v-3a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v3"/></symbol>
+<symbol id="i-box" viewBox="0 0 24 24"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/></symbol>
+<symbol id="i-pound" viewBox="0 0 24 24"><path d="M17 6.5A4 4 0 0 0 9.5 8v12M6 13h8M6 20h12"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+<symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 20l1.4-4A8 8 0 1 1 8.2 19z"/><path d="M9 10h6M9 13h4"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+<symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14"/><path d="M12 17.5h.01"/></symbol>
+<symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 0 1 12 0v6l1.5 2h-15z"/><path d="M10 21h4"/></symbol>
+<symbol id="i-print" viewBox="0 0 24 24"><path d="M7 9V3h10v6M7 17H4v-7h16v7h-3"/><rect x="7" y="14" width="10" height="7"/></symbol>
+<symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></symbol>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+<div class="app">
+  <aside class="side" id="side" aria-label="Main menu"></aside>
+  <div class="col">
+    <header class="top" id="top"></header>
+    <main id="main" tabindex="-1"></main>
+  </div>
+</div>
+<nav class="bnav" id="bnav" aria-label="Main menu"></nav>
+<div id="layer" role="dialog" aria-modal="true" aria-labelledby="sh-t"></div>
+<div id="client" role="dialog" aria-modal="true" aria-label="The customer's page"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+'use strict';
+/* =================== basics =================== */
+const KEY='saino-crm-v4-calm', T0='2026-11-24';
+const $=s=>document.querySelector(s);
+const esc=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ico=(n,c)=>'<svg class="i '+(c||'')+'" aria-hidden="true"><use href="#i-'+n+'"/></svg>';
+const WD=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],WDL=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const MO=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],MOL=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const D=s=>{const p=String(s).split('-').map(Number);return new Date(p[0],p[1]-1,p[2],12)};
+const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const addDays=(s,n)=>{const d=D(s);d.setDate(d.getDate()+n);return ymd(d)};
+const days=(a,b)=>Math.round((D(b)-D(a))/864e5);
+const fmt=s=>{if(!s)return '';const d=D(s);return WD[d.getDay()]+' '+d.getDate()+' '+MO[d.getMonth()]+(d.getFullYear()!==D(S.today).getFullYear()?' '+d.getFullYear():'')};
+const fmtLong=s=>{const d=D(s);return WDL[d.getDay()]+' '+d.getDate()+' '+MOL[d.getMonth()]+' '+d.getFullYear()};
+const rel=s=>{const n=days(S.today,s);return n===0?'today':n===1?'tomorrow':n===-1?'yesterday':n>0?'in '+n+' days':(-n)+' days ago'};
+const money=n=>'£'+(+n||0).toLocaleString('en-GB',{minimumFractionDigits:(+n%1?2:0),maximumFractionDigits:2});
+const greetN=c=>c.name.replace(/ [A-Z]\.$/,'');
+const srcW=s=>({'Website form':'the website form','Phone call':'a phone call','Referral':'a referral'}[s]||s);
+const hash=s=>[...String(s)].reduce((a,c)=>a+c.charCodeAt(0),0);
+const initials=n=>String(n).replace(/\(.*?\)/g,'').replace(/[^A-Za-z ]/g,'').split(' ').filter(Boolean).slice(0,2).map(x=>x[0]).join('').toUpperCase();
+const av=n=>'<span class="av c'+(hash(n)%5)+'" title="'+esc(n)+'">'+esc(initials(n))+'</span>';
+const avs=(names,max)=>{max=max||3;if(!names.length)return '<span class="muted small">No crew yet</span>';return '<span class="avs">'+names.slice(0,max).map(av).join('')+(names.length>max?'<span class="more">+'+(names.length-max)+'</span>':'')+'</span>'};
+
+/* =================== sample data (all invented) =================== */
+const ITEMS0=[['i1','Gold chaise sofa',6],['i2','Gold throne chair',14],['i3','Chiavari chair, white',220],['i4','Flower wall panel',40],['i5','Round arch frame',6],['i6','Starlight backdrop',6,1],['i7','Draping set, white',14],['i8','Red carpet runner',8],['i9','White aisle runner',8],['i10','Gold pillar, pair',10],['i11','Balloon arch frame',6],['i12','Neon sign',5],['i13','Centrepiece vase',60],['i14','LED candle set',30]];
+function seed(){
+  const team=[['t1','Sajjan','Owner and coordinator','coord'],['t2','Deepan','Owner and coordinator','coord'],['t3','Rajan S.','Coordinator','coord'],['t4','Bimala T.','Crew','crew'],['t5','Suresh K.','Crew','crew'],['t6','Anil M.','Crew','crew'],['t7','Pooja R.','Crew','crew'],['t8','Kabir D.','Crew','crew']].map(([id,name,role,kind])=>({id,name,role,kind}));
+  const c=[['c1','Aarati and Binod G.','07700 900101','aarati.sample@example.com'],['c2','Sunita R.','07700 900102','sunita.sample@example.com'],['c3','Priya and Daniel M.','07700 900103','priya.sample@example.com'],['c4','Kiran T.','07700 900104','kiran.sample@example.com'],['c5','Haddad family','07700 900105','haddad.sample@example.com'],['c6','Sample Logistics Ltd','07700 900106','events.sample@example.com'],['c7','Rita S.','07700 900107','rita.sample@example.com'],['c8','Joseph and Mary K.','07700 900108','joseph.sample@example.com'],['c9','Tenzin L.','07700 900109','tenzin.sample@example.com'],['c10','Dipesh and Anita','07700 900110','dipesh.sample@example.com'],['c11','Sample Consulting Ltd','07700 900111','office.sample@example.com'],['c12','Hannah and Josh','07700 900112','hannah.sample@example.com'],['c13','Maya and Arjun','07700 900113','maya.sample@example.com']].map(([id,name,phone,email])=>({id,name,phone,email}));
+  const B=o=>Object.assign({flex:false,venue:'',replied:null,meet:null,design:{style:'',sent:null},items:{},itemsReady:false,quote:null,coord:'',crew:[],pays:[],finalDue:null,review:null,lost:false,form:null,notes:'',pack:{},issue:'',snooze:{},setup:'',log:[]},o);
+  const Q=(versions,sent,agreed)=>({versions:versions.map(v=>({price:v[0],date:v[1],note:v[2]||''})),sent,valid:14,agreed:agreed||null});
+  const M=(date,time,how,held)=>({date,time,how,held});
+  const P=(amt,method,date,kind)=>({amt,method,date,kind});
+  const L=(d,t)=>({d,t});
+  const tenz={i2:2,i3:160,i5:1,i9:1,i13:16},maya={i1:1,i3:170,i4:16,i8:1,i13:17};
+  const packOut=(items,missing)=>{const p={};Object.keys(items).forEach(k=>p[k]={out:true,back:k!==missing});return p};
+  const b=[
+    B({id:'b1',cid:'c1',type:'Nepali wedding',date:'2027-02-13',venue:'Hall, Farnborough',guests:220,src:'Website form',rec:'2026-09-28',replied:'2026-09-28',meet:M('2026-10-02','11:00','At the venue',true),design:{style:'Red, gold and ivory. Mandap with flower wall and draping.',sent:'2026-10-04'},items:{i2:2,i3:200,i4:20,i7:10},quote:Q([[4600,'2026-10-05'],[4200,'2026-10-08','Asked for a lower price']],'2026-10-05','2026-10-08'),pays:[P(1000,'Bank transfer','2026-10-09','Deposit')],coord:'t1'}),
+    B({id:'b2',cid:'c2',type:'Nepali wedding',date:'2026-12-19',venue:'Hall, Aldershot',guests:180,src:'WhatsApp',rec:'2026-11-10',replied:'2026-11-10',meet:M('2026-11-14','15:00','Video call',true),design:{style:'Ivory, gold and marigold orange. Starlight backdrop behind the stage.',sent:'2026-11-16'},items:{i1:1,i3:180,i6:1,i13:18},quote:Q([[3200,'2026-11-20']],'2026-11-20'),log:[L('2026-11-20','Quote sent'),L('2026-11-16','Design sent')]}),
+    B({id:'b3',cid:'c3',type:'Wedding',date:'2027-03-06',venue:'Manor house, Hook',guests:120,src:'Referral',rec:'2026-11-18',replied:'2026-11-18',meet:M('2026-11-27','11:00','At the venue',false)}),
+    B({id:'b4',cid:'c4',type:'Birthday',date:'2026-12-05',venue:'Community hall, Camberley',guests:90,src:'Facebook',rec:'2026-10-20',replied:'2026-10-20',meet:M('2026-10-25','18:00','Phone call',true),design:{style:'Gold and black with a balloon arch.',sent:'2026-10-26'},items:{i11:1,i12:1,i14:10},itemsReady:true,quote:Q([[650,'2026-10-27']],'2026-10-27','2026-10-29'),pays:[P(200,'Cash','2026-10-30','Deposit')],coord:'t3',crew:['t4','t5'],log:[L('2026-11-20','Crew chosen: Bimala T., Suresh K.'),L('2026-11-18','Item list marked ready')]}),
+    B({id:'b5',cid:'c5',type:'Themed event',date:'2026-12-12',venue:'Community hall, Farnham',guests:150,src:'WhatsApp',rec:'2026-10-15',replied:'2026-10-15',meet:M('2026-10-19','19:00','Video call',true),design:{style:'Starry night theme.',sent:'2026-10-20'},items:{i6:2,i7:6,i12:2},quote:Q([[900,'2026-10-21']],'2026-10-21','2026-10-23'),pays:[P(300,'Online payment','2026-10-24','Deposit')],coord:'t2'}),
+    B({id:'b6',cid:'c6',type:'Corporate event',date:'2026-12-11',venue:'Hotel suite, Fleet',guests:140,src:'Website form',rec:'2026-11-05',replied:'2026-11-05',meet:M('2026-11-12','10:00','Video call',true),design:{style:'Clean white and gold, branded LED candles.',sent:'2026-11-13'},items:{i4:10,i10:4,i14:14},quote:Q([[3000,'2026-11-14'],[2800,'2026-11-18','Asked for a lower price']],'2026-11-14'),log:[L('2026-11-18','Price changed after the customer asked for less'),L('2026-11-14','Quote sent')]}),
+    B({id:'b7',cid:'c7',type:'Birthday',date:'2026-12-20',guests:80,src:'WhatsApp',rec:'2026-11-24',notes:'Asked about balloon arches and a neon sign.',log:[L('2026-11-24','Enquiry added from WhatsApp')]}),
+    B({id:'b8',cid:'c8',type:'Wedding',date:'2027-04-17',flex:true,guests:200,src:'Website form',rec:'2026-11-23',form:{contactBy:'Email',partner:'Mary',booked:'Not yet',guestsBand:'100 to 200',services:['Full-service decoration','Floral arrangements'],budget:'£5,000 to £10,000',style:'Soft pinks and greenery',vision:'We have not chosen a venue yet. Could you suggest halls that work well with your decor?',meetHow:'Phone call',meetDay:'2026-11-26',meetTime:'Evening',heard:'Google'},log:[L('2026-11-23','Came in from the website form. Instant reply sent; Sajjan and Deepan told.')]}),
+    B({id:'b9',cid:'c9',type:'Nepali wedding',date:'2026-11-28',venue:'Hall, Aldershot',guests:160,src:'Referral',rec:'2026-10-01',replied:'2026-10-01',meet:M('2026-10-06','16:00','At the venue',true),design:{style:'Gold throne chairs, white aisle runner, arch frame.',sent:'2026-10-07'},items:tenz,itemsReady:true,quote:Q([[3100,'2026-10-08']],'2026-10-08','2026-10-10'),pays:[P(1500,'Bank transfer','2026-10-12','Deposit')],coord:'t1',crew:['t4','t5','t6','t7'],setup:'Fri 27 Nov from 18:00 (venue to confirm)',log:[L('2026-11-21','Crew chosen: 4 people')]}),
+    B({id:'b10',cid:'c12',type:'Wedding',date:'2027-05-22',venue:'Barn venue, Alton',guests:110,src:'Instagram',rec:'2026-11-12',replied:'2026-11-12',meet:M('2026-11-21','14:00','At our office',true),design:{style:'White draping, flower wall and a gold chaise sofa by the entrance.',sent:'2026-11-22'},items:{i1:1,i4:12,i7:8},notes:'Loved the flower wall and gold chaise sofa. Wants white draping.',log:[L('2026-11-22','Design sent'),L('2026-11-21','Meeting held')]}),
+    B({id:'b11',cid:'c13',type:'Wedding',date:'2026-11-14',venue:'Hall, Aldershot',guests:170,src:'Website form',rec:'2026-08-10',replied:'2026-08-10',meet:M('2026-08-15','12:00','At the venue',true),design:{style:'Red carpet entrance, flower wall, gold chaise sofa.',sent:'2026-08-16'},items:maya,itemsReady:true,quote:Q([[3700,'2026-08-18'],[3500,'2026-08-20','Asked for a lower price']],'2026-08-18','2026-08-20'),pays:[P(2000,'Bank transfer','2026-08-22','Deposit')],coord:'t2',crew:['t5','t6','t7'],pack:packOut(maya,'i13'),issue:'1 centrepiece vase did not come back.',review:{sent:'2026-11-17',received:null},log:[L('2026-11-17','Google review request sent automatically')]}),
+    B({id:'b12',cid:'c10',type:'Wedding',date:'2026-10-31',venue:'Barn venue, Alton',guests:130,src:'Facebook',rec:'2026-08-02',replied:'2026-08-02',meet:M('2026-08-08','12:00','At the venue',true),design:{style:'White and green.',sent:'2026-08-09'},items:{i4:12,i7:8,i9:1},itemsReady:true,quote:Q([[2600,'2026-08-10']],'2026-08-10','2026-08-12'),pays:[P(1000,'Bank transfer','2026-08-13','Deposit'),P(1600,'Bank transfer','2026-11-02','Final payment')],coord:'t3',crew:['t4','t5'],review:{sent:'2026-11-03',received:null}}),
+    B({id:'b13',cid:'c2',type:'Birthday',date:'2026-06-12',venue:'Hall, Aldershot',guests:60,src:'WhatsApp',rec:'2026-05-20',replied:'2026-05-20',meet:M('2026-05-25','17:00','Phone call',true),design:{style:'Balloons and LED candles.',sent:'2026-05-26'},items:{i11:1,i14:6},itemsReady:true,quote:Q([[450,'2026-05-27']],'2026-05-27','2026-05-28'),pays:[P(150,'Cash','2026-05-29','Deposit'),P(300,'Cash','2026-06-13','Final payment')],coord:'t1',crew:['t4'],review:{sent:'2026-06-15',received:'2026-06-18'}}),
+    B({id:'b14',cid:'c11',type:'Corporate event',date:'2027-01-23',venue:'Hotel suite, Fleet',guests:90,src:'Website form',rec:'2026-11-20',replied:'2026-11-21',meet:M('2026-11-23','14:00','Video call',true),log:[L('2026-11-23','Meeting held')]})
+  ];
+  return {v:2,today:T0,role:'owner',c,b,team,items:ITEMS0.map(([id,n,own,rep])=>({id,n,own,rep:rep||0})),nextId:30};
+}
+let S;
+try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
+if(!S||S.v!==2)S=seed();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+/* =================== derived state =================== */
+const cust=id=>S.c.find(c=>c.id===id)||{name:'Unknown',phone:'',email:''};
+const bk=id=>S.b.find(b=>b.id===id);
+const item=id=>S.items.find(i=>i.id===id)||{n:'Item',own:0,rep:0};
+const member=id=>S.team.find(t=>t.id===id);
+const isOwner=()=>S.role==='owner';
+const paidOf=b=>b.pays.reduce((a,p)=>a+(+p.amt||0),0);
+const priceOf=b=>b.quote&&b.quote.versions.length?b.quote.versions[b.quote.versions.length-1].price:0;
+const agreed=b=>!!(b.quote&&b.quote.agreed);
+const confirmed=b=>agreed(b)&&paidOf(b)>0;
+const leftOf=b=>confirmed(b)?Math.max(0,priceOf(b)-paidOf(b)):0;
+const isPast=b=>days(b.date,S.today)>0;
+const lastTouch=b=>b.quote?b.quote.versions[b.quote.versions.length-1].date:null;
+const log=(b,t)=>b.log.unshift({d:S.today,t});
+function stage(b){
+  if(b.lost)return 'lost';
+  if(confirmed(b)){if(isPast(b))return paidOf(b)>=priceOf(b)?'paid':'done';return (b.crew.length||b.itemsReady)?'preparing':'confirmed'}
+  if(b.quote&&b.quote.sent)return 'quote';
+  if(b.design&&b.design.sent)return 'design';
+  if(b.meet)return 'meeting';
+  return 'enquiry';
+}
+const STAGES=[['enquiry','Enquiry','danger'],['meeting','Meeting','warn'],['design','Design sent','warn'],['quote','Quote and price','warn'],['confirmed','Confirmed','ok'],['preparing','Preparing','ok'],['done','Done, payment due','gold']];
+const SMETA={enquiry:['Enquiry','danger'],meeting:['Meeting','warn'],design:['Design sent','warn'],quote:['Quote and price','warn'],confirmed:['Confirmed','ok'],preparing:['Preparing','ok'],done:['Done, payment due','gold'],paid:['Paid','mut'],lost:['Not going ahead','mut']};
+const pill=b=>{const s=SMETA[stage(b)];return '<span class="pill"><i class="'+s[1]+'"></i>'+s[0]+'</span>'};
+const TYPEC={'Wedding':'ok','Nepali wedding':'gold','Birthday':'warn','Anniversary':'warn','Baby shower':'ok','Christmas party':'danger','Corporate event':'ink','Themed event':'gold','Something else':'ink'};
+const tile=(t,ic)=>'<span class="tile '+(TYPEC[t]||'ink')+'">'+ico(ic||'cal','s')+'</span>';
+const crewNames=b=>b.crew.map(id=>(member(id)||{name:'?'}).name);
+const coordName=b=>b.coord?(member(b.coord)||{name:''}).name:'';
+function busyOn(date,tid,exceptId){return S.b.filter(b=>!b.lost&&b.id!==exceptId&&b.date===date&&confirmed(b)&&(b.coord===tid||b.crew.includes(tid)))}
+function usedOn(date,id,exceptId){let n=0;S.b.forEach(b=>{if(!b.lost&&b.id!==exceptId&&confirmed(b)&&b.date===date&&b.items[id])n+=+b.items[id]});return n}
+
+/* the checklist: 10 steps in 3 groups */
+function steps(b){
+  const own=isOwner(),ag=agreed(b),conf=confirmed(b),pr=priceOf(b),paid=paidOf(b),m=b.meet,q=b.quote,past=isPast(b);
+  const nItems=Object.keys(b.items).length,prepared=!!(b.itemsReady&&b.coord&&b.crew.length);
+  return [
+    {k:'reply',ph:0,t:'Reply to the customer',done:!!b.replied,sub:b.replied?'Replied '+fmt(b.replied):'Came in '+rel(b.rec)+' through '+srcW(b.src)},
+    {k:'meet',ph:0,t:'Meeting',done:!!(m&&m.held),sub:m?(m.held?'Held on '+fmt(m.date):'Booked for '+fmt(m.date)+' at '+m.time+' · '+m.how):'Not booked yet'},
+    {k:'design',ph:0,t:'Send the design',done:!!(b.design&&b.design.sent),sub:b.design&&b.design.sent?'Sent '+fmt(b.design.sent):'The decoration, style and items'},
+    {k:'quote',ph:0,t:'Send the quote',done:!!(q&&q.sent),sub:q&&q.sent?'Sent '+fmt(q.sent)+(own?' · '+money(q.versions[0].price):''):''},
+    {k:'price',ph:0,t:'Agree the price',done:ag,sub:ag?'Agreed '+fmt(q.agreed)+(own?' at '+money(pr):''):(q&&q.versions.length>1?'The price has changed '+(q.versions.length-1)+' time'+(q.versions.length>2?'s':''):(q&&q.sent?'Waiting for the customer':''))},
+    {k:'dep',ph:0,t:'Deposit received',done:conf,sub:conf&&own?money(b.pays[0].amt)+' on '+fmt(b.pays[0].date)+'. The event is confirmed.':(conf?'The event is confirmed.':'This confirms the event')},
+    {k:'prep',ph:1,t:'Prepare the event',done:prepared,sub:'Coordinator: '+(coordName(b)||'not chosen')+' · Crew: '+b.crew.length+' · Items: '+nItems+(b.itemsReady?' (list ready)':'')},
+    {k:'event',ph:2,t:'Event day',done:conf&&past,sub:fmt(b.date)+(past?'':' ('+rel(b.date)+')')},
+    {k:'final',ph:2,t:'Final payment',done:conf&&pr>0&&paid>=pr,sub:conf&&own&&paid<pr?money(pr-paid)+' left · '+(b.finalDue?'due '+fmt(b.finalDue):'due after the event'):''},
+    {k:'rev',ph:2,t:'Google review',done:!!(b.review&&b.review.received),sub:b.review?(b.review.received?'Review received':'Asked on '+fmt(b.review.sent)):'A request goes out 3 days after the event'}
+  ];
+}
+const PH=['Winning the booking','Getting ready','The event and after'];
+const MONEYSTEP=['price','dep','final','quote'];
+const nextStep=b=>b.lost?null:steps(b).find(s=>!s.done&&(isOwner()||!MONEYSTEP.includes(s.k)))||null;
+const progress=b=>{const s=steps(b);return Math.round(s.filter(x=>x.done).length/s.length*100)};
+function nextWords(b){
+  if(b.lost)return 'Not going ahead';
+  const n=nextStep(b);if(!n)return 'All done';
+  const map={reply:'Reply to them',meet:b.meet?'Meeting '+fmt(b.meet.date):'Book a meeting',design:'Send the design',quote:'Send the quote',price:'Agree the price',dep:'Deposit to come',prep:'Prepare the event',event:'Event '+fmt(b.date),final:'Final payment to come',rev:b.review?'Waiting for a Google review':'Review request after the event'};
+  return map[n.k];
+}
+
+/* =================== today's jobs =================== */
+function tasksOf(b){
+  if(b.lost)return [];
+  const out=[],nm=cust(b.cid).name,own=isOwner(),conf=confirmed(b);
+  const T=o=>out.push(Object.assign({bid:b.id},o));
+  if(!b.replied)T({k:'reply',urg:days(b.rec,S.today)>=1?2:1,t:'Reply to '+nm,why:b.type+' on '+fmt(b.date)+(b.flex?' (date flexible)':'')+' · came in '+rel(b.rec)+' through '+srcW(b.src)+(b.form&&b.form.contactBy?'. They asked for a reply by '+b.form.contactBy.toLowerCase()+'.':''),btn:'Write a reply',a:'compose',kind:'reply'});
+  else if(!b.meet)T({k:'meet',urg:1,t:'Book a meeting with '+nm,why:b.type+' on '+fmt(b.date),btn:'Book a meeting',a:'meet'});
+  else if(!b.meet.held){const d=days(S.today,b.meet.date);
+    if(d<0)T({k:'held',urg:2,t:'Did the meeting with '+nm+' happen?',why:'It was booked for '+fmt(b.meet.date)+' at '+b.meet.time+'.',btn:'Yes, it happened',a:'held'});
+    else if(d<=1)T({k:'held',urg:1,t:'Meeting with '+nm+' '+rel(b.meet.date)+' at '+b.meet.time,why:b.meet.how+'. Press the button after the meeting.',btn:'The meeting is done',a:'held'})}
+  else if(!b.design.sent)T({k:'design',urg:1,t:'Send the design to '+nm,why:'The meeting is done. Add the style and items, then send it.',btn:'Send the design',a:'compose',kind:'design'});
+  else if(!b.quote||!b.quote.sent){if(own)T({k:'quote',urg:1,t:'Send the quote to '+nm,why:'The design was sent '+rel(b.design.sent)+'.',btn:'Prepare the quote',a:'quote'})}
+  else if(!agreed(b)){const w=days(lastTouch(b),S.today);if(w>=3)T({k:'chk',urg:w>=7?2:1,t:'Check in with '+nm+' about the quote',why:(b.quote.versions.length>1?'The price was changed ':'Sent ')+w+' days ago. No answer yet.',btn:'Send a reminder',a:'compose',kind:'qrem'})}
+  else if(!conf){if(own)T({k:'dep',urg:1,t:'Ask '+nm+' for the deposit',why:'The price is agreed. The deposit confirms the event.',btn:'Ask for the deposit',a:'compose',kind:'dep'})}
+  if(conf){
+    const e=days(S.today,b.date),prepared=b.itemsReady&&b.coord&&b.crew.length;
+    if(e>=0&&e<=30&&!prepared)T({k:'prep',urg:e<=7?2:1,t:'Prepare '+nm+"'s event",why:b.type+' '+rel(b.date)+'. '+(!b.crew.length?'No crew chosen yet.':!b.itemsReady?'The item list is not marked ready.':'No coordinator chosen.'),btn:!b.crew.length?'Choose the crew':'Open the item list',a:!b.crew.length?'crew':'tab',tab:'items'});
+    if(e>=0&&e<=5&&prepared)T({k:'ready',urg:1,t:'Get ready for '+nm+"'s event",why:b.type+' '+rel(b.date)+' · '+(b.venue||'venue not set'),btn:'Open the event-day sheet',a:'day'});
+    if(own&&e<0&&leftOf(b)>0){const since=-e,late=since>=7||(b.finalDue&&days(S.today,b.finalDue)<0);T({k:'fin',urg:late?2:1,t:'Collect the final payment from '+nm,why:money(leftOf(b))+' (sample) · the event was '+rel(b.date)+(b.finalDue?' · due '+fmt(b.finalDue):''),btn:'Ask for the payment',a:'compose',kind:'fin'})}
+    if(own&&e>=0&&b.finalDue&&leftOf(b)>0&&days(S.today,b.finalDue)<=3)T({k:'fin',urg:1,t:'Final payment from '+nm+' is due '+rel(b.finalDue),why:money(leftOf(b))+' (sample)',btn:'Ask for the payment',a:'compose',kind:'fin'});
+    if(e<0&&b.review&&b.review.sent&&!b.review.received&&days(b.review.sent,S.today)>=14)T({k:'rev',urg:0,t:'No Google review from '+nm+' yet',why:'Asked '+days(b.review.sent,S.today)+' days ago. A gentle reminder can help.',btn:'Send a reminder',a:'compose',kind:'revrem'});
+  }
+  if(b.issue)T({k:'issue',urg:1,t:'Something is missing after '+nm+"'s event",why:b.issue,btn:'Open the packing list',a:'day'});
+  return out.filter(t=>!(b.snooze[t.k]&&S.today<b.snooze[t.k]));
+}
+const allTasks=()=>S.b.flatMap(tasksOf).sort((a,b)=>b.urg-a.urg);
+function waiting(){
+  const w=[];
+  S.b.forEach(b=>{if(b.lost)return;const n=cust(b.cid).name,st=stage(b);
+    if(st==='design')w.push({bid:b.id,t:'Waiting for '+n+' to answer the design',s:'Sent '+rel(b.design.sent)});
+    else if(st==='quote'&&!agreed(b))w.push({bid:b.id,t:'Waiting for '+n+' to agree the price',s:'Quote '+(b.quote.versions.length>1?'changed ':'sent ')+rel(lastTouch(b))});
+    else if(st==='quote'&&agreed(b))w.push({bid:b.id,t:'Waiting for the deposit from '+n,s:'Price agreed '+rel(b.quote.agreed)});
+    else if(st==='meeting'&&b.meet&&!b.meet.held)w.push({bid:b.id,t:'Meeting with '+n,s:fmt(b.meet.date)+' at '+b.meet.time});
+  });return w;
+}
+function deadlines(){
+  const d=[];
+  S.b.forEach(b=>{if(b.lost)return;const n=cust(b.cid).name;
+    if(b.meet&&!b.meet.held){const x=days(S.today,b.meet.date);if(x>=0&&x<=7)d.push({d:b.meet.date,t:'Meeting with '+n,s:b.meet.time+' · '+b.meet.how,bid:b.id,c:'warn'})}
+    if(confirmed(b)&&!isPast(b)){const x=days(S.today,b.date);if(x>=0&&x<=7)d.push({d:b.date,t:n+': '+b.type,s:(b.venue||'Venue not set')+' · '+b.guests+' guests',bid:b.id,c:'ok'})}
+    if(isOwner()&&b.finalDue&&leftOf(b)>0){const x=days(S.today,b.finalDue);if(x>=0&&x<=7)d.push({d:b.finalDue,t:'Final payment from '+n,s:money(leftOf(b))+' (sample)',bid:b.id,c:'gold'})}
+    if(b.quote&&b.quote.sent&&!agreed(b)){const e=addDays(b.quote.sent,b.quote.valid),x=days(S.today,e);if(x>=0&&x<=7)d.push({d:e,t:'Quote for '+n+' runs out',s:'Valid until '+fmt(e),bid:b.id,c:'danger'})}
+  });return d.sort((a,b)=>a.d<b.d?-1:1);
+}
+function activity(){
+  const a=[];S.b.forEach(b=>b.log.forEach(l=>a.push({d:l.d,t:l.t,n:cust(b.cid).name,bid:b.id})));
+  return a.sort((x,y)=>x.d<y.d?1:x.d>y.d?-1:0).slice(0,6);
+}
+function tick(){
+  S.b.forEach(b=>{if(b.lost||!confirmed(b))return;
+    if(days(b.date,S.today)>=3&&!b.review){b.review={sent:addDays(b.date,3),received:null};log(b,'Google review request sent automatically')}});
+}
+
+/* =================== message templates =================== */
+const KIND={reply:{title:'Reply',btn:'Send the reply'},design:{title:'Send the design',btn:'Send the design'},qrem:{title:'Reminder about the quote',btn:'Send the reminder'},dep:{title:'Ask for the deposit',btn:'Send the request'},fin:{title:'Ask for the final payment',btn:'Send the request'},rev:{title:'Ask for a Google review',btn:'Send the request'},revrem:{title:'Reminder about the review',btn:'Send the reminder'}};
+function template(b,kind){
+  const c=cust(b.cid),g=greetN(c),ev=b.type.toLowerCase()+' on '+fmt(b.date),sign='\n\nSaino Events';
+  if(kind==='reply')return 'Hello '+g+', thank you for getting in touch with Saino Events about your '+ev+'. We would love to help. When is a good time for a quick chat?'+sign;
+  if(kind==='design'){const its=Object.keys(b.items).map(k=>item(k).n+' × '+b.items[k]).join(', ');return 'Hello '+g+', thank you for meeting us. Here is the decoration design for your '+ev+'.\n\nStyle: '+(b.design.style||'[add the style notes]')+'\nIncluded: '+(its||'[add the items]')+'\n\nPlease have a look and tell us what you think. We are happy to change anything.'+sign}
+  if(kind==='qrem')return 'Hello '+g+', I hope you are well. I just wanted to check you received our '+(b.quote&&b.quote.versions.length>1?'latest ':'')+'quote for your '+ev+'. Please let us know if you have any questions or would like any changes.'+sign;
+  if(kind==='dep')return 'Hello '+g+', thank you for agreeing the price for your '+ev+'. To confirm your date we ask for a deposit: [deposit amount]. Payment details: [bank or online payment details from Sajjan and Deepan]. Please message us if you have any questions.'+sign;
+  if(kind==='fin')return 'Hello '+g+', thank you for choosing Saino Events for your '+b.type.toLowerCase()+'. The final payment of '+money(leftOf(b))+' is now due'+(b.finalDue?' by '+fmt(b.finalDue):'')+'. Payment details: [bank or online payment details from Sajjan and Deepan]. Please message us if you have any questions.'+sign;
+  if(kind==='rev')return 'Hello '+g+', thank you for choosing Saino Events for your '+b.type.toLowerCase()+'. If you were happy with us, we would be very grateful for a short Google review: [Google review link]'+sign;
+  return 'Hello '+g+', we hope you are well. If you have a moment, a short Google review would mean a lot to our small team: [Google review link]\n\nThank you, Saino Events';
+}
+function prefCh(b){if(b.form&&b.form.contactBy==='Email')return 'Email';return b.src==='Website form'?'Email':'WhatsApp'}
+
+/* =================== contact links =================== */
+const intlNo=p=>{let d=String(p||'').replace(/[^\d+]/g,'');if(d.replace(/\D/g,'').length<7)return '';if(d.charAt(0)==='+')return d.slice(1).replace(/\D/g,'');d=d.replace(/\D/g,'');if(d.slice(0,2)==='00')return d.slice(2);if(d.charAt(0)==='0')return '44'+d.slice(1);return d};
+function contactButtons(c){
+  const n=intlNo(c.phone),em=c.email&&c.email.indexOf('@')>0?c.email:'';
+  const off=(icon,t)=>'<span class="btn off" aria-disabled="true">'+ico(icon)+t+'</span>';
+  return '<div class="contact">'+
+   (n?'<a class="btn" href="tel:+'+n+'" aria-label="Call '+esc(c.name)+' on '+esc(c.phone)+'">'+ico('phone')+'Call</a>':off('phone','No phone'))+
+   (n?'<a class="btn wa" href="https://wa.me/'+n+'?text='+encodeURIComponent('Hello '+greetN(c)+', ')+'" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp '+esc(c.name)+' (opens WhatsApp)">'+ico('chat')+'WhatsApp</a>':off('chat','No phone'))+
+   (em?'<a class="btn" href="mailto:'+encodeURIComponent(em).replace(/%40/g,'@')+'" aria-label="Email '+esc(c.name)+'">'+ico('mail')+'Email</a>':off('mail','No email'))+'</div>';
+}
+
+/* =================== screens =================== */
+let route='today',rid='',helpOpen={},jobTab='all',showAll=false,evView='board',ef='all',eq='',calM='',calSel='',cq='',stockDate='',etab='over',lastEid='',tDate='';
+const HELP={
+  today:'This is your to-do list. Each job has one button to do it. When a job is done it disappears. The four numbers at the top take you to the right place.',
+  enquiries:'New enquiries and early meetings. Reply first, then book a meeting.',
+  events:'Every event, from enquiry to payment. Cards move across by themselves when you do the jobs. You never need to drag them.',
+  event:'The checklist shows how far this event has got. The highlighted step is what to do next. Steps tick themselves when something happens.',
+  customers:'Everyone who has been in touch. Tap a name to call, WhatsApp or email them.',
+  team:'Your coordinators and crew. See who is free on a date.',
+  stock:'Pick a date to see which decor is free that day. Items being repaired are not counted as free.',
+  money:'Who has paid and who still owes money. Only Sajjan and Deepan can see this screen.',
+  reports:'How the business is doing. Only Sajjan and Deepan can see this screen.',
+  day:'Use this on the day. Tick each item when it goes into the van, and again when it comes back.'
+};
+function head(key,title,sub,acts){
+  const open=!!helpOpen[key];
+  return '<div class="head"><div style="min-width:0"><h1 id="pg-t" tabindex="-1">'+title+'</h1>'+(sub?'<p class="lead">'+sub+'</p>':'')+'</div><div class="acts">'+(acts||'')+
+   '<button class="ibtn noprint" type="button" data-a="help" data-k="'+key+'" aria-expanded="'+open+'" aria-label="What is this screen for?">'+ico('help')+'</button></div></div>'+(open?'<p class="help">'+HELP[key]+'</p>':'');
+}
+const backBtn=(to,label)=>'<button class="link noprint" type="button" data-go="'+to+'" style="margin-bottom:6px">'+ico('back','s')+'&nbsp;'+label+'</button>';
+const kpi=(go,icon,label,num,sub,cls)=>'<button class="kpi" type="button" data-go="'+go+'"><span class="l">'+ico(icon,'s')+label+'</span><b>'+num+'</b><span class="s '+(cls||'')+'">'+sub+'</span></button>';
+
+/* ----- Today ----- */
+function vToday(){
+  const h=new Date().getHours(),hi=h<12?'Good morning':h<18?'Good afternoon':'Good evening',me=isOwner()?'Sajjan':'Rajan';
+  const ts=allTasks(),late=ts.filter(t=>t.urg>=2),wt=waiting();
+  const need=S.b.filter(b=>!b.lost&&!b.replied),qw=S.b.filter(b=>!b.lost&&stage(b)==='quote'&&!agreed(b));
+  const prepList=S.b.filter(b=>confirmed(b)&&!isPast(b)&&days(S.today,b.date)<=30&&!(b.itemsReady&&b.coord&&b.crew.length)).sort((a,b)=>a.date<b.date?-1:1);
+  const due=S.b.filter(b=>!b.lost&&confirmed(b)&&isPast(b)&&leftOf(b)>0),dueSum=due.reduce((a,b)=>a+leftOf(b),0);
+  const wk=S.b.filter(b=>confirmed(b)&&!isPast(b)&&days(S.today,b.date)<=7);
+  const oldest=qw.length?Math.max(...qw.map(b=>days(lastTouch(b),S.today))):0;
+  let o='<div class="head"><div style="min-width:0"><p class="eyebrow">'+fmtLong(S.today)+'</p><h1 id="pg-t" tabindex="-1">'+hi+', '+me+'</h1><p class="lead">'+(ts.length?'You have '+ts.length+' job'+(ts.length>1?'s':'')+' to do'+(late.length?', and '+late.length+' '+(late.length>1?'are':'is')+' late.':'.'):'Nothing needs you today. Well done.')+'</p></div>'+
+    '<div class="acts"><button class="btn sm" type="button" data-a="datechk">'+ico('cal','s')+'Check a date</button><button class="btn pri sm" type="button" data-a="new">'+ico('plus','s')+'New enquiry</button><button class="ibtn noprint" type="button" data-a="help" data-k="today" aria-expanded="'+!!helpOpen.today+'" aria-label="What is this screen for?">'+ico('help')+'</button></div></div>'+(helpOpen.today?'<p class="help">'+HELP.today+'</p>':'');
+  o+='<div class="kpis">'+
+    kpi('enquiries','inbox','Enquiries to reply to',need.length,need.length?(need.filter(b=>days(b.rec,S.today)>=1).length+' late'):'All replied',need.some(b=>days(b.rec,S.today)>=1)?'red':'ok')+
+    kpi('events','board','Quotes waiting for a yes',qw.length,qw.length?'Oldest '+oldest+' days':'None waiting',oldest>=5?'warn':'')+
+    kpi('events','crew','Events to prepare',prepList.length,prepList.length?'Next: '+fmt(prepList[0].date):'All prepared',prepList.length?'warn':'ok')+
+    (isOwner()?kpi('money','pound','Payments to collect',money(dueSum),due.length?due.length+' event'+(due.length>1?'s':'')+' done (sample)':'Nothing due','red'):kpi('events','cal','Events this week',wk.length,wk.length?'Next: '+fmt(wk[0].date):'None this week',''))+'</div>';
+  // left column
+  const lateTs=late,shown=jobTab==='late'?lateTs:jobTab==='wait'?[]:ts,cap=showAll?shown:shown.slice(0,6);
+  let L='<section class="card" aria-labelledby="jobs-t"><div class="cardh"><h2 id="jobs-t">My jobs</h2><div class="tabs" role="tablist" aria-label="Jobs">'+
+    [['all','All',ts.length],['late','Late',late.length],['wait','Waiting',wt.length]].map(t=>'<button type="button" role="tab" aria-selected="'+(jobTab===t[0])+'" data-a="jtab" data-k="'+t[0]+'">'+t[1]+' '+t[2]+'</button>').join('')+'</div></div>';
+  if(jobTab==='wait')L+=(wt.length?wt.map(x=>'<div class="jrow"><span class="ring" aria-hidden="true"></span><div><h3>'+esc(x.t)+'</h3><p class="why">'+esc(x.s)+'</p></div><div class="jact"><button class="link" type="button" data-go="event/'+x.bid+'">Open</button></div></div>').join(''):'<p class="empty">Nothing is waiting on customers.</p>');
+  else L+=(cap.length?cap.map(t=>'<div class="jrow"><span class="ring'+(t.urg>=2?' late':'')+'" aria-hidden="true"></span><div><h3>'+esc(t.t)+(t.urg>=2?' <span class="tag red">Late</span>':'')+'</h3><p class="why">'+esc(t.why)+'</p></div><div class="jact"><button class="btn pri sm" type="button" data-a="'+t.a+'" data-id="'+t.bid+'"'+(t.kind?' data-k="'+t.kind+'"':'')+(t.tab?' data-tab="'+t.tab+'"':'')+'>'+esc(t.btn)+'</button><button class="link" type="button" data-a="snooze" data-id="'+t.bid+'" data-k="'+t.k+'">Remind me in 2 days</button></div></div>').join(''):'<p class="empty">'+(jobTab==='late'?'Nothing is late.':'Nothing needs you today. Well done.')+'</p>');
+  if(shown.length>6)L+='<div style="padding:12px 16px"><button class="btn wide" type="button" data-a="showall">'+(showAll?'Show fewer':'Show '+(shown.length-6)+' more')+'</button></div>';
+  L+='</section>';
+  // event progress
+  const ev=S.b.filter(b=>!b.lost&&stage(b)!=='paid'&&(confirmed(b)||stage(b)==='quote')).sort((a,b)=>a.date<b.date?-1:1).slice(0,6);
+  L+='<section class="card" style="margin-top:20px" aria-labelledby="prog-t"><div class="cardh"><h2 id="prog-t">Event progress</h2><button class="link" type="button" data-go="events">All events</button></div><div class="phead" aria-hidden="true"><span>Event</span><span>Stage</span><span>Progress</span><span>Date</span><span>Crew</span></div>'+
+   ev.map(b=>'<button class="prow" type="button" data-go="event/'+b.id+'"><span class="nm">'+tile(b.type)+'<span style="min-width:0"><h3>'+esc(cust(b.cid).name)+'</h3><p>'+esc(b.type)+'</p></span></span><span>'+pill(b)+'</span><span class="prg"><span class="bar"><i style="width:'+progress(b)+'%"></i></span><span class="small">'+progress(b)+'%</span></span><span class="small">'+fmt(b.date)+'</span><span>'+avs(crewNames(b),3)+'</span></button>').join('')+'</section>';
+  // right column
+  const dl=deadlines(),grp=[['Today',x=>days(S.today,x.d)===0],['Tomorrow',x=>days(S.today,x.d)===1],['This week',x=>days(S.today,x.d)>1]];
+  let R='<section class="card" aria-labelledby="dl-t"><div class="cardh"><h2 id="dl-t">Upcoming deadlines</h2><button class="link" type="button" data-go="events" data-view="cal">Calendar</button></div>';
+  R+=(dl.length?grp.map(g=>{const xs=dl.filter(g[1]);return xs.length?'<p class="dg">'+g[0]+' <span class="muted">'+xs.length+'</span></p>'+xs.map(x=>'<button class="drow" type="button" data-go="event/'+x.bid+'"><span class="sdot '+x.c+'"></span><span class="d">'+esc(x.t)+'<small>'+fmt(x.d)+' · '+esc(x.s)+'</small></span></button>').join(''):''}).join('')+'<div style="height:8px"></div>':'<p class="empty">Nothing in the next 7 days.</p>')+'</section>';
+  const ac=activity();
+  R+='<section class="card" style="margin-top:20px" aria-labelledby="ac-t"><div class="cardh"><h2 id="ac-t">Recent activity</h2></div>'+(ac.length?ac.map(a=>'<div class="arow">'+av(a.n)+'<p><b>'+esc(a.n)+'</b>: '+esc(a.t)+'</p><small>'+(days(a.d,S.today)===0?'today':days(a.d,S.today)===1?'yesterday':days(a.d,S.today)+' days ago')+'</small></div>').join(''):'<p class="empty">Nothing yet.</p>')+'</section>';
+  return o+'<div class="dash"><div>'+L+'</div><div>'+R+'</div></div>';
+}
+
+/* ----- Enquiries (inbox) ----- */
+function enqCard(b,btn){
+  const f=b.form;
+  return '<div class="card pad"><div class="between"><div><h3>'+esc(cust(b.cid).name)+'</h3><p class="muted">'+esc(b.type)+' · '+fmt(b.date)+(b.flex?' (flexible)':'')+' · about '+esc(b.guests)+' guests</p></div><span class="tag mut">'+esc(b.src)+'</span></div>'+
+   '<p style="margin-top:6px" class="small muted">Came in '+rel(b.rec)+(f&&f.vision?'. “'+esc(f.vision.length>110?f.vision.slice(0,110)+'…':f.vision)+'”':'')+'</p>'+
+   '<div class="row" style="margin-top:12px">'+btn+'<button class="link" type="button" data-go="event/'+b.id+'">Open</button></div></div>';
+}
+function vEnquiries(){
+  const E=S.b.filter(b=>!b.lost&&(stage(b)==='enquiry'||stage(b)==='meeting')),need=E.filter(b=>!b.replied),book=E.filter(b=>b.replied&&!b.meet),meets=E.filter(b=>b.meet&&!b.meet.held),done=E.filter(b=>b.meet&&b.meet.held);
+  let o=head('enquiries','Enquiries',need.length?need.length+' need'+(need.length===1?'s':'')+' a reply.':'Everyone has had a reply.');
+  const sec=(t,xs,mk,empty)=>'<section class="sect"><h2>'+t+' <span class="muted">'+xs.length+'</span></h2>'+(xs.length?'<div class="list">'+xs.map(mk).join('')+'</div>':'<p class="muted">'+empty+'</p>')+'</section>';
+  o+=sec('Need a reply',need,b=>enqCard(b,'<button class="btn pri sm" type="button" data-a="compose" data-k="reply" data-id="'+b.id+'">Write a reply</button>'),'Nothing to reply to.');
+  o+=sec('Meeting to book',book,b=>enqCard(b,'<button class="btn pri sm" type="button" data-a="meet" data-id="'+b.id+'">Book a meeting</button>'),'No meetings to book.');
+  o+=sec('Meetings coming up',meets,b=>enqCard(b,'<span class="pill"><i class="warn"></i>'+fmt(b.meet.date)+' at '+b.meet.time+'</span><button class="btn sm" type="button" data-a="held" data-id="'+b.id+'">The meeting is done</button>'),'No meetings booked.');
+  o+=sec('Meeting done: send the design',done,b=>enqCard(b,'<button class="btn pri sm" type="button" data-a="compose" data-k="design" data-id="'+b.id+'">Send the design</button>'),'Nothing waiting for a design.');
+  return o;
+}
+
+/* ----- Events ----- */
+function eventCard(b){
+  return '<button class="ecard" type="button" data-go="event/'+b.id+'"><h3>'+esc(cust(b.cid).name)+'</h3><p class="m">'+esc(b.type)+'</p><p class="m">'+fmt(b.date)+' ('+rel(b.date)+')</p><p class="m">'+esc(b.venue||'Venue not set')+'</p><div class="f"><span>'+progress(b)+'% done</span>'+(confirmed(b)?avs(crewNames(b),3):'')+'</div></button>';
+}
+function vEvents(){
+  let o=head('events','Events','From enquiry to payment.','<button class="btn pri sm" type="button" data-a="new">'+ico('plus','s')+'New enquiry</button>');
+  o+='<div class="row" style="margin-top:16px"><div class="seg" role="group" aria-label="Show as"><button type="button" data-a="evview" data-k="board" aria-pressed="'+(evView==='board')+'">Board</button><button type="button" data-a="evview" data-k="list" aria-pressed="'+(evView==='list')+'">List</button><button type="button" data-a="evview" data-k="cal" aria-pressed="'+(evView==='cal')+'">Calendar</button></div></div>';
+  if(evView==='board'){
+    o+='<p class="bhint">Cards move across by themselves when you do the jobs. Swipe sideways to see every stage.</p><div class="board" role="list">'+STAGES.map(s=>{const xs=S.b.filter(b=>stage(b)===s[0]).sort((a,b)=>a.date<b.date?-1:1);
+      return '<section class="bcol" role="listitem" aria-label="'+s[1]+'"><div class="bch"><span class="sdot '+s[2]+'" style="margin:0"></span>'+s[1]+'<span class="n">'+xs.length+'</span></div>'+(xs.map(eventCard).join('')||'<p class="muted small" style="padding:4px 6px 10px">Nothing here.</p>')+'</section>'}).join('')+'</div>';
+  }else if(evView==='list'){
+    o+='<div class="search" style="margin-top:14px">'+ico('search')+'<label class="sr" for="eq">Search events</label><input id="eq" type="search" placeholder="Search by name, type or venue" value="'+esc(eq)+'"></div>';
+    o+='<div class="chips" role="group" aria-label="Filter" style="margin-top:10px">'+[['all','All']].concat(STAGES.map(s=>[s[0],s[1]])).concat([['paid','Paid']]).map(f=>{const n=f[0]==='all'?S.b.filter(b=>!b.lost).length:S.b.filter(b=>stage(b)===f[0]).length;return '<button type="button" data-a="ef" data-k="'+f[0]+'" aria-pressed="'+(ef===f[0])+'">'+f[1]+' ('+n+')</button>'}).join('')+'</div><div id="elist" style="margin-top:10px">'+eventList()+'</div>';
+  }else o+=calendar();
+  return o;
+}
+function eventRow(b){
+  return '<button class="item" type="button" data-go="event/'+b.id+'"><div class="between"><h3>'+esc(cust(b.cid).name)+'</h3>'+pill(b)+'</div><p class="meta">'+esc(b.type)+' · '+fmt(b.date)+' · '+esc(b.venue||'Venue not set')+'</p><p class="nx"><b>Next:</b> '+esc(nextWords(b))+'</p></button>';
+}
+function eventList(){
+  const q=eq.trim().toLowerCase();
+  let r=S.b.filter(b=>(ef==='all'?!b.lost:stage(b)===ef)&&(!q||(cust(b.cid).name+' '+b.type+' '+b.venue).toLowerCase().includes(q)));
+  const up=r.filter(b=>!['paid','done'].includes(stage(b))).sort((a,b)=>a.date<b.date?-1:1),dn=r.filter(b=>['paid','done'].includes(stage(b))).sort((a,b)=>a.date>b.date?-1:1);
+  r=up.concat(dn);
+  return r.length?'<p class="muted small" style="margin:0 0 8px">'+r.length+' shown</p><div class="list">'+r.map(eventRow).join('')+'</div>':'<p class="note">Nothing here. Try another filter or search.</p>';
+}
+function calendar(){
+  if(!calM)calM=S.today.slice(0,7);if(!calSel)calSel=S.today;
+  const [y,m]=calM.split('-').map(Number),first=new Date(y,m-1,1,12),len=new Date(y,m,0).getDate(),off=(first.getDay()+6)%7;
+  const onDay=d=>{const r=[];S.b.forEach(b=>{if(b.lost)return;if(b.date===d&&(confirmed(b)||(b.quote&&b.quote.sent)))r.push({b,t:cust(b.cid).name+': '+b.type,s:confirmed(b)?'Confirmed':'Quote sent, not confirmed'});if(b.meet&&!b.meet.held&&b.meet.date===d)r.push({b,t:'Meeting with '+cust(b.cid).name,s:b.meet.time+' · '+b.meet.how})});return r};
+  let g='<div class="cal" role="grid" aria-label="'+MOL[m-1]+' '+y+'">'+['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(d=>'<span class="dh">'+d+'</span>').join('');
+  for(let i=0;i<off;i++)g+='<span class="blank"></span>';
+  for(let d=1;d<=len;d++){const ds=calM+'-'+String(d).padStart(2,'0'),has=onDay(ds).length;
+    g+='<button type="button" data-a="calday" data-k="'+ds+'" class="'+(has?'has ':'')+(ds===S.today?'today':'')+'" aria-pressed="'+(ds===calSel)+'" aria-label="'+fmt(ds)+(has?', '+has+' thing'+(has>1?'s':''):'')+'">'+d+'</button>'}
+  g+='</div>';
+  const list=onDay(calSel);
+  return '<div class="card pad" style="margin-top:14px;max-width:640px"><div class="between" style="align-items:center;margin-bottom:12px"><button class="xbtn" type="button" data-a="calm" data-k="-1" aria-label="Previous month">'+ico('back')+'</button><h2>'+MOL[m-1]+' '+y+'</h2><button class="xbtn" type="button" data-a="calm" data-k="1" aria-label="Next month">'+ico('chev')+'</button></div>'+g+'<p class="hint" style="margin-top:10px">A dot means something is on. Tap a day to see it.</p></div>'+
+   '<section class="sect"><h2>'+fmtLong(calSel)+'</h2>'+(list.length?'<div class="list" style="max-width:640px">'+list.map(x=>'<button class="item" type="button" data-go="event/'+x.b.id+'"><h3>'+esc(x.t)+'</h3><p class="meta">'+esc(x.s)+'</p></button>').join('')+'</div>':'<p class="muted">Nothing on this day.</p>')+'</section>';
+}
+
+/* ----- Event page ----- */
+function nextActions(b,k){
+  const own=isOwner(),B=(a,t,pri,extra)=>'<button class="btn'+(pri?' pri':'')+'" type="button" data-a="'+a+'" data-id="'+b.id+'"'+(extra||'')+'>'+t+'</button>';
+  if(k==='reply')return '<div class="acts">'+B('compose','Write a reply',1,' data-k="reply"')+'</div><button class="link" type="button" data-a="replied" data-id="'+b.id+'">I already replied by phone</button>';
+  if(k==='meet'){if(!b.meet)return '<div class="acts">'+B('meet','Book a meeting',1)+'</div>';return '<p class="small">Press the button once the meeting has happened.</p><div class="acts">'+B('held','The meeting is done',1)+B('meet','Change the meeting')+'</div>'}
+  if(k==='design')return '<p class="small">Add the style notes and the decor items, then send the design to the customer.</p><div class="acts">'+B('tab','Add design and items',0,' data-tab="items"')+B('compose','Send the design',1,' data-k="design"')+'</div>';
+  if(k==='quote')return '<p class="small">Type the price you agreed. It is sent as a link they can accept.</p><div class="acts">'+B('quote','Prepare the quote',1)+'</div>';
+  if(k==='price')return '<p class="small">The customer may ask for a different price. Save each change here.</p><div class="acts">'+B('priceedit','Customer wants a different price',0)+B('agree','The price is agreed',1)+'</div><div class="acts">'+B('compose','Send a reminder',0,' data-k="qrem"')+B('client','See what they see')+'</div><button class="link" type="button" data-a="agree" data-id="'+b.id+'" data-k="phone">They agreed by phone</button>';
+  if(k==='dep')return '<p class="small">The deposit confirms the event. Record it when the money arrives.</p><div class="acts">'+B('pay','Record the deposit',1,' data-k="Deposit"')+B('compose','Ask for the deposit',0,' data-k="dep"')+'</div>';
+  if(k==='prep')return '<p class="small">Choose the coordinator and crew, build the item list, then mark it ready.</p><div class="acts">'+B('crew','Choose the crew',!b.crew.length)+B('tab','Open the item list',0,' data-tab="items"')+(b.itemsReady?'':B('itemsready','The item list is ready',b.crew.length>0))+'</div>';
+  if(k==='event')return '<div class="acts">'+B('day','Open the event-day sheet',1)+'</div>';
+  if(k==='final'){const days0=days(S.today,b.date);return '<p class="small">'+money(leftOf(b))+' (sample) left. '+(b.finalDue?'Due '+fmt(b.finalDue)+'.':'Due after the event.')+'</p><div class="acts">'+B('compose','Ask for the payment',days0<0,' data-k="fin"')+B('pay','Record a payment',days0>=0,' data-k="Final payment"')+'</div><button class="link" type="button" data-a="finaldue" data-id="'+b.id+'">Set a payment date for this event</button>'}
+  if(k==='rev'){if(!b.review)return '<p class="small">A review request goes out by itself on '+fmt(addDays(b.date,3))+'.</p><div class="acts">'+B('compose','Send it now',0,' data-k="rev"')+'</div>';return '<p class="small">Tick this when you see their review on Google.</p><div class="acts">'+B('gotreview','They left a review',1)+B('compose','Send a reminder',0,' data-k="revrem"')+'</div>'}
+  return '';
+}
+function checklist(b){
+  const st=steps(b),nx=nextStep(b);let ph=-1,out='<ol class="check">';
+  st.forEach((s,i)=>{if(s.ph!==ph){ph=s.ph;out+='<li class="ph" aria-hidden="true">'+PH[ph]+'</li>'}
+    const isN=nx&&s.k===nx.k;
+    out+='<li class="'+(s.done?'done':'')+(isN?' next':'')+'"><span class="dotn" aria-hidden="true">'+(s.done?ico('check','s'):i+1)+'</span><div><p class="st">'+s.t+(s.done?'<span class="sr"> (done)</span>':'')+(isN?'<span class="nexttag">← Do this next</span>':'')+'</p>'+(s.sub?'<p class="sub">'+esc(s.sub)+'</p>':'')+(isN?nextActions(b,s.k):'')+'</div></li>'});
+  return out+'</ol>'+(nx?'':'<p class="note">Everything is done for this event.</p>');
+}
+function vEvent(b){
+  if(!b)return backBtn('events','Events')+'<p class="note">This event could not be found.</p>';
+  const c=cust(b.cid),own=isOwner();
+  if(lastEid!==b.id){etab='over';lastEid=b.id}
+  if(etab==='money'&&!own)etab='over';
+  const tabs=[['over','Overview'],['items','Design and items'],['crew','Crew']].concat(own?[['money','Money']]:[]).concat([['notes','Notes and history']]);
+  let o=backBtn('events','Events')+'<div class="head"><div style="min-width:0"><h1 id="pg-t" tabindex="-1">'+esc(c.name)+'</h1><p class="lead">'+esc(b.type)+' · '+fmt(b.date)+(b.flex?' (flexible)':'')+' · '+esc(b.venue||'venue not set')+'</p></div>'+
+    '<div class="acts"><button class="ibtn noprint" type="button" data-a="help" data-k="event" aria-expanded="'+!!helpOpen.event+'" aria-label="What is this screen for?">'+ico('help')+'</button></div></div>'+(helpOpen.event?'<p class="help">'+HELP.event+'</p>':'');
+  o+='<div class="row" style="margin-top:12px">'+pill(b)+'<span class="tag mut">'+progress(b)+'% done</span>'+(coordName(b)?'<span class="small muted">Coordinator: <b>'+esc(coordName(b))+'</b></span>':'')+avs(crewNames(b),4)+'</div>';
+  if(b.lost)o+='<div class="card pad" style="margin-top:16px"><h2>Not going ahead</h2><p class="muted" style="margin-top:6px">This enquiry was closed. You can bring it back if they get in touch again.</p><div class="acts2"><button class="btn" type="button" data-a="unlost" data-id="'+b.id+'">Bring it back</button></div></div>';
+  o+='<div class="etabs" role="tablist" aria-label="Event sections">'+tabs.map(t=>'<button type="button" role="tab" aria-selected="'+(etab===t[0])+'" data-a="etab" data-k="'+t[0]+'">'+t[1]+'</button>').join('')+'</div>';
+  if(etab==='over')o+=eOver(b,c);else if(etab==='items')o+=eItems(b);else if(etab==='crew')o+=eCrew(b);else if(etab==='money')o+=eMoney(b);else o+=eNotes(b);
+  return o;
+}
+function eOver(b,c){
+  const f=b.form;
+  let main=b.lost?'':'<section class="card pad" aria-labelledby="nx-t"><h2 id="nx-t">What happens next</h2><div style="margin-top:4px">'+checklist(b)+'</div></section>';
+  let side='<div class="card pad">'+contactButtons(c)+'</div>'+
+    '<section class="card pad" style="margin-top:18px"><div class="between"><h2>Event details</h2><button class="btn sm" type="button" data-a="edit" data-id="'+b.id+'">Change</button></div><dl class="kv" style="margin-top:12px"><dt>Event</dt><dd>'+esc(b.type)+'</dd><dt>Date</dt><dd>'+fmtLong(b.date)+(b.flex?' (flexible)':'')+'</dd><dt>Venue</dt><dd>'+esc(b.venue||'Not chosen yet')+'</dd><dt>Guests</dt><dd>About '+esc(b.guests)+'</dd>'+(b.setup?'<dt>Set-up</dt><dd>'+esc(b.setup)+'</dd>':'')+'<dt>Came in by</dt><dd>'+esc(b.src)+' · '+fmt(b.rec)+'</dd></dl>'+(confirmed(b)?'<div class="acts2"><button class="btn" type="button" data-a="day" data-id="'+b.id+'">'+ico('print','s')+'Event-day sheet</button></div>':'')+'</section>';
+  if(f)side+='<section class="card pad" style="margin-top:18px"><h2>What they told us on the website form</h2>'+(f.vision?'<p class="msgbox" style="margin-top:12px">“'+esc(f.vision)+'”</p>':'')+'<dl class="kv" style="margin-top:12px">'+[['Reply by',f.contactBy],['Partner or co-host',f.partner],['Venue booked?',f.booked],['Guests',f.guestsBand],['Budget they gave',f.budget],['Style or colours',f.style],['Meeting they asked for',f.meetHow?(f.meetHow+(f.meetDay?', '+fmt(f.meetDay):'')+(f.meetTime?', '+f.meetTime.toLowerCase():'')):''],['Interested in',(f.services||[]).join(', ')],['Heard about us',f.heard]].filter(x=>x[1]).map(x=>'<dt>'+x[0]+'</dt><dd>'+esc(x[1])+'</dd>').join('')+'</dl></section>';
+  if(!b.lost&&!confirmed(b))side+='<p style="margin-top:14px"><button class="link" type="button" data-a="lost" data-id="'+b.id+'">The customer is not going ahead</button></p>';
+  return '<div class="egrid"><div>'+main+'</div><div>'+side+'</div></div>';
+}
+function itemRow(b,id){
+  const q=b.items[id],it=item(id),free=it.own-it.rep-usedOn(b.date,id,b.id),short=q>free;
+  return '<div class="irow"><span>'+esc(it.n)+'</span><label class="sr" for="iq-'+id+'">How many '+esc(it.n)+'</label><input id="iq-'+id+'" type="number" min="1" inputmode="numeric" data-iq="'+id+'" data-id="'+b.id+'" value="'+q+'"><button class="xbtn" type="button" data-a="idel" data-id="'+b.id+'" data-k="'+id+'" aria-label="Remove '+esc(it.n)+'">'+ico('x','s')+'</button><p class="w'+(short?'':' muted')+'" style="'+(short?'color:var(--danger);font-weight:600':'')+'">'+(short?'Short by '+(q-free)+' on this date ('+free+' free)':free+' free on this date')+'</p></div>';
+}
+function eItems(b){
+  const ks=Object.keys(b.items),ready=b.itemsReady;
+  return '<div class="egrid"><div><section class="card pad"><h2>Design</h2><div class="field" style="margin-top:12px"><label class="f" for="dstyle">Style and colours</label><textarea id="dstyle" data-id="'+b.id+'" placeholder="For example: ivory, gold and marigold, with a flower wall">'+esc(b.design.style)+'</textarea><p class="hint">Saved as you type. This is what the customer sees on their design page.</p></div>'+
+   '<p class="small" style="margin-top:14px">'+(b.design.sent?'Design sent '+fmt(b.design.sent)+'.':'Not sent yet.')+'</p><div class="acts2"><button class="btn pri" type="button" data-a="compose" data-k="design" data-id="'+b.id+'">'+(b.design.sent?'Send the design again':'Send the design')+'</button><button class="btn" type="button" data-a="client" data-id="'+b.id+'">See what the customer sees</button></div></section></div>'+
+   '<div><section class="card pad"><h2>Item list</h2><p class="hint">Decor for this event. The same list becomes the packing list on the day.</p><div style="margin-top:8px">'+(ks.length?ks.map(k=>itemRow(b,k)).join(''):'<p class="muted">Nothing added yet.</p>')+'</div><label class="sr" for="iadd">Add an item</label><select id="iadd" data-id="'+b.id+'" style="margin-top:12px"><option value="">+ Add an item…</option>'+S.items.filter(i=>!b.items[i.id]).map(i=>'<option value="'+i.id+'">'+esc(i.n)+'</option>').join('')+'</select>'+
+   (confirmed(b)?'<div class="acts2"><button class="btn'+(ready?'':' pri')+'" type="button" data-a="itemsready" data-id="'+b.id+'">'+(ready?'List is marked ready. Tap to reopen.':'The item list is ready')+'</button></div>':'')+'</section></div></div>';
+}
+function eCrew(b){
+  const co=b.coord?member(b.coord):null;
+  return '<div class="egrid"><div><section class="card pad"><div class="between"><h2>Coordinator</h2></div><p class="muted small" style="margin-top:4px">One person who looks after this event from start to finish.</p><div class="row" style="margin-top:12px">'+(co?av(co.name)+'<h3>'+esc(co.name)+'</h3>':'<span class="muted">Not chosen yet</span>')+'</div>'+
+   '<h2 style="margin-top:22px">Crew</h2>'+(b.crew.length?'<div class="list" style="margin-top:10px">'+b.crew.map(id=>{const m=member(id)||{name:'?',role:''};return '<div class="row">'+av(m.name)+'<span><b>'+esc(m.name)+'</b><br><span class="muted small">'+esc(m.role)+'</span></span></div>'}).join('')+'</div>':'<p class="muted" style="margin-top:8px">No crew chosen yet.</p>')+
+   '<div class="acts2"><button class="btn pri" type="button" data-a="crew" data-id="'+b.id+'">'+ico('crew','s')+'Choose the coordinator and crew</button></div></section></div></div>';
+}
+function eMoney(b){
+  const q=b.quote,pr=priceOf(b);
+  let o='<div class="egrid"><div><section class="card pad"><div class="between"><h2>Price</h2>'+(q&&q.sent&&!agreed(b)?'<button class="btn sm" type="button" data-a="priceedit" data-id="'+b.id+'">Change the price</button>':'')+'</div>';
+  if(!q)o+='<p class="muted" style="margin-top:8px">No quote yet. You type the price. The system never suggests one.</p>'+(b.design.sent&&!q?'<div class="acts2"><button class="btn pri" type="button" data-a="quote" data-id="'+b.id+'">Prepare the quote</button></div>':'');
+  else o+='<dl class="kv" style="margin-top:12px"><dt>Current price</dt><dd><b>'+money(pr)+'</b> (sample)</dd><dt>Status</dt><dd>'+(agreed(b)?'Agreed '+fmt(q.agreed):'Not agreed yet')+'</dd></dl><h3 style="margin-top:16px">Price history</h3><ul>'+q.versions.map((v,i)=>'<li>'+fmt(v.date)+': '+money(v.price)+(v.note?' · '+esc(v.note):(i===0?' · first quote':''))+'</li>').join('')+'</ul><div class="acts2"><button class="btn" type="button" data-a="client" data-id="'+b.id+'">See what the customer sees</button></div>';
+  o+='</section></div><div><section class="card pad"><div class="between"><h2>Payments</h2>'+(agreed(b)?'<button class="btn sm pri" type="button" data-a="pay" data-id="'+b.id+'">Record a payment</button>':'')+'</div>';
+  if(!agreed(b))o+='<p class="muted" style="margin-top:8px">Payments start once the price is agreed.</p>';
+  else o+='<dl class="kv" style="margin-top:12px"><dt>Total</dt><dd>'+money(pr)+'</dd><dt>Paid</dt><dd>'+money(paidOf(b))+'</dd><dt>Left to pay</dt><dd><b>'+money(leftOf(b)||Math.max(0,pr-paidOf(b)))+'</b></dd><dt>Final payment</dt><dd>'+(b.finalDue?fmt(b.finalDue):'After the event')+' <button class="link" type="button" data-a="finaldue" data-id="'+b.id+'">Change</button></dd></dl>'+(b.pays.length?'<h3 style="margin-top:16px">Money received</h3><ul>'+b.pays.map(p=>'<li>'+money(p.amt)+' · '+esc(p.kind||'Payment')+' · '+esc(p.method)+' · '+fmt(p.date)+'</li>').join('')+'</ul>':'')+'<p class="hint">Sample amounts for the demo.</p>';
+  return o+'</section></div></div>';
+}
+function eNotes(b){
+  return '<div class="egrid"><div><section class="card pad"><h2>Notes</h2><label class="sr" for="notes">Notes</label><textarea id="notes" data-id="'+b.id+'" placeholder="Anything the team should know" style="margin-top:10px">'+esc(b.notes)+'</textarea><p class="hint">Saved as you type.</p></section></div><div><section class="card pad"><h2>History</h2>'+(b.log.length?'<ul class="muted">'+b.log.slice(0,10).map(l=>'<li>'+fmt(l.d)+': '+esc(l.t)+'</li>').join('')+'</ul>':'<p class="muted" style="margin-top:8px">Nothing yet.</p>')+'</section></div></div>';
+}
+
+/* ----- Event-day sheet ----- */
+function vDay(b){
+  if(!b)return backBtn('today','Today')+'<p class="note">Not found.</p>';
+  const c=cust(b.cid),ks=Object.keys(b.items),n=intlNo(c.phone);
+  let o=backBtn('event/'+b.id,'Back to the event')+head('day','Event-day sheet',esc(c.name)+' · '+esc(b.type));
+  o+='<div class="egrid"><div><section class="card pad"><dl class="kv"><dt>Date</dt><dd>'+fmtLong(b.date)+'</dd><dt>Venue</dt><dd>'+esc(b.venue||'Not set')+'</dd><dt>Guests</dt><dd>About '+esc(b.guests)+'</dd><dt>Set-up</dt><dd>'+esc(b.setup||'Not set yet')+'</dd><dt>Coordinator</dt><dd>'+esc(coordName(b)||'Not chosen')+'</dd><dt>Crew</dt><dd>'+esc(crewNames(b).join(', ')||'Not chosen')+'</dd><dt>Customer</dt><dd>'+esc(c.name)+'<br>'+(n?'<a class="link" href="tel:+'+n+'">'+ico('phone','s')+'&nbsp;'+esc(c.phone)+'</a>':'')+'</dd></dl>'+(b.design.style?'<p class="note" style="margin-top:14px"><b>Style:</b> '+esc(b.design.style)+'</p>':'')+(b.notes?'<p class="note" style="margin-top:10px">'+esc(b.notes)+'</p>':'')+'</section></div>';
+  o+='<div><section class="card pad"><h2>Packing list</h2><p class="hint">Tick “In the van” when you load it. Tick “Back” when it returns.</p>'+(ks.length?ks.map(k=>{const p=b.pack[k]||{};return '<div class="srow"><h3>'+esc(item(k).n)+' × '+b.items[k]+'</h3><div class="row" style="gap:22px"><label class="tick"><input type="checkbox" data-pack="out" data-id="'+b.id+'" data-k="'+k+'"'+(p.out?' checked':'')+'>In the van</label><label class="tick"><input type="checkbox" data-pack="back" data-id="'+b.id+'" data-k="'+k+'"'+(p.back?' checked':'')+'>Back</label></div></div>'}).join(''):'<p class="muted" style="margin-top:8px">No items on this event yet.</p>')+
+   '<div class="field" style="margin-top:16px"><label class="f" for="issue">Anything missing or damaged?</label><input id="issue" data-id="'+b.id+'" value="'+esc(b.issue)+'" placeholder="For example: 1 vase broken"><p class="hint">Leave empty when everything is fine.</p></div></section><div class="acts2 noprint"><button class="btn" type="button" data-a="print">'+ico('print','s')+'Print this sheet</button></div></div></div>';
+  return o;
+}
+
+/* ----- Customers ----- */
+function vCustomers(){
+  return head('customers','Customers','Everyone who has been in touch.','<button class="btn sm" type="button" data-a="newcust">'+ico('plus','s')+'Add a customer</button>')+
+   '<div class="search" style="margin-top:16px;max-width:560px">'+ico('search')+'<label class="sr" for="cq">Search customers</label><input id="cq" type="search" placeholder="Search by name, phone or email" value="'+esc(cq)+'"></div><div id="clist" style="margin-top:14px">'+custList()+'</div>';
+}
+function custList(){
+  const q=cq.trim().toLowerCase().replace(/\s/g,'');
+  const r=S.c.filter(c=>!q||(c.name+c.email+c.phone).toLowerCase().replace(/\s/g,'').includes(q)).sort((a,b)=>a.name.localeCompare(b.name));
+  return r.length?'<div class="list" style="max-width:760px">'+r.map(c=>{const n=S.b.filter(b=>b.cid===c.id).length;return '<button class="item" type="button" data-go="customer/'+c.id+'"><h3>'+esc(c.name)+'</h3><p class="meta">'+esc(c.phone||'No phone')+' · '+n+' event'+(n!==1?'s':'')+'</p></button>'}).join('')+'</div>':'<p class="note">No one matches. Check the spelling, or add them as a new enquiry.</p>';
+}
+function vCustomer(c){
+  if(!c)return backBtn('customers','Customers')+'<p class="note">Not found.</p>';
+  const bs=S.b.filter(b=>b.cid===c.id).sort((a,b)=>a.date>b.date?-1:1);
+  return backBtn('customers','Customers')+head('customers',esc(c.name),'')+'<div class="egrid"><div><section class="card pad"><h2>Events</h2><div class="list" style="margin-top:12px">'+bs.map(eventRow).join('')+'</div></section></div><div><div class="card pad">'+contactButtons(c)+'</div><section class="card pad" style="margin-top:18px"><div class="between"><h2>Contact details</h2><button class="btn sm" type="button" data-a="cedit" data-id="'+c.id+'">Change</button></div><dl class="kv" style="margin-top:12px"><dt>Phone</dt><dd>'+esc(c.phone||'Not added')+'</dd><dt>Email</dt><dd>'+esc(c.email||'Not added')+'</dd></dl></section></div></div>';
+}
+
+/* ----- Team ----- */
+function vTeam(){
+  const day=tDate||S.today;
+  let o=head('team','Team','Coordinators and crew.','<button class="btn sm" type="button" data-a="newmember">'+ico('plus','s')+'Add a team member</button>');
+  o+='<div class="note" style="margin-top:14px">Sample team for the demo. Names are made up, except Sajjan and Deepan.</div>';
+  o+='<section class="card pad" style="margin-top:16px;max-width:640px"><h2>Who is free?</h2><label class="f" for="tday" style="margin-top:10px">Pick a date</label><input id="tday" type="date" value="'+day+'"><div id="tfree" style="margin-top:12px">'+freeList(day)+'</div></section>';
+  o+='<section class="sect"><h2>Everyone</h2><div class="list" style="max-width:760px">'+S.team.map(t=>{const up=S.b.filter(b=>!b.lost&&confirmed(b)&&!isPast(b)&&(b.coord===t.id||b.crew.includes(t.id))).sort((a,b)=>a.date<b.date?-1:1);
+    return '<div class="card pad"><div class="between"><div class="row">'+av(t.name)+'<span><h3>'+esc(t.name)+'</h3><span class="muted small">'+esc(t.role)+'</span></span></div><span class="tag '+(up.length?'ok':'mut')+'">'+up.length+' coming up</span></div>'+(up.length?'<ul style="margin:8px 0 0;padding-left:20px">'+up.slice(0,4).map(b=>'<li><button class="link" type="button" data-go="event/'+b.id+'">'+fmt(b.date)+': '+esc(cust(b.cid).name)+'</button></li>').join('')+'</ul>':'')+'</div>'}).join('')+'</div></section>';
+  return o;
+}
+function freeList(day){
+  const rows=S.team.map(t=>{const bz=busyOn(day,t.id);return {t,bz}});
+  return '<ul style="margin:0;padding:0;list-style:none">'+rows.map(r=>'<li class="row" style="padding:6px 0;border-bottom:1px solid var(--line)">'+av(r.t.name)+'<span style="flex:1"><b>'+esc(r.t.name)+'</b> <span class="muted small">'+esc(r.t.role)+'</span></span>'+(r.bz.length?'<span class="tag warn">Busy: '+esc(cust(r.bz[0].cid).name)+'</span>':'<span class="tag ok">Free</span>')+'</li>').join('')+'</ul>';
+}
+
+/* ----- Stock ----- */
+function vStock(){
+  const d=stockDate||S.today,on=S.b.filter(b=>!b.lost&&confirmed(b)&&b.date===d);
+  return head('stock','Stock','What is free on a day.','<button class="btn sm" type="button" data-a="sitem">'+ico('plus','s')+'Add an item</button>')+
+   '<div class="card pad" style="margin-top:16px;max-width:640px"><label class="f" for="sd">Check a date</label><input id="sd" type="date" value="'+esc(d)+'"><p style="margin-top:10px">'+fmtLong(d)+': '+(on.length?on.map(b=>esc(cust(b.cid).name)+' ('+esc(b.type)+')').join(', '):'no confirmed events')+'</p></div>'+
+   '<div class="card" style="margin-top:14px;max-width:760px;padding:2px 18px">'+S.items.map(it=>{const used=usedOn(d,it.id),free=it.own-it.rep-used;
+    return '<div class="srow"><div class="between"><div><h3>'+esc(it.n)+'</h3><p class="muted small">You own '+it.own+(used?' · '+used+' booked that day':'')+(it.rep?' · '+it.rep+' being repaired':'')+'</p></div><div style="text-align:right"><p class="free'+(free<0?' short':'')+'">'+(free<0?'Short by '+(-free):free+' free')+'</p><button class="link" type="button" data-a="sitem" data-id="'+it.id+'" aria-label="Change '+esc(it.n)+'">Change</button></div></div></div>'}).join('')+'</div>';
+}
+
+/* ----- Money + Reports (owners) ----- */
+function ownerOnly(){return '<div class="card pad" style="margin-top:20px;max-width:560px"><h2>Owners only</h2><p style="margin-top:8px">Money and reports are only shown to Sajjan and Deepan. Switch to “Owner” in Demo controls to see this screen.</p></div>'}
+function moneyTabs(cur){return '<div class="seg" role="group" aria-label="Owners area" style="margin-top:16px"><button type="button" data-go="money" aria-pressed="'+(cur==='money')+'">Payments</button><button type="button" data-go="reports" aria-pressed="'+(cur==='reports')+'">Reports</button></div>'}
+function vMoney(){
+  let o=head('money','Money','Who has paid and who still owes.');
+  if(!isOwner())return o+ownerOnly();
+  const conf=S.b.filter(b=>!b.lost&&confirmed(b)),due=conf.filter(b=>isPast(b)&&leftOf(b)>0),dep=S.b.filter(b=>!b.lost&&agreed(b)&&!confirmed(b)),got=conf.reduce((a,b)=>a+paidOf(b),0),dueSum=due.reduce((a,b)=>a+leftOf(b),0),soon=conf.filter(b=>!isPast(b)&&leftOf(b)>0);
+  o+=moneyTabs('money')+'<p class="note" style="margin-top:16px;max-width:760px">All amounts are sample figures for the demo.</p>';
+  o+='<div class="stats" style="margin-top:14px;max-width:900px"><div class="card stat"><b>'+money(soon.reduce((a,b)=>a+leftOf(b),0)+dueSum)+'</b>still to collect</div><div class="card stat'+(dueSum?' red':'')+'"><b>'+money(dueSum)+'</b>due now, after events ('+due.length+')</div><div class="card stat"><b>'+money(got)+'</b>received so far</div></div>';
+  const row=b=>'<div class="srow"><div class="between"><div><h3>'+esc(cust(b.cid).name)+'</h3><p class="muted small">'+esc(b.type)+' · '+fmt(b.date)+'</p></div><span class="tag '+(isPast(b)?'red':'mut')+'">'+(isPast(b)?'Event done':b.finalDue?'Due '+fmt(b.finalDue):'After the event')+'</span></div><p style="margin-top:4px"><b>'+money(leftOf(b))+'</b> left of '+money(priceOf(b))+'</p><div class="row" style="margin-top:8px"><button class="btn pri sm" type="button" data-a="compose" data-k="fin" data-id="'+b.id+'">Ask for the payment</button><button class="btn sm" type="button" data-a="pay" data-k="Final payment" data-id="'+b.id+'">Record a payment</button></div></div>';
+  o+='<section class="sect" style="max-width:760px"><h2>Payment due after the event</h2><div class="card" style="padding:2px 18px">'+(due.length?due.map(row).join(''):'<p class="empty" style="padding:16px 0">Nothing due. Nice.</p>')+'</div></section>';
+  o+='<section class="sect" style="max-width:760px"><h2>Waiting for a deposit</h2><div class="card" style="padding:2px 18px">'+(dep.length?dep.map(b=>'<div class="srow"><div class="between"><div><h3>'+esc(cust(b.cid).name)+'</h3><p class="muted small">Price agreed '+rel(b.quote.agreed)+'</p></div><button class="btn pri sm" type="button" data-a="compose" data-k="dep" data-id="'+b.id+'">Ask for the deposit</button></div></div>').join(''):'<p class="empty" style="padding:16px 0">No one is waiting to pay a deposit.</p>')+'</div></section>';
+  o+='<section class="sect" style="max-width:760px"><h2>Confirmed, final payment to come</h2><div class="card" style="padding:2px 18px">'+(soon.length?soon.map(b=>'<button class="item" style="border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;padding:14px 0" type="button" data-go="event/'+b.id+'"><div class="between"><h3>'+esc(cust(b.cid).name)+'</h3><span class="tag mut">'+(b.finalDue?'Due '+fmt(b.finalDue):'After the event')+'</span></div><p class="meta">'+esc(b.type)+' · '+fmt(b.date)+' · '+money(leftOf(b))+' left</p></button>').join(''):'<p class="empty" style="padding:16px 0">None.</p>')+'</div></section>';
+  return o;
+}
+function vReports(){
+  let o=head('reports','Reports','How the business is doing.');
+  if(!isOwner())return o+ownerOnly();
+  const all=S.b,n=all.length||1,cf=all.filter(confirmed);
+  const fun=[['Enquiries',all.length],['Replied',all.filter(b=>b.replied).length],['Meeting booked',all.filter(b=>b.meet).length],['Design sent',all.filter(b=>b.design.sent).length],['Quote sent',all.filter(b=>b.quote&&b.quote.sent).length],['Price agreed',all.filter(agreed).length],['Confirmed (deposit in)',cf.length]];
+  const src={};all.forEach(b=>{src[b.src]=src[b.src]||{n:0,y:0};src[b.src].n++;if(confirmed(b))src[b.src].y++});
+  const max=Math.max(1,...Object.values(src).map(s=>s.n));
+  const months=[];for(let i=0;i<6;i++){const d=D(S.today);d.setDate(1);d.setMonth(d.getMonth()+i);const key=ymd(d).slice(0,7);months.push({l:MOL[d.getMonth()]+' '+d.getFullYear(),n:cf.filter(b=>b.date.slice(0,7)===key).length})}
+  const mm=Math.max(1,...months.map(m=>m.n));
+  const gaps=cf.map(b=>days(b.rec,b.pays[0].date)).filter(x=>x>=0),avg=gaps.length?Math.round(gaps.reduce((a,b)=>a+b,0)/gaps.length):0;
+  const asked=all.filter(b=>b.review).length,got=all.filter(b=>b.review&&b.review.received).length;
+  o+=moneyTabs('reports')+'<p class="note" style="margin-top:16px;max-width:760px">Sample numbers for the demo.</p>';
+  o+='<div class="stats" style="margin-top:14px;max-width:900px"><div class="card stat"><b>'+all.length+'</b>enquiries</div><div class="card stat"><b>'+cf.length+'</b>became events</div><div class="card stat"><b>'+Math.round(cf.length/n*100)+'%</b>booking rate</div><div class="card stat"><b>'+avg+' days</b>enquiry to deposit, on average</div></div>';
+  o+='<div class="egrid"><div><section class="card pad"><h2>From enquiry to event</h2><div class="bars" style="margin-top:12px">'+fun.map(f=>'<div><span>'+f[0]+'<br><span class="muted small">'+f[1]+'</span></span><span class="bar" role="img" aria-label="'+f[1]+' of '+all.length+'"><i style="width:'+(f[1]/n*100)+'%"></i></span></div>').join('')+'</div></section>'+
+   '<section class="card pad" style="margin-top:18px"><h2>Google reviews</h2><p style="margin-top:8px">Asked '+asked+' customers. '+got+' left a review.</p></section></div>'+
+   '<div><section class="card pad"><h2>Where enquiries come from</h2><div class="bars" style="margin-top:12px">'+Object.keys(src).sort((a,b)=>src[b].n-src[a].n).map(k=>'<div><span>'+esc(k)+'<br><span class="muted small">'+src[k].n+' enquiries, '+src[k].y+' confirmed</span></span><span class="bar" role="img" aria-label="'+src[k].n+' enquiries"><i style="width:'+(src[k].n/max*100)+'%"></i></span></div>').join('')+'</div></section>'+
+   '<section class="card pad" style="margin-top:18px"><h2>Busy months ahead</h2><div class="bars" style="margin-top:12px">'+months.map(m=>'<div><span>'+m.l+'<br><span class="muted small">'+m.n+' confirmed</span></span><span class="bar" role="img" aria-label="'+m.n+' confirmed"><i style="width:'+(m.n/mm*100)+'%"></i></span></div>').join('')+'</div></section></div></div>';
+  return o;
+}
+
+/* =================== sheets =================== */
+let sheet=null,opener=null,draft=null;
+function openSheet(k,id,extra){if(!sheet)opener=document.activeElement;sheet=Object.assign({k,id},extra||{});draft=null;drawSheet(true)}
+function closeSheet(){sheet=null;draft=null;$('#layer').classList.remove('on');$('#layer').innerHTML='';document.body.style.overflow='';if(opener&&document.contains(opener))opener.focus();opener=null}
+function shell(title,eyebrow,body){return '<div class="backdrop" data-a="close"></div><div class="sheet"><div class="shead"><div>'+(eyebrow?'<p class="eyebrow">'+eyebrow+'</p>':'')+'<h2 id="sh-t" tabindex="-1">'+title+'</h2></div><button class="xbtn" type="button" data-a="close" aria-label="Close">'+ico('x')+'</button></div>'+body+'</div>'}
+const sheetBtns=(pri,ptxt,extra)=>'<div class="acts2"><button class="btn pri" type="button" data-a="'+pri+'"'+(extra||'')+'>'+ptxt+'</button><button class="btn" type="button" data-a="close">Cancel</button></div>';
+function drawSheet(focus){
+  if(!sheet)return;const L=$('#layer'),b=bk(sheet.id),k=sheet.k;let h='';
+  if(k==='compose')h=sCompose(b);else if(k==='meet')h=sMeet(b);else if(k==='quote')h=sQuote(b,false);else if(k==='priceedit')h=sQuote(b,true);
+  else if(k==='pay')h=sPay(b);else if(k==='new')h=sNew();else if(k==='edit')h=sEdit(b);else if(k==='cedit')h=sCedit(S.c.find(c=>c.id===sheet.id));
+  else if(k==='newcust')h=sCedit(null);else if(k==='sitem')h=sItem(S.items.find(i=>i.id===sheet.id));else if(k==='crew')h=sCrew(b);
+  else if(k==='newmember')h=sMember();else if(k==='finaldue')h=sFinal(b);else if(k==='search')h=sSearch();else if(k==='bell')h=sBell();
+  else if(k==='newmenu')h=sNewMenu();else if(k==='more')h=sMore();else if(k==='datechk')h=sDate();else if(k==='demo')h=sDemo();
+  else if(k==='lost')h=shell('Close this enquiry?','','<p>Mark '+esc(cust(b.cid).name)+' as not going ahead? It leaves your lists. You can bring it back later.</p><div class="acts2"><button class="btn pri" type="button" data-a="dolost" data-id="'+b.id+'">Yes, close it</button><button class="btn" type="button" data-a="close">No, keep it</button></div>');
+  else if(k==='mailweb')h=shell('Write the email in your browser','Email','<p>No email app opened on this device. Choose where to write to '+esc(sheet.em)+'.</p><div class="acts2"><a class="btn pri" href="'+esc(gmailUrl(sheet.em))+'" target="_blank" rel="noopener noreferrer">Open Gmail</a><a class="btn" href="'+esc(outlookUrl(sheet.em))+'" target="_blank" rel="noopener noreferrer">Open Outlook.com</a></div><div class="acts2"><button class="btn" type="button" data-a="close">Close</button></div>');
+  L.innerHTML=h;L.classList.add('on');document.body.style.overflow='hidden';
+  if(focus){const t=L.querySelector('#sh-t');if(t)t.focus()}
+}
+function sCompose(b){
+  const c=cust(b.cid),kind=sheet.kind;
+  if(!draft)draft={ch:prefCh(b),msg:template(b,kind),confirm:false};
+  if(draft.confirm)return shell('Send this '+(draft.ch==='WhatsApp'?'WhatsApp':'email')+' to '+esc(c.name)+'?','Check before sending','<p class="msgbox">'+esc(draft.msg)+'</p><p class="hint" style="margin-top:10px">To: '+esc(draft.ch==='WhatsApp'?c.phone:c.email)+'</p><div class="acts2"><button class="btn pri" type="button" data-a="dosend">'+ico('check','s')+'Yes, send it</button><button class="btn" type="button" data-a="unconfirm">Go back and change it</button></div><p class="hint" style="margin-top:12px">Demo: nothing is really sent.</p>');
+  return shell(KIND[kind].title,esc(c.name),'<p class="f">Send by</p><div class="choice" role="radiogroup" aria-label="Send by"><label><input type="radio" name="ch" value="WhatsApp"'+(draft.ch==='WhatsApp'?' checked':'')+'>'+ico('chat')+'WhatsApp</label><label><input type="radio" name="ch" value="Email"'+(draft.ch==='Email'?' checked':'')+'>'+ico('mail')+'Email</label></div>'+
+   '<div class="field" style="margin-top:16px"><label class="f" for="msg">Message (you can change it)</label><textarea id="msg">'+esc(draft.msg)+'</textarea>'+(/\[/.test(draft.msg)?'<p class="hint">Words in [square brackets] are filled in from Saino’s own details in the real system.</p>':'')+'</div>'+sheetBtns('confirmsend',KIND[kind].btn));
+}
+function sMeet(b){
+  const c=cust(b.cid),f=b.form||{},m=b.meet,TM={Morning:'10:00',Afternoon:'14:00',Evening:'18:00',Weekend:'11:00'};
+  const date=m?m.date:(f.meetDay&&days(S.today,f.meetDay)>=0?f.meetDay:addDays(S.today,1)),time=m?m.time:(TM[f.meetTime]||'11:00'),how=m?m.how:(f.meetHow||'Phone call');
+  const pre=!m&&f.meetHow?'<p class="note" style="margin-bottom:16px">'+esc(greetN(c))+' asked for a '+esc(f.meetHow.toLowerCase())+(f.meetDay?' on '+fmt(f.meetDay):'')+(f.meetTime?', '+esc(f.meetTime.toLowerCase()):'')+'. It is filled in below.</p>':'';
+  return shell(m?'Change the meeting':'Book a meeting',esc(c.name),pre+'<p class="f">How will you meet?</p><div class="choice">'+['Phone call','Video call','At the venue','At our office'].map(x=>'<label><input type="radio" name="how" value="'+x+'"'+(x===how?' checked':'')+'>'+x+'</label>').join('')+'</div><div class="field" style="margin-top:16px"><label class="f" for="md">Date</label><input id="md" type="date" value="'+date+'"></div><div class="field"><label class="f" for="mt">Time</label><input id="mt" type="time" value="'+time+'"></div><p class="err" id="merr" hidden></p>'+sheetBtns('savemeet','Save the meeting',' data-id="'+b.id+'"'));
+}
+function sQuote(b,revise){
+  const c=cust(b.cid),cur=b.quote?priceOf(b):'';
+  if(!draft)draft={price:revise?'':'',note:'',valid:(b.quote&&b.quote.valid)||14,msg:revise?'Here is our updated quote for your '+b.type.toLowerCase()+'. Please let us know what you think.':'Thank you for meeting us. Here is our quote for your '+b.type.toLowerCase()+'. Please read it and accept it online if you are happy.',err:'',confirm:false};
+  if(draft.confirm)return shell('Send the '+(revise?'new price':'quote')+' to '+esc(c.name)+'?','Check before sending','<p>They will get an email with a link. They can accept it online.</p><div class="card pad" style="margin-top:12px"><div class="qtotal" style="padding-top:0"><span>Total</span><span>'+money(draft.price)+'</span></div><p class="hint">Sample price, typed in for the demo.</p></div><div class="acts2"><button class="btn pri" type="button" data-a="dosendquote" data-id="'+b.id+'">'+ico('check','s')+'Yes, send it</button><button class="btn" type="button" data-a="unconfirm">Go back and change it</button></div><p class="hint" style="margin-top:12px">Demo: nothing is really sent.</p>');
+  const hist=b.quote?'<div class="note" style="margin-bottom:14px"><b>Price so far:</b> '+b.quote.versions.map(v=>money(v.price)).join(' → ')+'</div>':'';
+  return shell(revise?'Change the price':'Prepare the quote',esc(c.name)+' · '+esc(b.type)+' · '+fmt(b.date),(b.notes?'<p class="note" style="margin-bottom:14px"><b>Your notes:</b> '+esc(b.notes)+'</p>':'')+hist+
+   '<div class="field"><label class="f" for="qp">'+(revise?'New price (£)':'Agreed price (£)')+'</label><input id="qp" type="number" min="0" inputmode="decimal" placeholder="Type the total you agreed" value="'+esc(draft.price)+'"><p class="hint">You type the price. The system never suggests one.</p></div>'+
+   (revise?'<div class="field"><label class="f" for="qn">Why did it change? (optional)</label><input id="qn" value="'+esc(draft.note)+'" placeholder="For example: asked for a lower price"></div>':'<div class="field"><label class="f" for="qv">The quote is valid for</label><select id="qv">'+[7,14,30].map(v=>'<option value="'+v+'"'+(+draft.valid===v?' selected':'')+'>'+v+' days</option>').join('')+'</select></div>')+
+   '<div class="field"><label class="f" for="qm">Message to the customer</label><textarea id="qm">'+esc(draft.msg)+'</textarea></div>'+(draft.err?'<p class="err" role="alert">'+esc(draft.err)+'</p>':'')+
+   '<div class="acts2"><button class="btn pri" type="button" data-a="confirmquote" data-id="'+b.id+'">'+ico('mail','s')+'Send the '+(revise?'new price':'quote')+'</button><button class="btn" type="button" data-a="preview" data-id="'+b.id+'">See what they will see</button></div>');
+}
+function sPay(b){
+  const c=cust(b.cid),pr=priceOf(b),left=Math.max(0,pr-paidOf(b)),def=sheet.kind||(paidOf(b)===0?'Deposit':'Final payment');
+  return shell('Record a payment',esc(c.name)+' · '+money(left)+' left (sample)','<div class="field"><label class="f" for="pa">Amount received (£)</label><input id="pa" type="number" min="0" inputmode="decimal"></div><div class="field"><p class="f">What is it for?</p><div class="choice">'+['Deposit','Part payment','Final payment'].map(x=>'<label><input type="radio" name="pk" value="'+x+'"'+(x===def?' checked':'')+'>'+x+'</label>').join('')+'</div></div><div class="field"><p class="f">How did they pay?</p><div class="choice">'+['Bank transfer','Cash','Online payment'].map((x,i)=>'<label><input type="radio" name="pm" value="'+x+'"'+(i===0?' checked':'')+'>'+x+'</label>').join('')+'</div></div><div class="field"><label class="f" for="pd">Date received</label><input id="pd" type="date" value="'+S.today+'"></div><p class="err" id="perr" hidden></p>'+sheetBtns('savepay','Save the payment',' data-id="'+b.id+'"'));
+}
+function sFinal(b){
+  return shell('Final payment date',esc(cust(b.cid).name),'<p class="muted">By default the final payment is asked for after the event. You can choose a date for this event instead.</p><div class="field" style="margin-top:14px"><label class="f" for="fd">Final payment due on</label><input id="fd" type="date" value="'+esc(b.finalDue||'')+'"><p class="hint">Leave empty for “after the event”.</p></div>'+sheetBtns('savefinal','Save',' data-id="'+b.id+'"'));
+}
+const TYPES=['Wedding','Nepali wedding','Birthday','Anniversary','Baby shower','Christmas party','Corporate event','Themed event','Something else'];
+const SRCS=['WhatsApp','Phone call','Website form','Facebook','Instagram','Email','Referral','Other'];
+function sNew(){
+  return shell('New enquiry','New','<div class="field"><label class="f" for="nn">Their name *</label><input id="nn" autocomplete="off"></div><div class="field"><label class="f" for="np">Phone or WhatsApp</label><input id="np" type="tel" inputmode="tel"></div><div class="field"><label class="f" for="ne">Email</label><input id="ne" type="email" inputmode="email"></div><div class="field"><label class="f" for="ns">How did they get in touch?</label><select id="ns">'+SRCS.map(s=>'<option>'+s+'</option>').join('')+'</select></div><div class="field"><label class="f" for="nt">Type of event</label><select id="nt">'+TYPES.map(s=>'<option>'+s+'</option>').join('')+'</select></div><div class="field"><label class="f" for="nd">Event date *</label><input id="nd" type="date"></div><div class="field"><label class="f" for="nv">Venue or area</label><input id="nv"></div><div class="field"><label class="f" for="ng">Guests (about)</label><input id="ng" type="number" min="0" inputmode="numeric"></div><div class="field"><label class="f" for="nx">Notes</label><textarea id="nx" placeholder="What did they ask for?"></textarea></div><p class="err" id="nerr" hidden></p>'+sheetBtns('savenew','Save the enquiry'));
+}
+function sEdit(b){
+  return shell('Change event details',esc(cust(b.cid).name),'<div class="field"><label class="f" for="et">Type of event</label><select id="et">'+TYPES.map(s=>'<option'+(s===b.type?' selected':'')+'>'+s+'</option>').join('')+'</select></div><div class="field"><label class="f" for="ed">Event date</label><input id="ed" type="date" value="'+b.date+'"></div><div class="field"><label class="f" for="ev">Venue</label><input id="ev" value="'+esc(b.venue)+'"></div><div class="field"><label class="f" for="eg">Guests (about)</label><input id="eg" type="number" min="0" value="'+esc(b.guests)+'"></div><div class="field"><label class="f" for="es">Set-up time</label><input id="es" value="'+esc(b.setup)+'" placeholder="For example: Fri from 18:00"></div>'+sheetBtns('saveedit','Save',' data-id="'+b.id+'"'));
+}
+function sCedit(c){
+  return shell(c?'Change contact details':'Add a customer','','<div class="field"><label class="f" for="cn">Name *</label><input id="cn" value="'+esc(c?c.name:'')+'"></div><div class="field"><label class="f" for="cp">Phone or WhatsApp</label><input id="cp" type="tel" value="'+esc(c?c.phone:'')+'"></div><div class="field"><label class="f" for="ce">Email</label><input id="ce" type="email" value="'+esc(c?c.email:'')+'"></div><p class="err" id="cerr" hidden></p>'+sheetBtns('savecust','Save',c?' data-id="'+c.id+'"':''));
+}
+function sItem(it){
+  return shell(it?'Change '+esc(it.n):'Add an item','Stock','<div class="field"><label class="f" for="in">Name</label><input id="in" value="'+esc(it?it.n:'')+'"></div><div class="field"><label class="f" for="io">How many do you own?</label><input id="io" type="number" min="0" value="'+(it?it.own:'')+'"></div><div class="field"><label class="f" for="ir">How many are being repaired?</label><input id="ir" type="number" min="0" value="'+(it?it.rep:0)+'"><p class="hint">These are not counted as free.</p></div><p class="err" id="ierr" hidden></p>'+sheetBtns('saveitem','Save',it?' data-id="'+it.id+'"':''));
+}
+function sMember(){
+  return shell('Add a team member','Team','<div class="field"><label class="f" for="mn">Name *</label><input id="mn"></div><div class="field"><p class="f">Role</p><div class="choice"><label><input type="radio" name="mr" value="crew" checked>Crew</label><label><input type="radio" name="mr" value="coord">Coordinator</label></div></div><p class="err" id="mnerr" hidden></p>'+sheetBtns('savemember','Save'));
+}
+function sCrew(b){
+  if(!draft)draft={coord:b.coord,crew:b.crew.slice()};
+  const row=t=>{const bz=busyOn(b.date,t.id,b.id);return '<label class="tick" style="min-height:52px"><input type="checkbox" data-crewpick="'+t.id+'"'+(draft.crew.includes(t.id)?' checked':'')+'>'+av(t.name)+'<span style="flex:1"><b>'+esc(t.name)+'</b> <span class="muted small">'+esc(t.role)+'</span></span>'+(bz.length?'<span class="tag warn">Busy: '+esc(cust(bz[0].cid).name)+'</span>':'')+'</label>'};
+  return shell('Coordinator and crew',esc(cust(b.cid).name)+' · '+fmt(b.date),'<div class="field"><label class="f" for="cs">Coordinator</label><select id="cs"><option value="">Not chosen yet</option>'+S.team.filter(t=>t.kind==='coord').map(t=>'<option value="'+t.id+'"'+(draft.coord===t.id?' selected':'')+'>'+esc(t.name)+'</option>').join('')+'</select><p class="hint">One person looks after this event from start to finish.</p></div><div class="field"><p class="f">Crew</p><div>'+S.team.map(row).join('')+'</div></div>'+sheetBtns('savecrew','Save',' data-id="'+b.id+'"'));
+}
+function sSearch(){
+  return shell('Search or jump to…','','<label class="sr" for="gq">Search</label><div class="search"><span aria-hidden="true">'+ico('search')+'</span><input id="gq" type="search" placeholder="Type a name, venue or event type" autocomplete="off"></div><div id="gres" style="margin-top:14px">'+searchResults('')+'</div>');
+}
+function searchResults(q){
+  q=q.trim().toLowerCase();if(!q)return '<p class="muted">Try “Tenzin”, “Fleet” or “wedding”. Press Enter to open the first result.</p>';
+  const ev=S.b.filter(b=>(cust(b.cid).name+' '+b.type+' '+b.venue).toLowerCase().includes(q)).slice(0,6),cu=S.c.filter(c=>(c.name+c.email+c.phone).toLowerCase().includes(q)).slice(0,4);
+  return (ev.length?'<p class="eyebrow">Events</p><div class="list" style="margin-bottom:12px">'+ev.map(b=>'<button class="item" type="button" data-go="event/'+b.id+'"><h3>'+esc(cust(b.cid).name)+'</h3><p class="meta">'+esc(b.type)+' · '+fmt(b.date)+'</p></button>').join('')+'</div>':'')+(cu.length?'<p class="eyebrow">Customers</p><div class="list">'+cu.map(c=>'<button class="item" type="button" data-go="customer/'+c.id+'"><h3>'+esc(c.name)+'</h3><p class="meta">'+esc(c.phone)+'</p></button>').join('')+'</div>':'')||'<p class="note">No one matches.</p>';
+}
+function sBell(){
+  const late=allTasks().filter(t=>t.urg>=2);
+  return shell('Needs attention','',(late.length?'<div class="list">'+late.map(t=>'<button class="item" type="button" data-go="event/'+t.bid+'"><h3>'+esc(t.t)+'</h3><p class="meta">'+esc(t.why)+'</p></button>').join('')+'</div>':'<p>Nothing is late. Well done.</p>')+'<div class="acts2"><button class="btn" type="button" data-go="today">Go to Today</button></div>');
+}
+function sNewMenu(){
+  return shell('Add something new','','<div class="menu"><button class="btn" type="button" data-a="new">'+ico('inbox','s')+'New enquiry</button><button class="btn" type="button" data-a="newcust">'+ico('users','s')+'New customer</button><button class="btn" type="button" data-a="sitem">'+ico('box','s')+'New stock item</button><button class="btn" type="button" data-a="newmember">'+ico('crew','s')+'New team member</button></div>');
+}
+function sMore(){
+  return shell('More','','<div class="menu"><button class="btn" type="button" data-go="team">'+ico('crew','s')+'Team</button><button class="btn" type="button" data-go="stock">'+ico('box','s')+'Stock</button>'+(isOwner()?'<button class="btn" type="button" data-go="money">'+ico('pound','s')+'Money</button><button class="btn" type="button" data-go="reports">'+ico('chart','s')+'Reports</button>':'')+'<button class="btn" type="button" data-a="demo">'+ico('sliders','s')+'Demo controls</button></div>');
+}
+function sDate(){
+  return shell('Is a date free?','','<label class="f" for="dc">Pick a date</label><input id="dc" type="date" value="'+esc(sheet.date||'')+'"><div id="dcr" aria-live="polite">'+dateResult(sheet.date||'')+'</div>');
+}
+function dateResult(d){
+  if(!d)return '<p class="hint" style="margin-top:12px">For example, when a customer asks “Are you free on that day?”</p>';
+  const on=S.b.filter(b=>!b.lost&&b.date===d&&(confirmed(b)||(b.quote&&b.quote.sent))),free=S.team.filter(t=>!busyOn(d,t.id).length).length;
+  return (on.length?'<p style="margin-top:12px"><span class="tag warn">'+on.length+' already</span> On '+fmt(d)+':</p><ul>'+on.map(b=>'<li>'+esc(cust(b.cid).name)+', '+esc(b.type)+' ('+(confirmed(b)?'confirmed':'quote sent')+')</li>').join('')+'</ul>':'<p style="margin-top:12px"><span class="tag ok">Free</span> No events booked on '+fmt(d)+'.</p>')+'<p style="margin-top:8px">'+free+' of '+S.team.length+' team members are free that day.</p><div class="row" style="margin-top:10px"><button class="btn sm" type="button" data-a="stockon" data-k="'+d+'">Decor free that day</button><button class="btn sm" type="button" data-a="teamon" data-k="'+d+'">Who is free</button></div>';
+}
+function sDemo(){
+  return shell('Demo controls','Only for the demo','<h3>Who is using it?</h3><p class="hint">Staff do not see money, reports or payment amounts.</p><div class="seg" role="group" aria-label="Viewing as" style="margin-top:8px"><button type="button" data-a="role" data-k="staff" aria-pressed="'+(S.role==='staff')+'">Staff</button><button type="button" data-a="role" data-k="owner" aria-pressed="'+(S.role==='owner')+'">Owner</button></div>'+
+   '<h3 style="margin-top:22px">Pretend today is</h3><p style="font-size:1.2rem;font-weight:600">'+fmtLong(S.today)+'</p><p class="hint">Move forward to see events finish and review requests go out by themselves.</p><div class="row" style="margin-top:8px"><button class="btn sm" type="button" data-a="clock" data-k="1">+1 day</button><button class="btn sm" type="button" data-a="clock" data-k="7">+7 days</button></div>'+
+   '<h3 style="margin-top:22px">Website form</h3><p class="hint">See what happens when a customer fills in the form on the Saino website.</p><button class="btn sm" style="margin-top:8px" type="button" data-a="simform">Pretend a website enquiry arrives</button>'+
+   '<h3 style="margin-top:22px">Start again</h3><p class="hint">Puts back the sample data and the date '+fmt(T0)+' 2026.</p>'+(sheet.ask?'<div class="note" style="margin-top:8px"><p>Start again? Everything changed in this demo is cleared.</p><div class="row" style="margin-top:10px"><button class="btn sm pri" type="button" data-a="reset">Yes, start again</button><button class="btn sm" type="button" data-a="resetno">Cancel</button></div></div>':'<button class="btn sm" style="margin-top:8px" type="button" data-a="resetask">Start again</button>')+'<div class="acts2"><button class="btn" type="button" data-a="close">Done</button></div>');
+}
+
+/* =================== customer's page =================== */
+let clientB=null,clientPreview=false;
+function openClient(b,preview){clientB=b;clientPreview=!!preview;if(!opener)opener=document.activeElement;drawClient();$('#client').classList.add('on');document.body.style.overflow='hidden';const t=$('#cl-t');if(t)t.focus()}
+function closeClient(){$('#client').classList.remove('on');$('#client').innerHTML='';clientB=null;if(!sheet)document.body.style.overflow='';if(sheet)drawSheet(true);else if(opener&&document.contains(opener)){opener.focus();opener=null}}
+function drawClient(){
+  const b=clientB,c=cust(b.cid),pv=clientPreview;
+  const price=pv?+draft.price:priceOf(b),sent=pv?S.today:(b.quote?b.quote.sent:S.today),valid=pv?+(draft.valid||14):(b.quote?b.quote.valid:14),msg=pv?draft.msg:'',acc=!pv&&agreed(b);
+  const its=Object.keys(b.items);
+  $('#client').innerHTML='<div class="cbar"><span>Demo: this is the page '+esc(greetN(c))+' opens from the link'+(pv?' (preview)':'')+'.</span><button type="button" data-a="closeclient">Back to Saino Studio</button></div><div class="cpage"><div class="card"><p class="eyebrow">Saino Events · Wedding and event decor</p><h1 id="cl-t" tabindex="-1">For '+esc(c.name)+'</h1><p class="muted" style="margin-top:6px">'+esc(b.type)+' · '+fmtLong(b.date)+(b.venue?' · '+esc(b.venue):'')+'</p>'+
+   '<h2 style="margin-top:20px">Your design</h2><p style="margin-top:6px">'+(b.design.style?esc(b.design.style):'<span class="muted">Style notes to be added.</span>')+'</p><div style="margin-top:10px">'+(its.length?its.map(k=>'<div class="qline"><span>'+esc(item(k).n)+'</span><span>× '+b.items[k]+'</span></div>').join(''):'<p class="muted">Items to be added.</p>')+'</div>'+
+   (price>0?'<h2 style="margin-top:22px">Your quote</h2>'+(msg?'<p style="margin-top:6px">'+esc(msg)+'</p>':'')+'<div class="qtotal"><span>Total</span><span>'+money(price)+'</span></div><p class="hint">Valid until '+fmt(addDays(sent,valid))+'. Terms and payment details come from Sajjan and Deepan.</p>':'<p class="note" style="margin-top:18px">The quote will follow once you have had a look at the design.</p>')+
+   (acc?'<p class="note" style="margin-top:18px">'+ico('check')+' You accepted this quote on '+fmt(b.quote.agreed)+'. Thank you! We will be in touch about the deposit.</p>':(price>0?'<div class="acts2"><button class="btn pri" type="button" data-a="accept"'+(pv?' disabled title="This is a preview"':'')+'>'+ico('check','s')+'Accept this quote</button><button class="btn" type="button" data-a="ask"'+(pv?' disabled':'')+'>Ask a question</button></div>':''))+'</div></div>';
+}
+
+/* =================== undo + toast =================== */
+let toastTimer=null,undoFn=null;
+function toast(msg,undo){const t=$('#toast');undoFn=undo||null;t.innerHTML='<span>'+esc(msg)+'</span>'+(undo?'<button type="button" data-a="undo">Undo</button>':'');t.classList.add('on');clearTimeout(toastTimer);toastTimer=setTimeout(()=>{t.classList.remove('on');undoFn=null},undo?9000:4500)}
+function act(msg,fn){const snap=JSON.stringify(S);fn();save();render();toast(msg,()=>{S=JSON.parse(snap);save();render();toast('Undone. It is back as it was.')})}
+
+/* =================== frame + render =================== */
+const TOPK={today:'today',enquiries:'enquiries',events:'events',event:'events',day:'events',customers:'customers',customer:'customers',team:'team',stock:'stock',money:'money',reports:'money'};
+const TITLE={today:'Today',enquiries:'Enquiries',events:'Events',event:'Event',day:'Event-day sheet',customers:'Customers',customer:'Customer',team:'Team',stock:'Stock',money:'Money',reports:'Reports'};
+function readHash(){const h=(location.hash||'#today').slice(1).split('/');route=h[0]||'today';rid=h[1]||'';if(!TOPK[route])route='today'}
+function drawFrame(){
+  const cur=TOPK[route],own=isOwner(),nEnq=S.b.filter(b=>!b.lost&&!b.replied).length;
+  const sn=(k,l,ic,cnt)=>'<button class="sn" type="button" data-go="'+k+'"'+(cur===k?' aria-current="page"':'')+'>'+ico(ic)+'<span>'+l+'</span>'+(cnt?'<b class="cnt" aria-label="'+cnt+' need attention">'+cnt+'</b>':'')+'</button>';
+  const up=S.b.filter(b=>confirmed(b)&&!isPast(b)).sort((a,b)=>a.date<b.date?-1:1).slice(0,4);
+  $('#side').innerHTML='<div class="ws"><span class="logo" aria-hidden="true">S</span><b>Saino Events</b></div>'+sn('today','Today','home',allTasks().filter(t=>t.urg>=2).length)+sn('enquiries','Enquiries','inbox',nEnq)+sn('events','Events','board')+sn('customers','Customers','users')+sn('team','Team','crew')+sn('stock','Stock','box')+
+    (own?'<p class="sg">OWNERS</p>'+sn('money','Money','pound')+sn('reports','Reports','chart'):'')+
+    '<p class="sg">NEXT EVENTS</p>'+(up.length?up.map(b=>'<button class="sn ev" type="button" data-go="event/'+b.id+'">'+tile(b.type)+'<span style="min-width:0;flex:1"><span style="display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(cust(b.cid).name)+'</span><small>'+fmt(b.date)+'</small></span><i class="sdot '+(SMETA[stage(b)][1])+'"></i></button>').join(''):'<p class="muted small" style="margin:0 10px">None yet.</p>')+
+    '<div class="sp"></div><button class="sn" type="button" data-a="demo">'+ico('sliders')+'<span>Demo controls</span></button><div class="sn" style="cursor:default" aria-label="Signed in as"><span class="avbtn" style="width:34px;height:34px;font-size:16px">'+(own?'S':'R')+'</span><span style="min-width:0"><span style="display:block">'+(own?'Sajjan':'Rajan S.')+'</span><small class="muted" style="font:400 16px Jost,sans-serif">'+(own?'Owner view':'Staff view')+'</small></span></div>';
+  const t=TITLE[route],sub=route==='event'||route==='customer'||route==='day';
+  const parent=route==='customer'?['customers','Customers']:['events','Events'];
+  const nm=route==='customer'?(S.c.find(c=>c.id===rid)||{}).name:(bk(rid)?cust(bk(rid).cid).name:'');
+  $('#top').innerHTML='<div class="crumbs">'+(sub?'<button class="c1" type="button" data-go="'+parent[0]+'">'+parent[1]+'</button><span class="muted" aria-hidden="true">/</span><span class="c2">'+esc(route==='day'?'Event-day sheet':nm||t)+'</span>':'<span class="c2">'+t+'</span>')+'</div>'+
+    '<div class="topr"><button class="srch" type="button" data-a="search" aria-label="Search or jump to">'+ico('search','s')+'<span>Search or jump to…</span><kbd>/</kbd></button><button class="ibtn sm-only" type="button" data-a="search" aria-label="Search">'+ico('search')+'</button>'+
+    '<button class="ibtn" type="button" data-a="bell" aria-label="Needs attention'+(allTasks().some(t=>t.urg>=2)?' (some things are late)':'')+'">'+ico('bell')+(allTasks().some(t=>t.urg>=2)?'<span class="dot"></span>':'')+'</button>'+
+    '<button class="btn pri sm" type="button" data-a="newmenu" aria-label="Add something new" style="padding:0 14px">'+ico('plus','s')+'<span>New</span></button><button class="avbtn" type="button" data-a="demo" aria-label="Demo controls">'+(own?'S':'R')+'</button></div>';
+  const bn=[['today','Today','home',allTasks().filter(t=>t.urg>=2).length],['enquiries','Enquiries','inbox',nEnq],['events','Events','board'],['customers','Customers','users']];
+  $('#bnav').innerHTML=bn.map(n=>'<button type="button" data-go="'+n[0]+'"'+(cur===n[0]?' aria-current="page"':'')+'>'+ico(n[2],'l')+'<span>'+n[1]+'</span>'+(n[3]?'<b class="cnt" aria-label="'+n[3]+' need attention">'+n[3]+'</b>':'')+'</button>').join('')+'<button type="button" data-a="more"'+(['team','stock','money'].includes(cur)?' aria-current="page"':'')+'>'+ico('more','l')+'<span>More</span></button>';
+}
+let lastKey='';
+function render(){
+  readHash();
+  const m=$('#main'),key=route+'/'+rid;
+  if(!isOwner()&&(route==='money'||route==='reports')){/* staff see the owners-only notice */}
+  let h='';
+  if(route==='today')h=vToday();else if(route==='enquiries')h=vEnquiries();else if(route==='events')h=vEvents();else if(route==='event')h=vEvent(bk(rid));
+  else if(route==='customers')h=vCustomers();else if(route==='customer')h=vCustomer(S.c.find(c=>c.id===rid));else if(route==='team')h=vTeam();
+  else if(route==='stock')h=vStock();else if(route==='money')h=vMoney();else if(route==='reports')h=vReports();else if(route==='day')h=vDay(bk(rid));
+  const ae=document.activeElement,aid=ae&&m.contains(ae)&&ae.id&&(ae.tagName==='TEXTAREA'||ae.tagName==='INPUT')?ae.id:null,sel=aid&&ae.selectionStart!=null?[ae.selectionStart,ae.selectionEnd]:null;
+  m.innerHTML=h;drawFrame();
+  document.title=TITLE[route]+' · Saino Events Studio (demo)';
+  if(key!==lastKey){lastKey=key;window.scrollTo(0,0);const t=$('#pg-t');if(t&&!sheet)t.focus({preventScroll:true})}
+  else if(aid){const el=document.getElementById(aid);if(el){el.focus({preventScroll:true});if(sel)try{el.setSelectionRange(sel[0],sel[1])}catch(e){}}}
+  if(sheet)drawSheet(false);
+}
+const go=to=>{if(location.hash==='#'+to)render();else location.hash=to};
+window.addEventListener('hashchange',()=>{if(sheet)closeSheet();render()});
+
+/* email fallback when no email app is set up */
+const gmailUrl=em=>'https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(em);
+const outlookUrl=em=>'https://outlook.live.com/mail/0/deeplink/compose?to='+encodeURIComponent(em);
+document.addEventListener('click',e=>{
+  const ml=e.target.closest('a[href^="mailto:"]');if(!ml)return;
+  const em=decodeURIComponent(ml.getAttribute('href').slice(7));let left=false;const mark=()=>{left=true};
+  window.addEventListener('blur',mark,{once:true});document.addEventListener('visibilitychange',mark,{once:true});
+  try{navigator.clipboard.writeText(em).catch(()=>{})}catch(x){}
+  toast('Opening your email app for '+em+'…');
+  setTimeout(()=>{window.removeEventListener('blur',mark);document.removeEventListener('visibilitychange',mark);if(left||document.hidden)return;
+    const w=window.open(gmailUrl(em),'_blank');
+    if(w){try{w.opener=null}catch(x){}toast('No email app opened, so Gmail opened in a new tab. The address is also copied.')}
+    else openSheet('mailweb','',{em})},1500);
+});
+
+/* =================== clicks =================== */
+function readCompose(){if(!draft)return;const ch=$('input[name=ch]:checked');if(ch)draft.ch=ch.value;const m=$('#msg');if(m)draft.msg=m.value}
+function readQuote(){if(!draft)return;const p=$('#qp');if(p)draft.price=p.value;const v=$('#qv');if(v)draft.valid=v.value;const n=$('#qn');if(n)draft.note=n.value;const m=$('#qm');if(m)draft.msg=m.value}
+document.addEventListener('click',e=>{
+  const g=e.target.closest('[data-go]');
+  if(g&&!e.target.closest('[data-a]')){e.preventDefault();if(sheet)closeSheet();if($('#client').classList.contains('on'))closeClient();showAll=false;if(g.dataset.view)evView=g.dataset.view;go(g.dataset.go);return}
+  const el=e.target.closest('[data-a]');if(!el)return;
+  const a=el.dataset.a,id=el.dataset.id,k=el.dataset.k,b=id?bk(id):null;
+  if(a==='close')return closeSheet();
+  if(a==='help'){helpOpen[k]=!helpOpen[k];return render()}
+  if(a==='showall'){showAll=!showAll;return render()}
+  if(a==='jtab'){jobTab=k;showAll=false;return render()}
+  if(a==='demo'){if(sheet)closeSheet();return openSheet('demo','')}
+  if(a==='new'){if(sheet)closeSheet();return openSheet('new','')}
+  if(a==='newcust'){if(sheet)closeSheet();return openSheet('newcust','')}
+  if(a==='newmember'){if(sheet)closeSheet();return openSheet('newmember','')}
+  if(a==='sitem'){const was=!!sheet;if(sheet)closeSheet();return openSheet('sitem',id||'')}
+  if(a==='search')return openSheet('search','');
+  if(a==='bell')return openSheet('bell','');
+  if(a==='newmenu')return openSheet('newmenu','');
+  if(a==='more')return openSheet('more','');
+  if(a==='datechk')return openSheet('datechk','',{date:''});
+  if(a==='compose')return openSheet('compose',id,{kind:k});
+  if(a==='meet'||a==='edit'||a==='cedit'||a==='lost'||a==='crew'||a==='finaldue')return openSheet(a,id||'');
+  if(a==='pay')return openSheet('pay',id,{kind:k||''});
+  if(a==='quote')return openSheet('quote',id);
+  if(a==='priceedit')return openSheet('priceedit',id);
+  if(a==='day'){if(sheet)closeSheet();return go('day/'+id)}
+  if(a==='tab'){etab=el.dataset.tab||'items';if(sheet)closeSheet();if(route==='event'&&rid===id){return render()}lastEid=id;go('event/'+id);etab=el.dataset.tab||'items';return}
+  if(a==='etab'){etab=k;return render()}
+  if(a==='print')return window.print();
+  if(a==='client')return openClient(b,false);
+  if(a==='preview'){readQuote();if(!(+draft.price>0)){draft.err='Type the price first.';return drawSheet(false)}return openClient(b,true)}
+  if(a==='closeclient')return closeClient();
+  if(a==='undo'){const f=undoFn;undoFn=null;$('#toast').classList.remove('on');if(f)f();return}
+  if(a==='evview'){evView=k;return render()}
+  if(a==='ef'){ef=k;return render()}
+  if(a==='calday'){calSel=k;return render()}
+  if(a==='calm'){const [y,m]=calM.split('-').map(Number),d=new Date(y,m-1+(+k),1,12);calM=ymd(d).slice(0,7);calSel=calM+'-01';return render()}
+  if(a==='stockon'){stockDate=k;if(sheet)closeSheet();return go('stock')}
+  if(a==='teamon'){tDate=k;if(sheet)closeSheet();return go('team')}
+  if(a==='snooze')return act('Okay. This will come back in 2 days.',()=>{b.snooze[k]=addDays(S.today,2)});
+  if(a==='replied')return act('Marked as replied.',()=>{b.replied=S.today;log(b,'Replied by phone')});
+  if(a==='held')return act('Meeting marked as done. Next: send the design.',()=>{b.meet.held=true;if(days(S.today,b.meet.date)>0)b.meet.date=S.today;if(!b.replied)b.replied=S.today;log(b,'Meeting held')});
+  if(a==='agree')return act(cust(b.cid).name+' agreed the price. Next: the deposit.',()=>{b.quote.agreed=S.today;log(b,'Price agreed'+(k==='phone'?' by phone':''))});
+  if(a==='itemsready')return act(b.itemsReady?'The item list is open again.':'Item list marked ready.',()=>{b.itemsReady=!b.itemsReady;log(b,b.itemsReady?'Item list marked ready':'Item list reopened')});
+  if(a==='gotreview')return act('Review marked as received. Thank you!',()=>{b.review.received=S.today;log(b,'Google review received')});
+  if(a==='unlost')return act('Brought back.',()=>{b.lost=false;log(b,'Brought back')});
+  if(a==='dolost'){closeSheet();return act('Closed. You can bring it back from the event.',()=>{b.lost=true;log(b,'Marked as not going ahead')})}
+  if(a==='idel'){return act('Item removed.',()=>{delete b.items[k]})}
+  if(a==='confirmsend'){readCompose();if(!draft.msg.trim())return;draft.confirm=true;return drawSheet(true)}
+  if(a==='unconfirm'){draft.confirm=false;return drawSheet(true)}
+  if(a==='dosend'){const bb=bk(sheet.id),kind=sheet.kind,ch=draft.ch,nm=cust(bb.cid).name;closeSheet();
+    return act('Sent to '+nm+' by '+ch+'. (Demo: nothing was really sent.)',()=>{
+      if(kind==='reply')bb.replied=S.today;
+      if(kind==='design'){bb.design.sent=S.today;if(!bb.replied)bb.replied=S.today}
+      if(kind==='qrem'){bb.snooze.chk=addDays(S.today,3)}
+      if(kind==='dep')bb.snooze.dep=addDays(S.today,3);
+      if(kind==='fin')bb.snooze.fin=addDays(S.today,3);
+      if(kind==='rev')bb.review={sent:S.today,received:null};
+      if(kind==='revrem')bb.snooze.rev=addDays(S.today,14);
+      log(bb,KIND[kind].title+' sent by '+ch)})}
+  if(a==='savemeet'){const how=($('input[name=how]:checked')||{}).value,d=$('#md').value,t=$('#mt').value,er=$('#merr');
+    if(!d||!t){er.hidden=false;er.textContent='Please choose a date and a time.';return}
+    closeSheet();return act('Meeting saved for '+fmt(d)+' at '+t+'.',()=>{const held=b.meet&&b.meet.held;b.meet={date:d,time:t,how,held:!!held};if(!b.replied)b.replied=S.today;log(b,'Meeting booked: '+fmt(d)+' at '+t+', '+how)})}
+  if(a==='confirmquote'){readQuote();if(!(+draft.price>0)){draft.err='Type the price.';return drawSheet(false)}draft.err='';draft.confirm=true;return drawSheet(true)}
+  if(a==='dosendquote'){const rv=sheet.k==='priceedit',pr=+draft.price,note=draft.note,valid=+draft.valid,nm=cust(b.cid).name;closeSheet();
+    return act((rv?'New price sent to ':'Quote sent to ')+nm+'. (Demo: nothing was really sent.)',()=>{
+      if(rv){b.quote.versions.push({price:pr,date:S.today,note:note||'Price changed'});log(b,'Price changed to '+money(pr))}
+      else{b.quote={versions:[{price:pr,date:S.today,note:''}],sent:S.today,valid,agreed:null};log(b,'Quote sent: '+money(pr))}})}
+  if(a==='accept'){const bb=clientB,snap=JSON.stringify(S);bb.quote.agreed=S.today;log(bb,'Customer accepted the quote online');save();drawClient();render();
+    toast('Accepted. '+cust(bb.cid).name+' agreed the price.',()=>{S=JSON.parse(snap);save();clientB=bk(bb.id);drawClient();render()});return}
+  if(a==='ask')return toast('In the real system this opens a message to Saino Events.');
+  if(a==='savepay'){const amt=+$('#pa').value,er=$('#perr');if(!(amt>0)){er.hidden=false;er.textContent='Type the amount you received.';return}
+    const pm=($('input[name=pm]:checked')||{}).value,pk=($('input[name=pk]:checked')||{}).value,pd=$('#pd').value||S.today;closeSheet();
+    return act('Payment of '+money(amt)+' saved.',()=>{b.pays.push({amt,method:pm,date:pd,kind:pk});log(b,pk+' recorded: '+money(amt)+', '+pm)})}
+  if(a==='savefinal'){const v=$('#fd').value||null;closeSheet();return act(v?'Final payment date saved.':'Final payment is due after the event.',()=>{b.finalDue=v;log(b,v?'Final payment date set: '+fmt(v):'Final payment set to after the event')})}
+  if(a==='savenew'){const nm=$('#nn').value.trim(),d=$('#nd').value,er=$('#nerr');
+    if(!nm||!d){er.hidden=false;er.textContent='Please add their name and the event date.';return}
+    const cid='c'+(S.nextId++),bid='b'+(S.nextId++);
+    S.c.push({id:cid,name:nm,phone:$('#np').value.trim(),email:$('#ne').value.trim()});
+    S.b.push({id:bid,cid,type:$('#nt').value,date:d,flex:false,venue:$('#nv').value.trim(),guests:+$('#ng').value||0,src:$('#ns').value,rec:S.today,replied:null,meet:null,design:{style:'',sent:null},items:{},itemsReady:false,quote:null,coord:'',crew:[],pays:[],finalDue:null,review:null,lost:false,form:null,notes:$('#nx').value.trim(),pack:{},issue:'',snooze:{},setup:'',log:[{d:S.today,t:'Enquiry added from '+$('#ns').value}]});
+    closeSheet();save();go('event/'+bid);toast('Enquiry saved. Next: reply to '+nm+'.');return}
+  if(a==='saveedit'){const nb={type:$('#et').value,date:$('#ed').value||b.date,venue:$('#ev').value.trim(),guests:+$('#eg').value||0,setup:$('#es').value.trim()};closeSheet();return act('Event details saved.',()=>Object.assign(b,nb))}
+  if(a==='savecust'){const n=$('#cn').value.trim(),er=$('#cerr');if(!n){er.hidden=false;er.textContent='The name cannot be empty.';return}
+    const nv={name:n,phone:$('#cp').value.trim(),email:$('#ce').value.trim()};closeSheet();
+    if(id){const c=S.c.find(x=>x.id===id);return act('Contact details saved.',()=>Object.assign(c,nv))}
+    return act('Customer added.',()=>{S.c.push(Object.assign({id:'c'+(S.nextId++)},nv))})}
+  if(a==='saveitem'){const n=$('#in').value.trim(),own=parseInt($('#io').value,10),rep=parseInt($('#ir').value,10)||0,er=$('#ierr');
+    if(!n||!(own>=0)){er.hidden=false;er.textContent='Add a name and how many you own.';return}
+    if(rep>own){er.hidden=false;er.textContent='You cannot repair more than you own.';return}
+    closeSheet();return act(id?'Stock item saved.':'Item added to stock.',()=>{if(id)Object.assign(S.items.find(i=>i.id===id),{n,own,rep});else S.items.push({id:'i'+(S.nextId++),n,own,rep})})}
+  if(a==='savemember'){const n=$('#mn').value.trim(),er=$('#mnerr');if(!n){er.hidden=false;er.textContent='Please add a name.';return}
+    const kind=($('input[name=mr]:checked')||{}).value||'crew';closeSheet();return act('Team member added.',()=>{S.team.push({id:'t'+(S.nextId++),name:n,role:kind==='coord'?'Coordinator':'Crew',kind})})}
+  if(a==='savecrew'){const co=$('#cs').value,cr=draft.crew.slice();closeSheet();return act('Coordinator and crew saved.',()=>{b.coord=co;b.crew=cr;log(b,'Crew chosen: '+(cr.map(t=>(member(t)||{}).name).join(', ')||'none')+(co?'. Coordinator: '+(member(co)||{}).name:''))})}
+  if(a==='role'){S.role=k;save();if(!isOwner()&&etab==='money')etab='over';render();return toast(k==='owner'?'Now showing the owner view.':'Now showing the staff view. Money and reports are hidden.')}
+  if(a==='clock'){S.today=addDays(S.today,+k);tick();save();render();return toast('The demo date is now '+fmtLong(S.today)+'.')}
+  if(a==='simform')return simForm();
+  if(a==='resetask'){sheet.ask=true;return drawSheet(false)}
+  if(a==='resetno'){sheet.ask=false;return drawSheet(false)}
+  if(a==='reset'){S=seed();save();closeSheet();jobTab='all';evView='board';ef='all';eq='';cq='';stockDate='';calM='';calSel='';showAll=false;helpOpen={};tDate='';etab='over';lastEid='';location.hash='today';render();return toast('The demo is back to the start.')}
+});
+function simForm(){
+  const cid='c'+(S.nextId++),bid='b'+(S.nextId++);
+  S.c.push({id:cid,name:'Anita G.',phone:'07700 900115',email:'anita.sample@example.com'});
+  S.b.push({id:bid,cid,type:'Nepali wedding',date:addDays(S.today,200),flex:false,venue:'',guests:150,src:'Website form',rec:S.today,replied:null,meet:null,design:{style:'',sent:null},items:{},itemsReady:false,quote:null,coord:'',crew:[],pays:[],finalDue:null,review:null,lost:false,notes:'',pack:{},issue:'',snooze:{},setup:'',
+    form:{contactBy:'WhatsApp',partner:'Roshan',booked:'Need help finding one',guestsBand:'100 to 200',services:['Full-service decoration','Lighting and drapery','Props and custom backdrops'],budget:'£5,000 to £10,000',style:'Ivory, gold and marigold orange',vision:'We are planning a Nepali wedding with a Mehendi night the evening before. We are worried the hall will look bare, and how early you can set up.',meetHow:'Video call',meetDay:addDays(S.today,4),meetTime:'Evening',heard:'Instagram'},
+    log:[{d:S.today,t:'Came in from the website form. Instant reply sent; Sajjan and Deepan told.'}]});
+  save();closeSheet();go('event/'+bid);
+  toast('New website enquiry from Anita G. An instant reply went to her and both founders were told. (Demo: nothing was really sent.)');
+}
+
+/* =================== typing and changes =================== */
+let notesT=null;
+document.addEventListener('input',e=>{
+  const t=e.target;
+  if(t.id==='eq'){eq=t.value;$('#elist').innerHTML=eventList();return}
+  if(t.id==='cq'){cq=t.value;$('#clist').innerHTML=custList();return}
+  if(t.id==='notes'){bk(t.dataset.id).notes=t.value;clearTimeout(notesT);notesT=setTimeout(save,300);return}
+  if(t.id==='dstyle'){bk(t.dataset.id).design.style=t.value;clearTimeout(notesT);notesT=setTimeout(save,300);return}
+  if(t.id==='issue'){bk(t.dataset.id).issue=t.value.trim();save();return}
+  if(t.id==='msg'&&draft){draft.msg=t.value;return}
+  if(t.id==='gq'){$('#gres').innerHTML=searchResults(t.value);return}
+});
+document.addEventListener('change',e=>{
+  const t=e.target;
+  if(t.id==='sd'){stockDate=t.value;return render()}
+  if(t.id==='tday'){tDate=t.value;$('#tfree').innerHTML=freeList(t.value||S.today);return}
+  if(t.id==='dc'){sheet.date=t.value;$('#dcr').innerHTML=dateResult(t.value);return}
+  if(t.id==='iadd'&&t.value){const b=bk(t.dataset.id);b.items[t.value]=1;save();return render()}
+  if(t.dataset&&t.dataset.iq){const b=bk(t.dataset.id);b.items[t.dataset.iq]=Math.max(1,parseInt(t.value,10)||1);save();return render()}
+  if(t.id==='cs'&&draft){draft.coord=t.value;return}
+  if(t.dataset&&t.dataset.crewpick&&draft){const id=t.dataset.crewpick;if(t.checked){if(!draft.crew.includes(id))draft.crew.push(id)}else draft.crew=draft.crew.filter(x=>x!==id);return}
+  if(t.name==='ch'&&draft){draft.ch=t.value;return}
+  if(t.dataset&&t.dataset.pack){const b=bk(t.dataset.id),k=t.dataset.k;b.pack[k]=b.pack[k]||{};b.pack[k][t.dataset.pack]=t.checked;save();return}
+  if(t.id==='issue'){render()}
+});
+document.addEventListener('keydown',e=>{
+  const typing=/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName);
+  if(e.key==='Escape'){if($('#client').classList.contains('on'))return closeClient();if(sheet)return closeSheet()}
+  if((e.key==='/'&&!typing&&!sheet)||(e.key==='k'&&(e.ctrlKey||e.metaKey))){e.preventDefault();if(!sheet)openSheet('search','');return}
+  if(e.key==='Enter'&&sheet&&sheet.k==='search'&&document.activeElement.id==='gq'){const f=$('#gres [data-go]');if(f){e.preventDefault();f.click()}return}
+  if(e.key==='Tab'&&sheet){const f=[...$('#layer').querySelectorAll('button,a[href],input,select,textarea,[tabindex]:not([tabindex="-1"])')].filter(x=>!x.disabled&&x.offsetParent!==null);if(!f.length)return;const first=f[0],last=f[f.length-1];
+    if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}
+});
+
+tick();save();render();
+</script>
+</body>
+</html>
