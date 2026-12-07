@@ -44,6 +44,29 @@ h1:focus,h2:focus{outline:none}
 .topr{display:flex;align-items:center;gap:8px}
 .ibtn{position:relative;display:grid;place-items:center;width:46px;height:46px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);cursor:pointer}
 .ibtn:hover{background:var(--fill)}
+.next{border-left:6px solid var(--gold)}
+.next.late{border-left-color:var(--danger)}
+.next h2{margin-top:4px;font-size:1.65rem}
+.nxact .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.nxact .acts .btn{flex:1 1 220px}
+.nxact .small{margin-top:4px}
+.nxact .link{margin-top:8px}
+.h-sm{margin-bottom:14px;font-size:1.15rem}
+.trow{display:grid;grid-template-columns:28px 1fr;gap:10px 12px;align-items:center;padding:18px 20px;border-bottom:1px solid var(--line)}
+.trow:last-child{border-bottom:0}
+.trow .tt{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.trow .btn{grid-column:2;justify-self:start}
+@media(min-width:600px){.trow{grid-template-columns:28px 1fr auto}.trow .btn{grid-column:auto}}
+.kpis.g2{grid-template-columns:repeat(2,1fr);margin-top:0}
+.kpis.g2 .kpi{padding:16px 18px}
+.kpis.g2 .kpi b{font-size:1.7rem}
+.fold{margin-top:20px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.fold>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:58px;padding:0 20px;font-weight:600;cursor:pointer;list-style:none}
+.fold>summary::-webkit-details-marker{display:none}
+.fold>summary::after{content:"+";font-size:1.5rem;font-weight:400;color:var(--m1)}
+.fold[open]>summary::after{content:"–"}
+.fold>div{padding:0 20px 22px}
+.helpfoot{margin-top:56px}
 .ibtn.ghost{border-color:transparent;background:transparent;color:var(--m1)}
 .ibtn.ghost[aria-expanded=true]{background:var(--ink-s);color:var(--ink)}
 .burger{display:grid}
@@ -132,8 +155,8 @@ main:focus{outline:none}
 .kpi .s{font-size:16px;color:var(--m1)}
 .kpi .s.red{color:var(--danger)}.kpi .s.ok{color:var(--ok)}.kpi .s.warn{color:var(--warn)}
 @media(min-width:900px){.kpis{grid-template-columns:repeat(4,1fr)}}
-.dash{display:grid;gap:28px;margin-top:28px}
-@media(min-width:1000px){.dash{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}}
+.dash{display:grid;gap:36px;margin-top:32px}
+@media(min-width:1000px){.dash{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}}
 .cardh{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:18px 20px;border-bottom:1px solid var(--line)}
 .cardh h2{font-size:1.3rem}
 .tabs{display:inline-flex;padding:3px;border-radius:9px;background:var(--fill);gap:2px;max-width:100%;overflow-x:auto}
@@ -551,47 +574,33 @@ const HELP={
   day:'Use this on the day. Tick each item when it goes into the van, and again when it comes back.'
 };
 function head(key,title,sub,acts){
-  const open=!!helpOpen[key];
-  return '<div class="head"><div style="min-width:0"><h1 id="pg-t" tabindex="-1">'+title+'</h1>'+(sub?'<p class="lead">'+sub+'</p>':'')+'</div><div class="acts">'+(acts||'')+
-   '<button class="ibtn ghost noprint" type="button" data-a="help" data-k="'+key+'" aria-expanded="'+open+'" aria-label="What is this screen for?">'+ico('help')+'</button></div></div>'+(open?'<p class="help">'+HELP[key]+'</p>':'');
+  return '<div class="head"><div style="min-width:0"><h1 id="pg-t" tabindex="-1">'+title+'</h1>'+(sub?'<p class="lead">'+sub+'</p>':'')+'</div>'+(acts?'<div class="acts">'+acts+'</div>':'')+'</div>';
 }
 const backBtn=(to,label)=>'<button class="link noprint" type="button" data-go="'+to+'" style="margin-bottom:6px">'+ico('back','s')+'&nbsp;'+label+'</button>';
-const kpi=(go,icon,label,num,sub,cls)=>'<button class="kpi" type="button" data-go="'+go+'"><span class="l">'+ico(icon,'s')+label+'</span><b>'+num+'</b><span class="s '+(cls||'')+'">'+sub+'</span></button>';
+const kpi=(go,icon,label,num,sub,cls)=>'<button class="kpi" type="button" data-go="'+go+'"><span class="l">'+label+'</span><b>'+num+'</b><span class="s '+(cls||'')+'">'+sub+'</span></button>';
 
 /* ----- Today ----- */
 function vToday(){
   const h=new Date().getHours(),hi=h<12?'Good morning':h<18?'Good afternoon':'Good evening',me=isOwner()?'Sajjan':'Rajan';
-  const ts=allTasks(),late=ts.filter(t=>t.urg>=2),wt=waiting();
+  const ts=allTasks(),late=ts.filter(t=>t.urg>=2),first=ts[0],rest=ts.slice(1),cap=showAll?rest:rest.slice(0,3);
   const need=S.b.filter(b=>!b.lost&&!b.replied),qw=S.b.filter(b=>!b.lost&&stage(b)==='quote'&&!agreed(b));
   const prepList=S.b.filter(b=>confirmed(b)&&!isPast(b)&&days(S.today,b.date)<=30&&!(b.itemsReady&&b.coord&&b.crew.length)).sort((a,b)=>a.date<b.date?-1:1);
   const due=S.b.filter(b=>!b.lost&&confirmed(b)&&isPast(b)&&leftOf(b)>0),dueSum=due.reduce((a,b)=>a+leftOf(b),0);
   const wk=S.b.filter(b=>confirmed(b)&&!isPast(b)&&days(S.today,b.date)<=7);
   const oldest=qw.length?Math.max(...qw.map(b=>days(lastTouch(b),S.today))):0;
-  let o='<div class="head"><div style="min-width:0"><p class="eyebrow">'+fmtLong(S.today)+'</p><h1 id="pg-t" tabindex="-1">'+hi+', '+me+'</h1><p class="lead">'+(ts.length?'You have '+ts.length+' job'+(ts.length>1?'s':'')+' to do'+(late.length?', and '+late.length+' '+(late.length>1?'are':'is')+' late.':'.'):'Nothing needs you today. Well done.')+'</p></div>'+
-    '<div class="acts"><button class="btn sm hide-sm" type="button" data-a="datechk">'+ico('cal','s')+'Check a date</button><button class="btn pri sm" type="button" data-a="new">'+ico('plus','s')+'New enquiry</button><button class="ibtn ghost noprint" type="button" data-a="help" data-k="today" aria-expanded="'+!!helpOpen.today+'" aria-label="What is this screen for?">'+ico('help')+'</button></div></div>'+(helpOpen.today?'<p class="help">'+HELP.today+'</p>':'');
-  o+='<div class="kpis">'+
-    kpi('enquiries','inbox','Enquiries to reply to',need.length,need.length?(need.filter(b=>days(b.rec,S.today)>=1).length+' late'):'All replied',need.some(b=>days(b.rec,S.today)>=1)?'red':'ok')+
-    kpi('events','board','Quotes waiting for a yes',qw.length,qw.length?'Oldest '+oldest+' days':'None waiting',oldest>=5?'warn':'')+
-    kpi('events','crew','Events to prepare',prepList.length,prepList.length?'Next: '+fmt(prepList[0].date):'All prepared',prepList.length?'warn':'ok')+
-    (isOwner()?kpi('money','pound','Payments to collect',money(dueSum),due.length?due.length+' event'+(due.length>1?'s':'')+' done (sample)':'Nothing due','red'):kpi('events','cal','Events this week',wk.length,wk.length?'Next: '+fmt(wk[0].date):'None this week',''))+'</div>';
-  // left column
-  const lateTs=late,shown=jobTab==='late'?lateTs:jobTab==='wait'?[]:ts,cap=showAll?shown:shown.slice(0,6);
-  let L='<section class="card" aria-labelledby="jobs-t"><div class="cardh"><h2 id="jobs-t">My jobs</h2><div class="tabs" role="tablist" aria-label="Jobs">'+
-    [['all','All',ts.length],['late','Late',late.length],['wait','Waiting',wt.length]].map(t=>'<button type="button" role="tab" aria-selected="'+(jobTab===t[0])+'" data-a="jtab" data-k="'+t[0]+'">'+t[1]+' '+t[2]+'</button>').join('')+'</div></div>';
-  if(jobTab==='wait')L+=(wt.length?wt.map(x=>'<div class="jrow"><span class="ring" aria-hidden="true"></span><div><h3>'+esc(x.t)+'</h3><p class="why">'+esc(x.s)+'</p></div><div class="jact"><button class="link" type="button" data-go="event/'+x.bid+'">Open</button></div></div>').join(''):'<p class="empty">Nothing is waiting on customers.</p>');
-  else L+=(cap.length?cap.map(t=>'<div class="jrow"><span class="ring'+(t.urg>=2?' late':'')+'" aria-hidden="true"></span><div><h3>'+esc(t.t)+(t.urg>=2?' <span class="tag red">Late</span>':'')+'</h3><p class="why">'+esc(t.why)+'</p></div><div class="jact"><button class="btn pri sm" type="button" data-a="'+t.a+'" data-id="'+t.bid+'"'+(t.kind?' data-k="'+t.kind+'"':'')+(t.tab?' data-tab="'+t.tab+'"':'')+'>'+esc(t.btn)+'</button><button class="link" type="button" data-a="snooze" data-id="'+t.bid+'" data-k="'+t.k+'">Remind me in 2 days</button></div></div>').join(''):'<p class="empty">'+(jobTab==='late'?'Nothing is late.':'Nothing needs you today. Well done.')+'</p>');
-  if(shown.length>6)L+='<div style="padding:12px 16px"><button class="btn wide" type="button" data-a="showall">'+(showAll?'Show fewer':'Show '+(shown.length-6)+' more')+'</button></div>';
-  L+='</section>';
-  // event progress
-  const ev=S.b.filter(b=>!b.lost&&stage(b)!=='paid'&&(confirmed(b)||stage(b)==='quote')).sort((a,b)=>a.date<b.date?-1:1).slice(0,6);
-  L+='<section class="card" style="margin-top:28px" aria-labelledby="prog-t"><div class="cardh"><h2 id="prog-t">Event progress</h2><button class="link" type="button" data-go="events">All events</button></div><div class="phead" aria-hidden="true"><span>Event</span><span>Stage</span><span>Progress</span><span>Date</span><span>Crew</span></div>'+
-   ev.map(b=>'<button class="prow" type="button" data-go="event/'+b.id+'"><span class="nm">'+tile(b.type)+'<span style="min-width:0"><h3>'+esc(cust(b.cid).name)+'</h3><p>'+esc(b.type)+'</p></span></span><span>'+pill(b)+'</span><span class="prg"><span class="bar"><i style="width:'+progress(b)+'%"></i></span><span class="small">'+progress(b)+'%</span></span><span class="small">'+fmt(b.date)+'</span><span>'+avs(crewNames(b),3)+'</span></button>').join('')+'</section>';
-  // right column
-  const dl=deadlines(),grp=[['Today',x=>days(S.today,x.d)===0],['Tomorrow',x=>days(S.today,x.d)===1],['This week',x=>days(S.today,x.d)>1]];
-  let R='<section class="card" aria-labelledby="dl-t"><div class="cardh"><h2 id="dl-t">Upcoming deadlines</h2><button class="link" type="button" data-go="events" data-view="cal">Calendar</button></div>';
-  R+=(dl.length?grp.map(g=>{const xs=dl.filter(g[1]);return xs.length?'<p class="dg">'+g[0]+' <span class="muted">'+xs.length+'</span></p>'+xs.map(x=>'<button class="drow" type="button" data-go="event/'+x.bid+'"><span class="sdot '+x.c+'"></span><span class="d">'+esc(x.t)+'<small>'+fmt(x.d)+' · '+esc(x.s)+'</small></span></button>').join(''):''}).join('')+'<div style="height:8px"></div>':'<p class="empty">Nothing in the next 7 days.</p>')+'</section>';
-  const ac=activity();
-  R+='<section class="card" style="margin-top:28px" aria-labelledby="ac-t"><div class="cardh"><h2 id="ac-t">Recent activity</h2></div>'+(ac.length?ac.map(a=>'<div class="arow">'+av(a.n)+'<p><b>'+esc(a.n)+'</b>: '+esc(a.t)+'</p><small>'+(days(a.d,S.today)===0?'today':days(a.d,S.today)===1?'yesterday':days(a.d,S.today)+' days ago')+'</small></div>').join(''):'<p class="empty">Nothing yet.</p>')+'</section>';
+  const btn=(t,cls)=>'<button class="btn '+cls+'" type="button" data-a="'+t.a+'" data-id="'+t.bid+'"'+(t.kind?' data-k="'+t.kind+'"':'')+(t.tab?' data-tab="'+t.tab+'"':'')+'>'+esc(t.btn)+'</button>';
+  let o='<div class="head"><div style="min-width:0"><p class="eyebrow">'+fmtLong(S.today)+'</p><h1 id="pg-t" tabindex="-1">'+hi+', '+me+'</h1><p class="lead">'+(ts.length?ts.length+' job'+(ts.length>1?'s':'')+' today'+(late.length?', '+late.length+' late':'')+'.':'Nothing needs you today.')+'</p></div><div class="acts"><button class="btn pri sm hide-sm" type="button" data-a="new">'+ico('plus','s')+'New enquiry</button></div></div>';
+  let L='';
+  if(first)L+='<section class="card next pad'+(first.urg>=2?' late':'')+'" aria-labelledby="nu-t"><p class="eyebrow">Next up'+(first.urg>=2?' · late':'')+'</p><h2 id="nu-t">'+esc(first.t)+'</h2><p class="muted" style="margin-top:8px">'+esc(first.why)+'</p><div class="row" style="margin-top:22px;gap:6px 22px">'+btn(first,'pri')+'<button class="link" type="button" data-a="snooze" data-id="'+first.bid+'" data-k="'+first.k+'">Remind me in 2 days</button></div></section>';
+  else L+='<section class="card next pad"><h2>All clear</h2><p class="muted" style="margin-top:8px">Nothing needs you today. Well done.</p></section>';
+  if(rest.length)L+='<section class="sect" aria-labelledby="th-t"><h2 id="th-t">Then</h2><div class="card">'+cap.map(t=>'<div class="trow"><span class="ring'+(t.urg>=2?' late':'')+'" aria-hidden="true"></span><div class="tt"><h3>'+esc(t.t)+'</h3>'+(t.urg>=2?'<span class="tag red">Late</span>':'')+'</div>'+btn(t,'sm')+'</div>').join('')+'</div>'+(rest.length>3?'<button class="link" type="button" style="margin-top:10px" data-a="showall">'+(showAll?'Show fewer':'See all '+ts.length+' jobs')+'</button>':'')+'</section>';
+  const dl=deadlines().slice(0,4);
+  let R='<section aria-labelledby="gl-t"><h2 id="gl-t" class="h-sm">At a glance</h2><div class="kpis g2">'+
+    kpi('enquiries','','Enquiries to reply to',need.length,need.length?(need.filter(b=>days(b.rec,S.today)>=1).length+' late'):'All replied',need.some(b=>days(b.rec,S.today)>=1)?'red':'ok')+
+    kpi('events','','Quotes waiting',qw.length,qw.length?'Oldest '+oldest+' days':'None waiting',oldest>=5?'warn':'')+
+    kpi('events','','Events to prepare',prepList.length,prepList.length?'Next: '+fmt(prepList[0].date):'All prepared',prepList.length?'warn':'ok')+
+    (isOwner()?kpi('money','','Payments to collect',money(dueSum),due.length?due.length+' event'+(due.length>1?'s':'')+' (sample)':'Nothing due','red'):kpi('events','','Events this week',wk.length,wk.length?'Next: '+fmt(wk[0].date):'None this week',''))+'</div></section>'+
+    '<section class="sect" aria-labelledby="dl-t"><h2 id="dl-t" class="h-sm">Coming up</h2><div class="card">'+(dl.length?dl.map(x=>'<button class="drow" type="button" data-go="event/'+x.bid+'"><span class="sdot '+x.c+'"></span><span class="d">'+esc(x.t)+'<small>'+fmt(x.d)+' · '+esc(x.s)+'</small></span></button>').join(''):'<p class="empty">Nothing in the next 7 days.</p>')+'</div><button class="link" type="button" style="margin-top:10px" data-go="events" data-view="cal">Open the calendar</button></section>';
   return o+'<div class="dash"><div>'+L+'</div><div>'+R+'</div></div>';
 }
 
@@ -668,12 +677,12 @@ function nextActions(b,k){
   if(k==='rev'){if(!b.review)return '<p class="small">A review request goes out by itself on '+fmt(addDays(b.date,3))+'.</p><div class="acts">'+B('compose','Send it now',0,' data-k="rev"')+'</div>';return '<p class="small">Tick this when you see their review on Google.</p><div class="acts">'+B('gotreview','They left a review',1)+B('compose','Send a reminder',0,' data-k="revrem"')+'</div>'}
   return '';
 }
-function checklist(b){
+function checklist(b,plain){
   const st=steps(b),nx=nextStep(b);let ph=-1,out='<ol class="check">';
   st.forEach((s,i)=>{if(s.ph!==ph){ph=s.ph;out+='<li class="ph" aria-hidden="true">'+PH[ph]+'</li>'}
     const isN=nx&&s.k===nx.k;
-    out+='<li class="'+(s.done?'done':'')+(isN?' next':'')+'"><span class="dotn" aria-hidden="true">'+(s.done?ico('check','s'):i+1)+'</span><div><p class="st">'+s.t+(s.done?'<span class="sr"> (done)</span>':'')+(isN?'<span class="nexttag">← Do this next</span>':'')+'</p>'+(s.sub?'<p class="sub">'+esc(s.sub)+'</p>':'')+(isN?nextActions(b,s.k):'')+'</div></li>'});
-  return out+'</ol>'+(nx?'':'<p class="note">Everything is done for this event.</p>');
+    out+='<li class="'+(s.done?'done':'')+(isN&&!plain?' next':'')+'"><span class="dotn" aria-hidden="true">'+(s.done?ico('check','s'):i+1)+'</span><div><p class="st">'+s.t+(s.done?'<span class="sr"> (done)</span>':'')+(isN?'<span class="nexttag">← next</span>':'')+'</p>'+(s.sub?'<p class="sub">'+esc(s.sub)+'</p>':'')+(isN&&!plain?nextActions(b,s.k):'')+'</div></li>'});
+  return out+'</ol>';
 }
 function vEvent(b){
   if(!b)return backBtn('events','Events')+'<p class="note">This event could not be found.</p>';
@@ -681,21 +690,22 @@ function vEvent(b){
   if(lastEid!==b.id){etab='over';lastEid=b.id}
   if(etab==='money'&&!own)etab='over';
   const tabs=[['over','Overview'],['items','Design and items'],['crew','Crew']].concat(own?[['money','Money']]:[]).concat([['notes','Notes and history']]);
-  let o=backBtn('events','Events')+'<div class="head"><div style="min-width:0"><h1 id="pg-t" tabindex="-1">'+esc(c.name)+'</h1><p class="lead">'+esc(b.type)+' · '+fmt(b.date)+(b.flex?' (flexible)':'')+' · '+esc(b.venue||'venue not set')+'</p></div>'+
-    '<div class="acts"><button class="ibtn ghost noprint" type="button" data-a="help" data-k="event" aria-expanded="'+!!helpOpen.event+'" aria-label="What is this screen for?">'+ico('help')+'</button></div></div>'+(helpOpen.event?'<p class="help">'+HELP.event+'</p>':'');
-  o+='<div class="row" style="margin-top:12px">'+pill(b)+(coordName(b)?'<span class="small muted">Coordinator: <b>'+esc(coordName(b))+'</b></span>':'')+avs(crewNames(b),4)+'</div>';
+  let o=backBtn('events','Events')+'<div class="head"><div style="min-width:0"><h1 id="pg-t" tabindex="-1">'+esc(c.name)+'</h1><p class="lead">'+esc(b.type)+' · '+fmt(b.date)+(b.flex?' (flexible)':'')+' · '+esc(b.venue||'venue not set')+'</p></div></div>';
+  o+='<div class="row" style="margin-top:14px">'+pill(b)+(coordName(b)?'<span class="small muted">Coordinator: <b>'+esc(coordName(b))+'</b></span>':'')+'</div>';
   if(b.lost)o+='<div class="card pad" style="margin-top:16px"><h2>Not going ahead</h2><p class="muted" style="margin-top:6px">This enquiry was closed. You can bring it back if they get in touch again.</p><div class="acts2"><button class="btn" type="button" data-a="unlost" data-id="'+b.id+'">Bring it back</button></div></div>';
   o+='<div class="etabs" role="tablist" aria-label="Event sections">'+tabs.map(t=>'<button type="button" role="tab" aria-selected="'+(etab===t[0])+'" data-a="etab" data-k="'+t[0]+'">'+t[1]+'</button>').join('')+'</div>';
   if(etab==='over')o+=eOver(b,c);else if(etab==='items')o+=eItems(b);else if(etab==='crew')o+=eCrew(b);else if(etab==='money')o+=eMoney(b);else o+=eNotes(b);
   return o;
 }
 function eOver(b,c){
-  const f=b.form;
-  let main=b.lost?'':'<section class="card pad" aria-labelledby="nx-t"><h2 id="nx-t">What happens next</h2><div style="margin-top:4px">'+checklist(b)+'</div></section>';
+  const f=b.form,nx=nextStep(b),st=steps(b),done=st.filter(x=>x.done).length;
+  let main='';
+  if(!b.lost)main='<section class="card next pad" aria-labelledby="nx-t"><p class="eyebrow">Do this next</p>'+(nx?'<h2 id="nx-t">'+nx.t+'</h2>'+(nx.sub?'<p class="muted" style="margin-top:6px">'+esc(nx.sub)+'</p>':'')+'<div class="nxact">'+nextActions(b,nx.k)+'</div>':'<h2 id="nx-t">All done</h2><p class="muted" style="margin-top:6px">Everything is done for this event.</p>')+'</section>'+
+    '<details class="fold"><summary><span>All steps <span class="muted" style="font-weight:400">· '+done+' of '+st.length+' done</span></span></summary><div>'+checklist(b,true)+'</div></details>';
   let side='<div class="card pad">'+contactButtons(c)+'</div>'+
-    '<section class="card pad" style="margin-top:28px"><div class="between"><h2>Event details</h2><button class="btn sm" type="button" data-a="edit" data-id="'+b.id+'">Change</button></div><dl class="kv" style="margin-top:12px"><dt>Event</dt><dd>'+esc(b.type)+'</dd><dt>Date</dt><dd>'+fmtLong(b.date)+(b.flex?' (flexible)':'')+'</dd><dt>Venue</dt><dd>'+esc(b.venue||'Not chosen yet')+'</dd><dt>Guests</dt><dd>About '+esc(b.guests)+'</dd>'+(b.setup?'<dt>Set-up</dt><dd>'+esc(b.setup)+'</dd>':'')+'<dt>Came in by</dt><dd>'+esc(b.src)+' · '+fmt(b.rec)+'</dd></dl>'+(confirmed(b)?'<div class="acts2"><button class="btn" type="button" data-a="day" data-id="'+b.id+'">'+ico('print','s')+'Event-day sheet</button></div>':'')+'</section>';
-  if(f)side+='<section class="card pad" style="margin-top:28px"><h2>What they told us on the website form</h2>'+(f.vision?'<p class="msgbox" style="margin-top:12px">“'+esc(f.vision)+'”</p>':'')+'<dl class="kv" style="margin-top:12px">'+[['Reply by',f.contactBy],['Partner or co-host',f.partner],['Venue booked?',f.booked],['Guests',f.guestsBand],['Budget they gave',f.budget],['Style or colours',f.style],['Meeting they asked for',f.meetHow?(f.meetHow+(f.meetDay?', '+fmt(f.meetDay):'')+(f.meetTime?', '+f.meetTime.toLowerCase():'')):''],['Interested in',(f.services||[]).join(', ')],['Heard about us',f.heard]].filter(x=>x[1]).map(x=>'<dt>'+x[0]+'</dt><dd>'+esc(x[1])+'</dd>').join('')+'</dl></section>';
-  if(!b.lost&&!confirmed(b))side+='<p style="margin-top:14px"><button class="link" type="button" data-a="lost" data-id="'+b.id+'">The customer is not going ahead</button></p>';
+    '<details class="fold"><summary>Event details</summary><div><dl class="kv"><dt>Event</dt><dd>'+esc(b.type)+'</dd><dt>Date</dt><dd>'+fmtLong(b.date)+(b.flex?' (flexible)':'')+'</dd><dt>Venue</dt><dd>'+esc(b.venue||'Not chosen yet')+'</dd><dt>Guests</dt><dd>About '+esc(b.guests)+'</dd>'+(b.setup?'<dt>Set-up</dt><dd>'+esc(b.setup)+'</dd>':'')+'<dt>Came in by</dt><dd>'+esc(b.src)+' · '+fmt(b.rec)+'</dd></dl><div class="row" style="margin-top:16px"><button class="btn sm" type="button" data-a="edit" data-id="'+b.id+'">Change</button>'+(confirmed(b)?'<button class="btn sm" type="button" data-a="day" data-id="'+b.id+'">'+ico('print','s')+'Event-day sheet</button>':'')+'</div></div></details>';
+  if(f)side+='<details class="fold"><summary>What they told us on the website form</summary><div>'+(f.vision?'<p class="msgbox">“'+esc(f.vision)+'”</p>':'')+'<dl class="kv" style="margin-top:14px">'+[['Reply by',f.contactBy],['Partner or co-host',f.partner],['Venue booked?',f.booked],['Guests',f.guestsBand],['Budget they gave',f.budget],['Style or colours',f.style],['Meeting they asked for',f.meetHow?(f.meetHow+(f.meetDay?', '+fmt(f.meetDay):'')+(f.meetTime?', '+f.meetTime.toLowerCase():'')):''],['Interested in',(f.services||[]).join(', ')],['Heard about us',f.heard]].filter(x=>x[1]).map(x=>'<dt>'+x[0]+'</dt><dd>'+esc(x[1])+'</dd>').join('')+'</dl></div></details>';
+  if(!b.lost&&!confirmed(b))side+='<p style="margin-top:18px"><button class="link" type="button" data-a="lost" data-id="'+b.id+'">The customer is not going ahead</button></p>';
   return '<div class="egrid"><div>'+main+'</div><div>'+side+'</div></div>';
 }
 function itemRow(b,id){
@@ -945,18 +955,15 @@ function readHash(){const h=(location.hash||'#today').slice(1).split('/');route=
 function drawFrame(){
   const cur=TOPK[route],own=isOwner(),nEnq=S.b.filter(b=>!b.lost&&!b.replied).length;
   const sn=(k,l,ic,cnt)=>'<button class="sn" type="button" data-go="'+k+'"'+(cur===k?' aria-current="page"':'')+'>'+ico(ic)+'<span>'+l+'</span>'+(cnt?'<b class="cnt" aria-label="'+cnt+' need attention">'+cnt+'</b>':'')+'</button>';
-  const up=S.b.filter(b=>confirmed(b)&&!isPast(b)).sort((a,b)=>a.date<b.date?-1:1).slice(0,4);
   $('#side').innerHTML='<div class="ws"><span class="logo" aria-hidden="true">S</span><b>Saino Events</b><button class="ibtn ghost sclose" type="button" data-a="menu" aria-label="Close menu" style="margin-left:auto">'+ico('x')+'</button></div>'+sn('today','Today','home',allTasks().filter(t=>t.urg>=2).length)+sn('enquiries','Enquiries','inbox',nEnq)+sn('events','Events','board')+sn('customers','Customers','users')+sn('team','Team','crew')+sn('stock','Stock','box')+
     (own?'<p class="sg">OWNERS</p>'+sn('money','Money','pound')+sn('reports','Reports','chart'):'')+
-    '<p class="sg">NEXT EVENTS</p>'+(up.length?up.map(b=>'<button class="sn ev" type="button" data-go="event/'+b.id+'">'+tile(b.type)+'<span style="min-width:0;flex:1"><span style="display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(cust(b.cid).name)+'</span><small>'+fmt(b.date)+'</small></span><i class="sdot '+(SMETA[stage(b)][1])+'"></i></button>').join(''):'<p class="muted small" style="margin:0 10px">None yet.</p>')+
     '<div class="sp"></div><div class="sfoot"><button class="sn" type="button" data-a="demo">'+ico('sliders')+'<span>Demo controls</span></button><div class="sn" style="cursor:default" aria-label="Signed in as"><span class="avbtn" style="width:34px;height:34px;font-size:16px">'+(own?'S':'R')+'</span><span style="min-width:0"><span style="display:block">'+(own?'Sajjan':'Rajan S.')+'</span><small class="muted" style="font:400 16px Jost,sans-serif">'+(own?'Owner view':'Staff view')+'</small></span></div></div>';
   const t=TITLE[route],sub=route==='event'||route==='customer'||route==='day';
   const parent=route==='customer'?['customers','Customers']:['events','Events'];
   const nm=route==='customer'?(S.c.find(c=>c.id===rid)||{}).name:(bk(rid)?cust(bk(rid).cid).name:'');
   $('#top').innerHTML='<button class="ibtn burger" type="button" data-a="menu" aria-label="Open menu" aria-expanded="false">'+ico('menu')+'</button><div class="crumbs">'+(sub?'<button class="c1" type="button" data-go="'+parent[0]+'">'+parent[1]+'</button><span class="muted" aria-hidden="true">/</span><span class="c2">'+esc(route==='day'?'Event-day sheet':nm||t)+'</span>':'<span class="c2">'+t+'</span>')+'</div>'+
     '<div class="topr"><button class="srch" type="button" data-a="search" aria-label="Search or jump to">'+ico('search','s')+'<span>Search or jump to…</span><kbd>/</kbd></button><button class="ibtn sm-only" type="button" data-a="search" aria-label="Search">'+ico('search')+'</button>'+
-    '<button class="ibtn" type="button" data-a="bell" aria-label="Needs attention'+(allTasks().some(t=>t.urg>=2)?' (some things are late)':'')+'">'+ico('bell')+(allTasks().some(t=>t.urg>=2)?'<span class="dot"></span>':'')+'</button>'+
-    '<button class="btn pri sm" type="button" data-a="newmenu" aria-label="Add something new" style="padding:0 14px">'+ico('plus','s')+'<span>New</span></button><button class="avbtn" type="button" data-a="demo" aria-label="Demo controls">'+(own?'S':'R')+'</button></div>';
+    '<button class="btn pri sm" type="button" data-a="newmenu" aria-label="Add something new" style="padding:0 14px">'+ico('plus','s')+'<span>New</span></button></div>';
   const bn=[['today','Today','home',allTasks().filter(t=>t.urg>=2).length],['enquiries','Enquiries','inbox',nEnq],['events','Events','board'],['customers','Customers','users']];
   $('#bnav').innerHTML=bn.map(n=>'<button type="button" data-go="'+n[0]+'"'+(cur===n[0]?' aria-current="page"':'')+'>'+ico(n[2],'l')+'<span>'+n[1]+'</span>'+(n[3]?'<b class="cnt" aria-label="'+n[3]+' need attention">'+n[3]+'</b>':'')+'</button>').join('')+'<button type="button" data-a="menu" aria-expanded="false"'+(['team','stock','money'].includes(cur)?' aria-current="page"':'')+'>'+ico('more','l')+'<span>More</span></button>';
 }
@@ -979,6 +986,8 @@ function render(){
   if(route==='today')h=vToday();else if(route==='enquiries')h=vEnquiries();else if(route==='events')h=vEvents();else if(route==='event')h=vEvent(bk(rid));
   else if(route==='customers')h=vCustomers();else if(route==='customer')h=vCustomer(S.c.find(c=>c.id===rid));else if(route==='team')h=vTeam();
   else if(route==='stock')h=vStock();else if(route==='money')h=vMoney();else if(route==='reports')h=vReports();else if(route==='day')h=vDay(bk(rid));
+  const hk=route==='customer'?'customers':route;
+  if(HELP[hk])h+='<div class="helpfoot noprint"><button class="link" type="button" data-a="help" data-k="'+hk+'" aria-expanded="'+!!helpOpen[hk]+'">What is this screen for?</button>'+(helpOpen[hk]?'<p class="help">'+HELP[hk]+'</p>':'')+'</div>';
   const ae=document.activeElement,aid=ae&&m.contains(ae)&&ae.id&&(ae.tagName==='TEXTAREA'||ae.tagName==='INPUT')?ae.id:null,sel=aid&&ae.selectionStart!=null?[ae.selectionStart,ae.selectionEnd]:null;
   m.innerHTML=h;drawFrame();if(menuOpen())document.querySelectorAll('[data-a=menu][aria-expanded]').forEach(b=>b.setAttribute('aria-expanded','true'));
   document.title=TITLE[route]+' · Saino Events Studio (demo)';
