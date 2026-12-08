@@ -288,6 +288,8 @@ input:focus,select:focus,textarea:focus{border-color:var(--ink);outline:3px soli
 .cal .dh{padding:4px 0;text-align:center;color:var(--m1);font-size:16px;font-weight:600}
 .cal button{position:relative;height:52px;min-width:0;padding:0;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink);font:500 1rem Jost,sans-serif;cursor:pointer}
 .cal button.has::after{content:"";position:absolute;left:50%;bottom:6px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:var(--goldt)}
+.cal button.d-ok::after{background:var(--ok)}
+.cal button.d-danger::after{background:var(--danger)}
 .cal button.today{border:2px solid var(--ink)}
 .cal button[aria-pressed=true]{background:var(--ink);color:#fffaf0}
 .cal button[aria-pressed=true]::after{background:#e0c88a}
@@ -390,8 +392,8 @@ const avs=(names,max)=>{max=max||3;if(!names.length)return '<span class="muted s
 const ITEMS0=[['i1','Gold chaise sofa',6],['i2','Gold throne chair',14],['i3','Chiavari chair, white',220],['i4','Flower wall panel',40],['i5','Round arch frame',6],['i6','Starlight backdrop',6,1],['i7','Draping set, white',14],['i8','Red carpet runner',8],['i9','White aisle runner',8],['i10','Gold pillar, pair',10],['i11','Balloon arch frame',6],['i12','Neon sign',5],['i13','Centrepiece vase',60],['i14','LED candle set',30]];
 function seed(){
   const team=[['t1','Sajjan','Owner and coordinator','coord'],['t2','Deepan','Owner and coordinator','coord'],['t3','Rajan S.','Coordinator','coord'],['t4','Bimala T.','Crew','crew'],['t5','Suresh K.','Crew','crew'],['t6','Anil M.','Crew','crew'],['t7','Pooja R.','Crew','crew'],['t8','Kabir D.','Crew','crew']].map(([id,name,role,kind])=>({id,name,role,kind}));
-  const c=[['c1','Aarati and Binod G.','07700 900101','aarati.sample@example.com'],['c2','Sunita R.','07700 900102','sunita.sample@example.com'],['c3','Priya and Daniel M.','07700 900103','priya.sample@example.com'],['c4','Kiran T.','07700 900104','kiran.sample@example.com'],['c5','Haddad family','07700 900105','haddad.sample@example.com'],['c6','Sample Logistics Ltd','07700 900106','events.sample@example.com'],['c7','Rita S.','07700 900107','rita.sample@example.com'],['c8','Joseph and Mary K.','07700 900108','joseph.sample@example.com'],['c9','Tenzin L.','07700 900109','tenzin.sample@example.com'],['c10','Dipesh and Anita','07700 900110','dipesh.sample@example.com'],['c11','Sample Consulting Ltd','07700 900111','office.sample@example.com'],['c12','Hannah and Josh','07700 900112','hannah.sample@example.com'],['c13','Maya and Arjun','07700 900113','maya.sample@example.com']].map(([id,name,phone,email])=>({id,name,phone,email}));
-  const B=o=>Object.assign({flex:false,venue:'',replied:null,meet:null,design:{style:'',sent:null},items:{},itemsReady:false,quote:null,coord:'',crew:[],pays:[],finalDue:null,review:null,lost:false,form:null,notes:'',pack:{},issue:'',snooze:{},setup:'',log:[]},o);
+  const c=[['c1','Aarati and Binod G.','07700 900101','aarati.sample@example.com'],['c2','Sunita R.','07700 900102','sunita.sample@example.com'],['c3','Priya and Daniel M.','07700 900103','priya.sample@example.com'],['c4','Kiran T.','07700 900104','kiran.sample@example.com'],['c5','Haddad family','07700 900105','haddad.sample@example.com'],['c6','Sample Logistics Ltd','07700 900106','events.sample@example.com'],['c7','Rita S.','07700 900107','rita.sample@example.com'],['c8','Joseph and Mary K.','07700 900108','joseph.sample@example.com'],['c9','Tenzin L.','07700 900109','tenzin.sample@example.com'],['c10','Dipesh and Anita','07700 900110','dipesh.sample@example.com'],['c11','Sample Consulting Ltd','07700 900111','office.sample@example.com'],['c12','Hannah and Josh','07700 900112','hannah.sample@example.com'],['c13','Maya and Arjun','07700 900113','maya.sample@example.com'],['c14','Nisha and Ram','07700 900114','nisha.sample@example.com']].map(([id,name,phone,email])=>({id,name,phone,email}));
+  const B=o=>Object.assign({flex:false,venue:'',replied:null,meet:null,design:{style:'',sent:null},items:{},itemsReady:false,quote:null,hold:null,coord:'',crew:[],pays:[],finalDue:null,review:null,lost:false,form:null,notes:'',pack:{},issue:'',snooze:{},setup:'',log:[]},o);
   const Q=(versions,sent,agreed)=>({versions:versions.map(v=>({price:v[0],date:v[1],note:v[2]||''})),sent,valid:14,agreed:agreed||null});
   const M=(date,time,how,held)=>({date,time,how,held});
   const P=(amt,method,date,kind)=>({amt,method,date,kind});
@@ -412,13 +414,14 @@ function seed(){
     B({id:'b11',cid:'c13',type:'Wedding',date:'2026-11-14',venue:'Hall, Aldershot',guests:170,src:'Website form',rec:'2026-08-10',replied:'2026-08-10',meet:M('2026-08-15','12:00','At the venue',true),design:{style:'Red carpet entrance, flower wall, gold chaise sofa.',sent:'2026-08-16'},items:maya,itemsReady:true,quote:Q([[3700,'2026-08-18'],[3500,'2026-08-20','Asked for a lower price']],'2026-08-18','2026-08-20'),pays:[P(2000,'Bank transfer','2026-08-22','Deposit')],coord:'t2',crew:['t5','t6','t7'],pack:packOut(maya,'i13'),issue:'1 centrepiece vase did not come back.',review:{sent:'2026-11-17',received:null},log:[L('2026-11-17','Google review request sent automatically')]}),
     B({id:'b12',cid:'c10',type:'Wedding',date:'2026-10-31',venue:'Barn venue, Alton',guests:130,src:'Facebook',rec:'2026-08-02',replied:'2026-08-02',meet:M('2026-08-08','12:00','At the venue',true),design:{style:'White and green.',sent:'2026-08-09'},items:{i4:12,i7:8,i9:1},itemsReady:true,quote:Q([[2600,'2026-08-10']],'2026-08-10','2026-08-12'),pays:[P(1000,'Bank transfer','2026-08-13','Deposit'),P(1600,'Bank transfer','2026-11-02','Final payment')],coord:'t3',crew:['t4','t5'],review:{sent:'2026-11-03',received:null}}),
     B({id:'b13',cid:'c2',type:'Birthday',date:'2026-06-12',venue:'Hall, Aldershot',guests:60,src:'WhatsApp',rec:'2026-05-20',replied:'2026-05-20',meet:M('2026-05-25','17:00','Phone call',true),design:{style:'Balloons and LED candles.',sent:'2026-05-26'},items:{i11:1,i14:6},itemsReady:true,quote:Q([[450,'2026-05-27']],'2026-05-27','2026-05-28'),pays:[P(150,'Cash','2026-05-29','Deposit'),P(300,'Cash','2026-06-13','Final payment')],coord:'t1',crew:['t4'],review:{sent:'2026-06-15',received:'2026-06-18'}}),
-    B({id:'b14',cid:'c11',type:'Corporate event',date:'2027-01-23',venue:'Hotel suite, Fleet',guests:90,src:'Website form',rec:'2026-11-20',replied:'2026-11-21',meet:M('2026-11-23','14:00','Video call',true),log:[L('2026-11-23','Meeting held')]})
+    B({id:'b14',cid:'c11',type:'Corporate event',date:'2027-01-23',venue:'Hotel suite, Fleet',guests:90,src:'Website form',rec:'2026-11-20',replied:'2026-11-21',meet:M('2026-11-23','14:00','Video call',true),log:[L('2026-11-23','Meeting held')]}),
+    B({id:'b15',cid:'c14',type:'Nepali wedding',date:'2027-01-16',venue:'Hall, Farnborough',guests:150,src:'WhatsApp',rec:'2026-11-08',replied:'2026-11-08',meet:M('2026-11-12','17:00','Video call',true),design:{style:'Red and gold mandap.',sent:'2026-11-14'},items:{i2:2,i3:150,i7:6},quote:Q([[2400,'2026-11-16']],'2026-11-16','2026-11-19'),hold:{since:'2026-11-19',until:'2026-11-26'},log:[L('2026-11-19','Date held provisionally')]})
   ];
-  return {v:2,today:T0,role:'owner',c,b,team,items:ITEMS0.map(([id,n,own,rep])=>({id,n,own,rep:rep||0})),nextId:30};
+  return {v:3,today:T0,role:'owner',c,b,team,items:ITEMS0.map(([id,n,own,rep])=>({id,n,own,rep:rep||0})),nextId:30};
 }
 let S;
 try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){S=null}
-if(!S||S.v!==2)S=seed();
+if(!S||S.v!==3)S=seed();
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 
 /* =================== derived state =================== */
@@ -438,22 +441,28 @@ const log=(b,t)=>b.log.unshift({d:S.today,t});
 function stage(b){
   if(b.lost)return 'lost';
   if(confirmed(b)){if(isPast(b))return paidOf(b)>=priceOf(b)?'paid':'done';return (b.crew.length||b.itemsReady)?'preparing':'confirmed'}
+  if(b.hold)return 'provisional';
   if(b.quote&&b.quote.sent)return 'quote';
   if(b.design&&b.design.sent)return 'design';
   if(b.meet)return 'meeting';
   return 'enquiry';
 }
-const STAGES=[['enquiry','Enquiry','danger'],['meeting','Meeting','warn'],['design','Design sent','warn'],['quote','Quote and price','warn'],['confirmed','Confirmed','ok'],['preparing','Preparing','ok'],['done','Done, payment due','gold']];
-const SMETA={enquiry:['Enquiry','danger'],meeting:['Meeting','warn'],design:['Design sent','warn'],quote:['Quote and price','warn'],confirmed:['Confirmed','ok'],preparing:['Preparing','ok'],done:['Done, payment due','gold'],paid:['Paid','mut'],lost:['Not going ahead','mut']};
+const STAGES=[['enquiry','Enquiry','danger'],['meeting','Meeting','warn'],['design','Design sent','warn'],['quote','Quote and price','warn'],['provisional','Provisional booking','danger'],['confirmed','Confirmed','ok'],['preparing','Preparing','ok'],['done','Done, payment due','gold']];
+const SMETA={enquiry:['Enquiry','danger'],meeting:['Meeting','warn'],design:['Design sent','warn'],quote:['Quote and price','warn'],provisional:['Provisional booking','danger'],confirmed:['Confirmed','ok'],preparing:['Preparing','ok'],done:['Done, payment due','gold'],paid:['Paid','mut'],lost:['Not going ahead','mut']};
 const pill=b=>{const s=SMETA[stage(b)];return '<span class="pill"><i class="'+s[1]+'"></i>'+s[0]+'</span>'};
 const TYPEC={'Wedding':'ok','Nepali wedding':'gold','Birthday':'warn','Anniversary':'warn','Baby shower':'ok','Christmas party':'danger','Corporate event':'ink','Themed event':'gold','Something else':'ink'};
 const tile=(t,ic)=>'<span class="tile '+(TYPEC[t]||'ink')+'">'+ico(ic||'cal','s')+'</span>';
 const crewNames=b=>b.crew.map(id=>(member(id)||{name:'?'}).name);
 const coordName=b=>b.coord?(member(b.coord)||{name:''}).name:'';
 function busyOn(date,tid,exceptId){return S.b.filter(b=>!b.lost&&b.id!==exceptId&&b.date===date&&confirmed(b)&&(b.coord===tid||b.crew.includes(tid)))}
-function usedOn(date,id,exceptId){let n=0;S.b.forEach(b=>{if(!b.lost&&b.id!==exceptId&&confirmed(b)&&b.date===date&&b.items[id])n+=+b.items[id]});return n}
+function usedOn(date,id,exceptId){let n=0;S.b.forEach(b=>{if(!b.lost&&b.id!==exceptId&&(confirmed(b)||b.hold)&&b.date===date&&b.items[id])n+=+b.items[id]});return n}
 
-/* the checklist: 10 steps in 3 groups */
+const HOLD_DAYS=7; /* suggestion: to confirm with Sajjan */
+const startHold=b=>{b.hold={since:S.today,until:addDays(S.today,HOLD_DAYS)}};
+const sameDate=b=>{const o=S.b.filter(x=>x.id!==b.id&&!x.lost&&x.date===b.date&&(x.hold||confirmed(x))).map(x=>cust(x.cid).name);return o.length?' · Also on this date: '+o.join(', '):''};
+const holdWords=b=>{const n=days(S.today,b.hold.until);return (n<0?'The hold ended on '+fmt(b.hold.until):'Date held until '+fmt(b.hold.until))+sameDate(b)};
+
+/* the checklist: 11 steps in 3 groups */
 function steps(b){
   const own=isOwner(),ag=agreed(b),conf=confirmed(b),pr=priceOf(b),paid=paidOf(b),m=b.meet,q=b.quote,past=isPast(b);
   const nItems=Object.keys(b.items).length,prepared=!!(b.itemsReady&&b.coord&&b.crew.length);
@@ -463,7 +472,8 @@ function steps(b){
     {k:'design',ph:0,t:'Send the design',done:!!(b.design&&b.design.sent),sub:b.design&&b.design.sent?'Sent '+fmt(b.design.sent):'The decoration, style and items'},
     {k:'quote',ph:0,t:'Send the quote',done:!!(q&&q.sent),sub:q&&q.sent?'Sent '+fmt(q.sent)+(own?' · '+money(q.versions[0].price):''):''},
     {k:'price',ph:0,t:'Agree the price',done:ag,sub:ag?'Agreed '+fmt(q.agreed)+(own?' at '+money(pr):''):(q&&q.versions.length>1?'The price has changed '+(q.versions.length-1)+' time'+(q.versions.length>2?'s':''):(q&&q.sent?'Waiting for the customer':''))},
-    {k:'dep',ph:0,t:'Deposit received',done:conf,sub:conf&&own?money(b.pays[0].amt)+' on '+fmt(b.pays[0].date)+'. The event is confirmed.':(conf?'The event is confirmed.':'This confirms the event')},
+    {k:'hold',ph:0,t:'Provisional booking',done:!!b.hold||conf,sub:conf?'':(b.hold?holdWords(b):'Holds the date and items until the deposit arrives')},
+    {k:'dep',ph:0,t:'Deposit received',done:conf,sub:!conf&&b.hold?holdWords(b):conf&&own?money(b.pays[0].amt)+' on '+fmt(b.pays[0].date)+'. The event is confirmed.':(conf?'The event is confirmed.':'This confirms the event')},
     {k:'prep',ph:1,t:'Prepare the event',done:prepared,sub:'Coordinator: '+(coordName(b)||'not chosen')+' · Crew: '+b.crew.length+' · Items: '+nItems+(b.itemsReady?' (list ready)':'')},
     {k:'event',ph:2,t:'Event day',done:conf&&past,sub:fmt(b.date)+(past?'':' ('+rel(b.date)+')')},
     {k:'final',ph:2,t:'Final payment',done:conf&&pr>0&&paid>=pr,sub:conf&&own&&paid<pr?money(pr-paid)+' left · '+(b.finalDue?'due '+fmt(b.finalDue):'due after the event'):''},
@@ -471,13 +481,15 @@ function steps(b){
   ];
 }
 const PH=['Winning the booking','Getting ready','The event and after'];
-const MONEYSTEP=['price','dep','final','quote'];
-const nextStep=b=>b.lost?null:steps(b).find(s=>!s.done&&(isOwner()||!MONEYSTEP.includes(s.k)))||null;
+const MONEYSTEP=['price','hold','dep','final','quote'];
+const nextStep=b=>{if(b.lost)return null;const todo=steps(b).filter(s=>!s.done);if(isOwner())return todo[0]||null;
+  /* staff: money steps belong to the owners; nothing else starts until the event is confirmed */
+  if(todo[0]&&MONEYSTEP.includes(todo[0].k)&&!confirmed(b))return null;return todo.find(s=>!MONEYSTEP.includes(s.k))||null};
 const progress=b=>{const s=steps(b);return Math.round(s.filter(x=>x.done).length/s.length*100)};
 function nextWords(b){
   if(b.lost)return 'Not going ahead';
-  const n=nextStep(b);if(!n)return 'All done';
-  const map={reply:'Reply to them',meet:b.meet?'Meeting '+fmt(b.meet.date):'Book a meeting',design:'Send the design',quote:'Send the quote',price:'Agree the price',dep:'Deposit to come',prep:'Prepare the event',event:'Event '+fmt(b.date),final:'Final payment to come',rev:b.review?'Waiting for a Google review':'Review request after the event'};
+  const n=nextStep(b);if(!n)return steps(b).every(s=>s.done)?'All done':'With the owners';
+  const map={reply:'Reply to them',meet:b.meet?'Meeting '+fmt(b.meet.date):'Book a meeting',design:'Send the design',quote:'Send the quote',price:'Agree the price',hold:'Hold the date',dep:'Deposit to come',prep:'Prepare the event',event:'Event '+fmt(b.date),final:'Final payment to come',rev:b.review?'Waiting for a Google review':'Review request after the event'};
   return map[n.k];
 }
 
@@ -494,7 +506,8 @@ function tasksOf(b){
   else if(!b.design.sent)T({k:'design',urg:1,t:'Send the design to '+nm,why:'The meeting is done. Add the style and items, then send it.',btn:'Send the design',a:'compose',kind:'design'});
   else if(!b.quote||!b.quote.sent){if(own)T({k:'quote',urg:1,t:'Send the quote to '+nm,why:'The design was sent '+rel(b.design.sent)+'.',btn:'Prepare the quote',a:'quote'})}
   else if(!agreed(b)){const w=days(lastTouch(b),S.today);if(w>=3)T({k:'chk',urg:w>=7?2:1,t:'Check in with '+nm+' about the quote',why:(b.quote.versions.length>1?'The price was changed ':'Sent ')+w+' days ago. No answer yet.',btn:'Send a reminder',a:'compose',kind:'qrem'})}
-  else if(!conf){if(own)T({k:'dep',urg:1,t:'Ask '+nm+' for the deposit',why:'The price is agreed. The deposit confirms the event.',btn:'Ask for the deposit',a:'compose',kind:'dep'})}
+  else if(!conf){if(own&&!(b.hold&&days(S.today,b.hold.until)<=2))T({k:'dep',urg:1,t:'Ask '+nm+' for the deposit',why:'The price is agreed. The deposit confirms the event.',btn:'Ask for the deposit',a:'compose',kind:'dep'})}
+  if(own&&!conf&&b.hold){const n=days(S.today,b.hold.until);if(n<=2)T({k:'hold',urg:n<0?2:1,t:n<0?'The date hold for '+nm+' has ended':'The date hold for '+nm+' ends '+rel(b.hold.until),why:'No deposit yet. Ask for it, hold the date longer or release it.',btn:'Open the event',a:'tab',tab:'over'})}
   if(conf){
     const e=days(S.today,b.date),prepared=b.itemsReady&&b.coord&&b.crew.length;
     if(e>=0&&e<=30&&!prepared)T({k:'prep',urg:e<=7?2:1,t:'Prepare '+nm+"'s event",why:b.type+' '+rel(b.date)+'. '+(!b.crew.length?'No crew chosen yet.':!b.itemsReady?'The item list is not marked ready.':'No coordinator chosen.'),btn:!b.crew.length?'Choose the crew':'Open the item list',a:!b.crew.length?'crew':'tab',tab:'items'});
@@ -522,6 +535,7 @@ function deadlines(){
     if(b.meet&&!b.meet.held){const x=days(S.today,b.meet.date);if(x>=0&&x<=7)d.push({d:b.meet.date,t:'Meeting with '+n,s:b.meet.time+' · '+b.meet.how,bid:b.id,c:'warn'})}
     if(confirmed(b)&&!isPast(b)){const x=days(S.today,b.date);if(x>=0&&x<=7)d.push({d:b.date,t:n+': '+b.type,s:(b.venue||'Venue not set')+' · '+b.guests+' guests',bid:b.id,c:'ok'})}
     if(isOwner()&&b.finalDue&&leftOf(b)>0){const x=days(S.today,b.finalDue);if(x>=0&&x<=7)d.push({d:b.finalDue,t:'Final payment from '+n,s:money(leftOf(b))+' (sample)',bid:b.id,c:'gold'})}
+    if(b.hold&&!confirmed(b)){const x=days(S.today,b.hold.until);if(x>=0&&x<=7)d.push({d:b.hold.until,t:'Date hold for '+n+' ends',s:'Waiting for the deposit',bid:b.id,c:'danger'})}
     if(b.quote&&b.quote.sent&&!agreed(b)){const e=addDays(b.quote.sent,b.quote.valid),x=days(S.today,e);if(x>=0&&x<=7)d.push({d:e,t:'Quote for '+n+' runs out',s:'Valid until '+fmt(e),bid:b.id,c:'danger'})}
   });return d.sort((a,b)=>a.d<b.d?-1:1);
 }
@@ -651,14 +665,14 @@ function eventList(){
 function calendar(){
   if(!calM)calM=S.today.slice(0,7);if(!calSel)calSel=S.today;
   const [y,m]=calM.split('-').map(Number),first=new Date(y,m-1,1,12),len=new Date(y,m,0).getDate(),off=(first.getDay()+6)%7;
-  const onDay=d=>{const r=[];S.b.forEach(b=>{if(b.lost)return;if(b.date===d&&(confirmed(b)||(b.quote&&b.quote.sent)))r.push({b,t:cust(b.cid).name+': '+b.type,s:confirmed(b)?'Confirmed':'Quote sent, not confirmed'});if(b.meet&&!b.meet.held&&b.meet.date===d)r.push({b,t:'Meeting with '+cust(b.cid).name,s:b.meet.time+' · '+b.meet.how})});return r};
+  const onDay=d=>{const r=[];S.b.forEach(b=>{if(b.lost)return;if(b.date===d&&(confirmed(b)||b.hold||(b.quote&&b.quote.sent)))r.push({b,c:confirmed(b)?'ok':'danger',t:cust(b.cid).name+': '+b.type,s:confirmed(b)?'Confirmed':b.hold?'Provisional booking':'Quote sent, not confirmed'});if(b.meet&&!b.meet.held&&b.meet.date===d)r.push({b,t:'Meeting with '+cust(b.cid).name,s:b.meet.time+' · '+b.meet.how})});return r};
   let g='<div class="cal" role="grid" aria-label="'+MOL[m-1]+' '+y+'">'+['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(d=>'<span class="dh">'+d+'</span>').join('');
   for(let i=0;i<off;i++)g+='<span class="blank"></span>';
-  for(let d=1;d<=len;d++){const ds=calM+'-'+String(d).padStart(2,'0'),has=onDay(ds).length;
-    g+='<button type="button" data-a="calday" data-k="'+ds+'" class="'+(has?'has ':'')+(ds===S.today?'today':'')+'" aria-pressed="'+(ds===calSel)+'" aria-label="'+fmt(ds)+(has?', '+has+' thing'+(has>1?'s':''):'')+'">'+d+'</button>'}
+  for(let d=1;d<=len;d++){const ds=calM+'-'+String(d).padStart(2,'0'),on=onDay(ds),has=on.length,tone=on.some(x=>x.c==='danger')?'d-danger ':on.some(x=>x.c==='ok')?'d-ok ':'';
+    g+='<button type="button" data-a="calday" data-k="'+ds+'" class="'+(has?'has ':'')+tone+(ds===S.today?'today':'')+'" aria-pressed="'+(ds===calSel)+'" aria-label="'+fmt(ds)+(has?', '+has+' thing'+(has>1?'s':''):'')+'">'+d+'</button>'}
   g+='</div>';
   const list=onDay(calSel);
-  return '<div class="card pad" style="margin-top:14px;max-width:640px"><div class="between" style="align-items:center;margin-bottom:12px"><button class="xbtn" type="button" data-a="calm" data-k="-1" aria-label="Previous month">'+ico('back')+'</button><h2>'+MOL[m-1]+' '+y+'</h2><button class="xbtn" type="button" data-a="calm" data-k="1" aria-label="Next month">'+ico('chev')+'</button></div>'+g+'<p class="hint" style="margin-top:10px">A dot means something is on. Tap a day to see it.</p></div>'+
+  return '<div class="card pad" style="margin-top:14px;max-width:640px"><div class="between" style="align-items:center;margin-bottom:12px"><button class="xbtn" type="button" data-a="calm" data-k="-1" aria-label="Previous month">'+ico('back')+'</button><h2>'+MOL[m-1]+' '+y+'</h2><button class="xbtn" type="button" data-a="calm" data-k="1" aria-label="Next month">'+ico('chev')+'</button></div>'+g+'<p class="hint" style="margin-top:10px">Dots: green is confirmed, red is not confirmed yet, gold is a meeting. Tap a day to see it.</p></div>'+
    '<section class="sect"><h2>'+fmtLong(calSel)+'</h2>'+(list.length?'<div class="list" style="max-width:640px">'+list.map(x=>'<button class="item" type="button" data-go="event/'+x.b.id+'"><h3>'+esc(x.t)+'</h3><p class="meta">'+esc(x.s)+'</p></button>').join('')+'</div>':'<p class="muted">Nothing on this day.</p>')+'</section>';
 }
 
@@ -669,8 +683,9 @@ function nextActions(b,k){
   if(k==='meet'){if(!b.meet)return '<div class="acts">'+B('meet','Book a meeting',1)+'</div>';return '<p class="small">Press the button once the meeting has happened.</p><div class="acts">'+B('held','The meeting is done',1)+B('meet','Change the meeting')+'</div>'}
   if(k==='design')return '<p class="small">Add the style notes and the decor items, then send the design to the customer.</p><div class="acts">'+B('tab','Add design and items',0,' data-tab="items"')+B('compose','Send the design',1,' data-k="design"')+'</div>';
   if(k==='quote')return '<p class="small">Type the price you agreed. It is sent as a link they can accept.</p><div class="acts">'+B('quote','Prepare the quote',1)+'</div>';
-  if(k==='price')return '<p class="small">The customer may ask for a different price. Save each change here.</p><div class="acts">'+B('priceedit','Customer wants a different price',0)+B('agree','The price is agreed',1)+'</div><div class="acts">'+B('compose','Send a reminder',0,' data-k="qrem"')+B('client','See what they see')+'</div><button class="link" type="button" data-a="agree" data-id="'+b.id+'" data-k="phone">They agreed by phone</button>';
-  if(k==='dep')return '<p class="small">The deposit confirms the event. Record it when the money arrives.</p><div class="acts">'+B('pay','Record the deposit',1,' data-k="Deposit"')+B('compose','Ask for the deposit',0,' data-k="dep"')+'</div>';
+  if(k==='price')return '<p class="small">The customer may ask for a different price. Save each change here.</p><div class="acts">'+B('priceedit','Customer wants a different price',0)+B('agree','The price is agreed',1)+'</div><div class="acts">'+B('compose','Send a reminder',0,' data-k="qrem"')+B('client','See what they see')+'</div><button class="link" type="button" data-a="agree" data-id="'+b.id+'" data-k="phone">They agreed by phone</button>'+(b.hold?'<p class="small muted">'+esc(holdWords(b))+'</p><button class="link" type="button" data-a="release" data-id="'+b.id+'">Release the date</button>':'<br><button class="link" type="button" data-a="hold" data-id="'+b.id+'">Hold the date provisionally</button>');
+  if(k==='hold')return '<p class="small">Keeps the date and items for '+HOLD_DAYS+' days while you wait for the deposit.</p><div class="acts">'+B('hold','Hold the date',1)+'</div>';
+  if(k==='dep')return '<p class="small">The deposit confirms the event. Record it when the money arrives.</p><div class="acts">'+B('pay','Record the deposit',1,' data-k="Deposit"')+B('compose','Ask for the deposit',0,' data-k="dep"')+'</div>'+(b.hold?'<div class="row" style="gap:0 22px"><button class="link" type="button" data-a="hold" data-id="'+b.id+'">Hold for '+HOLD_DAYS+' more days</button><button class="link" type="button" data-a="release" data-id="'+b.id+'">Release the date</button></div>':'');
   if(k==='prep')return '<p class="small">Choose the coordinator and crew, build the item list, then mark it ready.</p><div class="acts">'+B('crew','Choose the crew',!b.crew.length)+B('tab','Open the item list',0,' data-tab="items"')+(b.itemsReady?'':B('itemsready','The item list is ready',b.crew.length>0))+'</div>';
   if(k==='event')return '<div class="acts">'+B('day','Open the event-day sheet',1)+'</div>';
   if(k==='final'){const days0=days(S.today,b.date);return '<p class="small">'+money(leftOf(b))+' (sample) left. '+(b.finalDue?'Due '+fmt(b.finalDue)+'.':'Due after the event.')+'</p><div class="acts">'+B('compose','Ask for the payment',days0<0,' data-k="fin"')+B('pay','Record a payment',days0>=0,' data-k="Final payment"')+'</div><button class="link" type="button" data-a="finaldue" data-id="'+b.id+'">Set a payment date for this event</button>'}
@@ -700,7 +715,7 @@ function vEvent(b){
 function eOver(b,c){
   const f=b.form,nx=nextStep(b),st=steps(b),done=st.filter(x=>x.done).length;
   let main='';
-  if(!b.lost)main='<section class="card next pad" aria-labelledby="nx-t"><p class="eyebrow">Do this next</p>'+(nx?'<h2 id="nx-t">'+nx.t+'</h2>'+(nx.sub?'<p class="muted" style="margin-top:6px">'+esc(nx.sub)+'</p>':'')+'<div class="nxact">'+nextActions(b,nx.k)+'</div>':'<h2 id="nx-t">All done</h2><p class="muted" style="margin-top:6px">Everything is done for this event.</p>')+'</section>'+
+  if(!b.lost)main='<section class="card next pad" aria-labelledby="nx-t"><p class="eyebrow">Do this next</p>'+(nx?'<h2 id="nx-t">'+nx.t+'</h2>'+(nx.sub?'<p class="muted" style="margin-top:6px">'+esc(nx.sub)+'</p>':'')+'<div class="nxact">'+nextActions(b,nx.k)+'</div>':(st.every(x=>x.done)?'<h2 id="nx-t">All done</h2><p class="muted" style="margin-top:6px">Everything is done for this event.</p>':'<h2 id="nx-t">With the owners</h2><p class="muted" style="margin-top:6px">Sajjan or Deepan handle the next step. Nothing for you to do yet.</p>'))+'</section>'+
     '<details class="fold"><summary><span>All steps <span class="muted" style="font-weight:400">· '+done+' of '+st.length+' done</span></span></summary><div>'+checklist(b,true)+'</div></details>';
   let side='<div class="card pad">'+contactButtons(c)+'</div>'+
     '<details class="fold"><summary>Event details</summary><div><dl class="kv"><dt>Event</dt><dd>'+esc(b.type)+'</dd><dt>Date</dt><dd>'+fmtLong(b.date)+(b.flex?' (flexible)':'')+'</dd><dt>Venue</dt><dd>'+esc(b.venue||'Not chosen yet')+'</dd><dt>Guests</dt><dd>About '+esc(b.guests)+'</dd>'+(b.setup?'<dt>Set-up</dt><dd>'+esc(b.setup)+'</dd>':'')+'<dt>Came in by</dt><dd>'+esc(b.src)+' · '+fmt(b.rec)+'</dd></dl><div class="row" style="margin-top:16px"><button class="btn sm" type="button" data-a="edit" data-id="'+b.id+'">Change</button>'+(confirmed(b)?'<button class="btn sm" type="button" data-a="day" data-id="'+b.id+'">'+ico('print','s')+'Event-day sheet</button>':'')+'</div></div></details>';
@@ -920,7 +935,7 @@ function sDate(){
 function dateResult(d){
   if(!d)return '<p class="hint" style="margin-top:12px">For example, when a customer asks “Are you free on that day?”</p>';
   const on=S.b.filter(b=>!b.lost&&b.date===d&&(confirmed(b)||(b.quote&&b.quote.sent))),free=S.team.filter(t=>!busyOn(d,t.id).length).length;
-  return (on.length?'<p style="margin-top:12px"><span class="tag warn">'+on.length+' already</span> On '+fmt(d)+':</p><ul>'+on.map(b=>'<li>'+esc(cust(b.cid).name)+', '+esc(b.type)+' ('+(confirmed(b)?'confirmed':'quote sent')+')</li>').join('')+'</ul>':'<p style="margin-top:12px"><span class="tag ok">Free</span> No events booked on '+fmt(d)+'.</p>')+'<p style="margin-top:8px">'+free+' of '+S.team.length+' team members are free that day.</p><div class="row" style="margin-top:10px"><button class="btn sm" type="button" data-a="stockon" data-k="'+d+'">Decor free that day</button><button class="btn sm" type="button" data-a="teamon" data-k="'+d+'">Who is free</button></div>';
+  return (on.length?'<p style="margin-top:12px"><span class="tag warn">'+on.length+' already</span> On '+fmt(d)+':</p><ul>'+on.map(b=>'<li>'+esc(cust(b.cid).name)+', '+esc(b.type)+' ('+(confirmed(b)?'confirmed':b.hold?'provisionally held':'quote sent')+')</li>').join('')+'</ul>':'<p style="margin-top:12px"><span class="tag ok">Free</span> No events booked on '+fmt(d)+'.</p>')+'<p style="margin-top:8px">'+free+' of '+S.team.length+' team members are free that day.</p><div class="row" style="margin-top:10px"><button class="btn sm" type="button" data-a="stockon" data-k="'+d+'">Decor free that day</button><button class="btn sm" type="button" data-a="teamon" data-k="'+d+'">Who is free</button></div>';
 }
 function sDemo(){
   return shell('Demo controls','Only for the demo','<h3>Who is using it?</h3><p class="hint">Staff do not see money, reports or payment amounts.</p><div class="seg" role="group" aria-label="Viewing as" style="margin-top:8px"><button type="button" data-a="role" data-k="staff" aria-pressed="'+(S.role==='staff')+'">Staff</button><button type="button" data-a="role" data-k="owner" aria-pressed="'+(S.role==='owner')+'">Owner</button></div>'+
@@ -1059,7 +1074,9 @@ document.addEventListener('click',e=>{
   if(a==='snooze')return act('Okay. This will come back in 2 days.',()=>{b.snooze[k]=addDays(S.today,2)});
   if(a==='replied')return act('Marked as replied.',()=>{b.replied=S.today;log(b,'Replied by phone')});
   if(a==='held')return act('Meeting marked as done. Next: send the design.',()=>{b.meet.held=true;if(days(S.today,b.meet.date)>0)b.meet.date=S.today;if(!b.replied)b.replied=S.today;log(b,'Meeting held')});
-  if(a==='agree')return act(cust(b.cid).name+' agreed the price. Next: the deposit.',()=>{b.quote.agreed=S.today;log(b,'Price agreed'+(k==='phone'?' by phone':''))});
+  if(a==='agree')return act(cust(b.cid).name+' agreed the price. The date is now held provisionally.',()=>{b.quote.agreed=S.today;startHold(b);log(b,'Price agreed'+(k==='phone'?' by phone':''))});
+  if(a==='hold')return act('Date held until '+fmt(addDays(S.today,HOLD_DAYS))+'.',()=>{startHold(b);log(b,'Date held until '+fmt(b.hold.until))});
+  if(a==='release')return act('The date is released.',()=>{b.hold=null;log(b,'Provisional date released')});
   if(a==='itemsready')return act(b.itemsReady?'The item list is open again.':'Item list marked ready.',()=>{b.itemsReady=!b.itemsReady;log(b,b.itemsReady?'Item list marked ready':'Item list reopened')});
   if(a==='gotreview')return act('Review marked as received. Thank you!',()=>{b.review.received=S.today;log(b,'Google review received')});
   if(a==='unlost')return act('Brought back.',()=>{b.lost=false;log(b,'Brought back')});
@@ -1085,7 +1102,7 @@ document.addEventListener('click',e=>{
     return act((rv?'New price sent to ':'Quote sent to ')+nm+'. (Demo: nothing was really sent.)',()=>{
       if(rv){b.quote.versions.push({price:pr,date:S.today,note:note||'Price changed'});log(b,'Price changed to '+money(pr))}
       else{b.quote={versions:[{price:pr,date:S.today,note:''}],sent:S.today,valid,agreed:null};log(b,'Quote sent: '+money(pr))}})}
-  if(a==='accept'){const bb=clientB,snap=JSON.stringify(S);bb.quote.agreed=S.today;log(bb,'Customer accepted the quote online');save();drawClient();render();
+  if(a==='accept'){const bb=clientB,snap=JSON.stringify(S);bb.quote.agreed=S.today;startHold(bb);log(bb,'Customer accepted the quote online. Date held provisionally');save();drawClient();render();
     toast('Accepted. '+cust(bb.cid).name+' agreed the price.',()=>{S=JSON.parse(snap);save();clientB=bk(bb.id);drawClient();render()});return}
   if(a==='ask')return toast('In the real system this opens a message to Saino Events.');
   if(a==='savepay'){const amt=+$('#pa').value,er=$('#perr');if(!(amt>0)){er.hidden=false;er.textContent='Type the amount you received.';return}
@@ -1096,7 +1113,7 @@ document.addEventListener('click',e=>{
     if(!nm||!d){er.hidden=false;er.textContent='Please add their name and the event date.';return}
     const cid='c'+(S.nextId++),bid='b'+(S.nextId++);
     S.c.push({id:cid,name:nm,phone:$('#np').value.trim(),email:$('#ne').value.trim()});
-    S.b.push({id:bid,cid,type:$('#nt').value,date:d,flex:false,venue:$('#nv').value.trim(),guests:+$('#ng').value||0,src:$('#ns').value,rec:S.today,replied:null,meet:null,design:{style:'',sent:null},items:{},itemsReady:false,quote:null,coord:'',crew:[],pays:[],finalDue:null,review:null,lost:false,form:null,notes:$('#nx').value.trim(),pack:{},issue:'',snooze:{},setup:'',log:[{d:S.today,t:'Enquiry added from '+$('#ns').value}]});
+    S.b.push({id:bid,cid,type:$('#nt').value,date:d,flex:false,venue:$('#nv').value.trim(),guests:+$('#ng').value||0,src:$('#ns').value,rec:S.today,replied:null,meet:null,design:{style:'',sent:null},items:{},itemsReady:false,quote:null,hold:null,coord:'',crew:[],pays:[],finalDue:null,review:null,lost:false,form:null,notes:$('#nx').value.trim(),pack:{},issue:'',snooze:{},setup:'',log:[{d:S.today,t:'Enquiry added from '+$('#ns').value}]});
     closeSheet();save();go('event/'+bid);toast('Enquiry saved. Next: reply to '+nm+'.');return}
   if(a==='saveedit'){const nb={type:$('#et').value,date:$('#ed').value||b.date,venue:$('#ev').value.trim(),guests:+$('#eg').value||0,setup:$('#es').value.trim()};closeSheet();return act('Event details saved.',()=>Object.assign(b,nb))}
   if(a==='savecust'){const n=$('#cn').value.trim(),er=$('#cerr');if(!n){er.hidden=false;er.textContent='The name cannot be empty.';return}
@@ -1120,7 +1137,7 @@ document.addEventListener('click',e=>{
 function simForm(){
   const cid='c'+(S.nextId++),bid='b'+(S.nextId++);
   S.c.push({id:cid,name:'Anita G.',phone:'07700 900115',email:'anita.sample@example.com'});
-  S.b.push({id:bid,cid,type:'Nepali wedding',date:addDays(S.today,200),flex:false,venue:'',guests:150,src:'Website form',rec:S.today,replied:null,meet:null,design:{style:'',sent:null},items:{},itemsReady:false,quote:null,coord:'',crew:[],pays:[],finalDue:null,review:null,lost:false,notes:'',pack:{},issue:'',snooze:{},setup:'',
+  S.b.push({id:bid,cid,type:'Nepali wedding',date:addDays(S.today,200),flex:false,venue:'',guests:150,src:'Website form',rec:S.today,replied:null,meet:null,design:{style:'',sent:null},items:{},itemsReady:false,quote:null,hold:null,coord:'',crew:[],pays:[],finalDue:null,review:null,lost:false,notes:'',pack:{},issue:'',snooze:{},setup:'',
     form:{contactBy:'WhatsApp',partner:'Roshan',booked:'Need help finding one',guestsBand:'100 to 200',services:['Full-service decoration','Lighting and drapery','Props and custom backdrops'],budget:'£5,000 to £10,000',style:'Ivory, gold and marigold orange',vision:'We are planning a Nepali wedding with a Mehendi night the evening before. We are worried the hall will look bare, and how early you can set up.',meetHow:'Video call',meetDay:addDays(S.today,4),meetTime:'Evening',heard:'Instagram'},
     log:[{d:S.today,t:'Came in from the website form. Instant reply sent; Sajjan and Deepan told.'}]});
   save();closeSheet();go('event/'+bid);
